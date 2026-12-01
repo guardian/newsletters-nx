@@ -1,11 +1,11 @@
 import { css } from '@emotion/react';
 import { HtmlPreview } from '@guardian/stand/HtmlPreviewLoader';
 import type {
-	ApiResponse,
 	EmailRenderingOutput,
 	NewsletterData,
 } from '@newsletters-nx/newsletters-data-client';
 import { useEffect, useState } from 'react';
+import { fetchPostApiData } from '../api-requests/fetch-api-data';
 
 const previewStyles = css`
 	min-width: 0;
@@ -25,12 +25,8 @@ const previewStyles = css`
 		margin-inline: auto;
 	}
 `;
-type PreviewResult = {
-	newsletter: NewsletterData;
-	attempt: number;
-	output?: EmailRenderingOutput;
-	error?: string;
-};
+
+const errorMessage = 'Could not load the email preview.';
 
 export const NewsletterLayoutPreview = ({
 	newsletter,
@@ -38,57 +34,48 @@ export const NewsletterLayoutPreview = ({
 	newsletter: NewsletterData;
 }) => {
 	const [attempt, setAttempt] = useState(0);
-	const [result, setResult] = useState<PreviewResult>();
-	const current =
-		result?.newsletter === newsletter && result.attempt === attempt
-			? result
-			: undefined;
+	const [output, setOutput] = useState<EmailRenderingOutput>();
+	const [error, setError] = useState<string>();
 
 	useEffect(() => {
-		const controller = new AbortController();
-		const render = async () => {
-			try {
-				const response = await fetch('/api/rendering-templates/preview', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify(newsletter),
-					signal: controller.signal,
-				});
-				const data =
-					(await response.json()) as ApiResponse<EmailRenderingOutput>;
-				if (!response.ok || !data.ok || !data.data.html) {
-					throw new Error('Could not load the email preview.');
-				}
-				if (!controller.signal.aborted) {
-					setResult({ newsletter, attempt, output: data.data });
-				}
-			} catch {
-				if (!controller.signal.aborted) {
-					setResult({
-						newsletter,
-						attempt,
-						error: 'Could not load the email preview.',
-					});
-				}
+		let ignore = false;
+		void fetchPostApiData<EmailRenderingOutput>(
+			'/api/rendering-templates/preview',
+			newsletter,
+		).then((data) => {
+			if (ignore) {
+				return;
 			}
+			if (data?.html) {
+				setOutput(data);
+			} else {
+				setError(errorMessage);
+			}
+		});
+		return () => {
+			ignore = true;
 		};
-		void render();
-		return () => controller.abort();
 	}, [newsletter, attempt]);
+
+	const retry = () => {
+		setOutput(undefined);
+		setError(undefined);
+		setAttempt((count) => count + 1);
+	};
 
 	return (
 		<section aria-label="Email preview">
 			<HtmlPreview
 				defaultWidth={650}
-				html={current?.output?.html}
-				isLoading={!current}
-				errorMessage={current?.error}
-				attemptLoad={() => setAttempt((count) => count + 1)}
+				html={output?.html}
+				isLoading={!output && !error}
+				errorMessage={error}
+				attemptLoad={retry}
 				cssOverrides={previewStyles}
 			/>
-			{Boolean(current?.output?.warnings?.length) && (
+			{Boolean(output?.warnings?.length) && (
 				<ul aria-label="Preview warnings">
-					{current?.output?.warnings?.map(({ message }, index) => (
+					{output?.warnings?.map(({ message }, index) => (
 						<li key={index}>{message}</li>
 					))}
 				</ul>

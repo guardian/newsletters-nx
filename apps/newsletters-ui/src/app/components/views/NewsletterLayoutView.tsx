@@ -117,10 +117,7 @@ export const NewsletterLayoutView = () => {
 					)}
 				</header>
 				<hr css={dividerStyles} />
-				<NewsletterLayoutPreview
-					key={newsletter.listId}
-					newsletter={newsletter}
-				/>
+				<NewsletterLayoutPreview newsletter={newsletter} />
 			</div>
 		</Layout.Main>
 	);
