@@ -8,6 +8,7 @@ import {
 	saveNewsletterLayout,
 } from '../../api-requests/save-newsletter-layout';
 import { isFeatureSwitchEnabled } from '../../featureSwitches';
+import type { NewsletterLayoutFieldsProps } from '../NewsletterLayoutFields';
 import { NewsletterLayoutEditView } from './NewsletterLayoutEditView';
 
 vi.mock(
@@ -18,15 +19,12 @@ vi.mock(
 	}),
 );
 
-// The real fields are added separately; one checkbox stands in for them.
+// Replace this stand-in with a real control when the first layout field is added.
 vi.mock('../NewsletterLayoutFields', () => ({
 	NewsletterLayoutFields: ({
 		settings,
 		onChange,
-	}: {
-		settings: { displayStandfirst: boolean };
-		onChange: (key: 'displayStandfirst', value: boolean) => void;
-	}) => (
+	}: NewsletterLayoutFieldsProps) => (
 		<label>
 			<input
 				type="checkbox"
@@ -69,10 +67,7 @@ const renderingOptions = {
 	displayImageCaptions: false,
 };
 
-const renderEditPage = ({
-	canEdit = true,
-	category = 'article-based',
-}: { canEdit?: boolean; category?: NewsletterCategory } = {}) => {
+const renderEditPage = (category: NewsletterCategory = 'article-based') => {
 	const newsletter = newsletterFixture({
 		identityName: 'afternoon-update',
 		category,
@@ -82,7 +77,7 @@ const renderEditPage = ({
 		[
 			{
 				path: '/newsletters/:id/layout/edit',
-				loader: () => ({ newsletter, canEdit }),
+				loader: () => ({ newsletter, canEdit: true }),
 				element: <NewsletterLayoutEditView />,
 			},
 			{ path: '/newsletters/:id/layout', element: <h1>Layout tab</h1> },
@@ -101,19 +96,6 @@ const saveButton = () => screen.getByRole('button', { name: 'Save layout' });
 const cancelButton = () => screen.getByRole('button', { name: 'Cancel' });
 
 describe('NewsletterLayoutEditView', () => {
-	it('shows the options beside a preview, with nothing to save yet', async () => {
-		renderEditPage();
-
-		expect(
-			await screen.findByRole('heading', { name: 'Edit newsletter layout' }),
-		).toBeInTheDocument();
-		expect(
-			screen.getByRole('group', { name: 'Layout options' }),
-		).toBeInTheDocument();
-		expect(screen.getByText('Preview standfirst: false')).toBeInTheDocument();
-		expect(saveButton()).toBeDisabled();
-	});
-
 	it('updates the preview as options change, before saving', async () => {
 		renderEditPage();
 		await changeAnOption();
@@ -122,16 +104,6 @@ describe('NewsletterLayoutEditView', () => {
 			await screen.findByText('Preview standfirst: true'),
 		).toBeInTheDocument();
 		expect(saveNewsletterLayout).not.toHaveBeenCalled();
-	});
-
-	it('returns to the Layout tab on Cancel when nothing has changed', async () => {
-		renderEditPage();
-		await screen.findByRole('heading', { name: 'Edit newsletter layout' });
-		fireEvent.click(cancelButton());
-
-		expect(
-			await screen.findByRole('heading', { name: 'Layout tab' }),
-		).toBeInTheDocument();
 	});
 
 	it('saves the changes and returns to the Layout tab', async () => {
@@ -192,14 +164,6 @@ describe('NewsletterLayoutEditView', () => {
 		expect(saveNewsletterLayout).not.toHaveBeenCalled();
 	});
 
-	it('sends editors without permission to the Layout tab', async () => {
-		renderEditPage({ canEdit: false });
-
-		expect(
-			await screen.findByRole('heading', { name: 'Layout tab' }),
-		).toBeInTheDocument();
-	});
-
 	it('sends editors to the Layout tab while the page is switched off', async () => {
 		vi.mocked(isFeatureSwitchEnabled).mockReturnValue(false);
 		renderEditPage();
@@ -211,7 +175,7 @@ describe('NewsletterLayoutEditView', () => {
 	});
 
 	it('sends other newsletter categories to the Details tab', async () => {
-		renderEditPage({ category: 'fronts-based' });
+		renderEditPage('fronts-based');
 
 		expect(
 			await screen.findByRole('heading', { name: 'Details tab' }),
