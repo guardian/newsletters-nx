@@ -128,3 +128,56 @@ Then(
 		);
 	},
 );
+
+const API_BASE = process.env['API_URL'] ?? 'http://localhost:3000';
+/** Stand selects render a button named "<selected option> <label>". */
+const paletteOverride = (page: Page) =>
+	page.getByRole('button', { name: /Palette override$/ });
+const heroOptionLabels = [
+	'Show date',
+	'Show standfirst',
+	'Show image captions',
+	'Dark headline background',
+];
+
+Then(
+	'the palette override is {string} and every hero option is off',
+	async ({ page }, option: string) => {
+		await expect(paletteOverride(page)).toContainText(option);
+		for (const label of heroOptionLabels) {
+			await expect(page.getByLabel(label, { exact: true })).not.toBeChecked();
+		}
+	},
+);
+When(
+	'the editor chooses the {string} palette override',
+	async ({ page }, option: string) => {
+		await paletteOverride(page).click();
+		await page.getByRole('option', { name: option, exact: true }).click();
+	},
+);
+When('the editor turns on {string}', async ({ page }, label: string) => {
+	// Stand hides the native input under its own indicator, so click the label.
+	await page.getByText(label, { exact: true }).click();
+	await expect(page.getByLabel(label, { exact: true })).toBeChecked();
+});
+When('the editor saves the newsletter layout', async ({ page }) => {
+	await page.getByRole('button', { name: 'Save layout', exact: true }).click();
+});
+Then(
+	'the newsletter is saved with the {string} palette and the standfirst shown',
+	async ({ request, namedNewsletters }, palette: string) => {
+		const ref = launched(namedNewsletters.refsByName['layout']);
+		const response = await request.get(
+			`${API_BASE}/api/newsletters/${ref.identityName}`,
+		);
+		const body = (await response.json()) as {
+			data?: { renderingOptions?: Record<string, unknown> };
+		};
+		expect(body.data?.renderingOptions).toMatchObject({
+			paletteOverride: palette,
+			displayStandfirst: true,
+			displayDate: false,
+		});
+	},
+);

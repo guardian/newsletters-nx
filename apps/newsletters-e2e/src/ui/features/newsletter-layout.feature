@@ -41,3 +41,15 @@ Feature: Preview a launched newsletter's layout in Stand
 		When the editor opens its layout editor
 		Then the saved layout preview and both tabs are shown
 		And the Edit layout action is not shown
+
+	Scenario: An editor changes the theme and hero options and saves
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens its layout editor
+		Then the palette override is "None" and every hero option is off
+		When the editor chooses the "Opinion" palette override
+		And the editor turns on "Show standfirst"
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		And the newsletter is saved with the "opinion" palette and the standfirst shown
