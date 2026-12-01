@@ -1,5 +1,8 @@
 export const featureSwitches = {
 	'switch-legacy': false,
+	// The Stand Edit layout page (#1057). Until it has every option, Edit layout
+	// opens the existing rendering options page unless this is on.
+	'switch-layout-editor': false,
 } as const satisfies Record<`switch-${string}`, boolean>;
 
 export type FeatureSwitchName = keyof typeof featureSwitches;

@@ -2,6 +2,7 @@ import type {
 	NewsletterCategory,
 	RenderingOptions,
 } from '@newsletters-nx/newsletters-data-client';
+import { isFeatureSwitchEnabled } from '../featureSwitches';
 
 export const hasNewsletterLayout = (category: NewsletterCategory) =>
 	category === 'article-based' || category === 'article-based-legacy';
@@ -11,6 +12,16 @@ export const newsletterLayoutPath = (
 	page: 'details' | 'layout' | 'edit',
 ) =>
 	`/newsletters/${encodeURIComponent(identityName)}/${page === 'edit' ? 'layout/edit' : page}`;
+
+export const isLayoutEditorEnabled = () =>
+	isFeatureSwitchEnabled('switch-layout-editor');
+
+// Where Edit layout goes: the Stand page when it is switched on, otherwise the
+// existing rendering options page.
+export const editLayoutHref = (identityName: string) =>
+	isLayoutEditorEnabled()
+		? newsletterLayoutPath(identityName, 'edit')
+		: `/launched/rendering-options/${encodeURIComponent(identityName)}`;
 
 /**
  * The rendering options the Edit layout page manages. Anything else (banners,

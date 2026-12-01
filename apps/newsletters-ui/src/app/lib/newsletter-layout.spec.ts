@@ -2,9 +2,10 @@ import type {
 	NewsletterCategory,
 	RenderingOptions,
 } from '@newsletters-nx/newsletters-data-client';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
 	changedLayoutSettingKeys,
+	editLayoutHref,
 	hasNewsletterLayout,
 	initialLayoutSettings,
 	mergeLayoutSettings,
@@ -25,6 +26,22 @@ describe('newsletter layout navigation', () => {
 		expect(newsletterLayoutPath('news/uk', 'layout')).toBe(
 			'/newsletters/news%2Fuk/layout',
 		);
+	});
+	describe('Edit layout', () => {
+		afterEach(() => {
+			window.localStorage.removeItem('switch-layout-editor');
+		});
+		it('opens the existing rendering options page by default', () => {
+			expect(editLayoutHref('news/uk')).toBe(
+				'/launched/rendering-options/news%2Fuk',
+			);
+		});
+		it('opens the Stand page when it is switched on', () => {
+			window.localStorage.setItem('switch-layout-editor', 'true');
+			expect(editLayoutHref('news/uk')).toBe(
+				'/newsletters/news%2Fuk/layout/edit',
+			);
+		});
 	});
 	it('links to the Edit layout page', () => {
 		expect(newsletterLayoutPath('news/uk', 'edit')).toBe(

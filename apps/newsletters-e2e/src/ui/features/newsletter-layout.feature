@@ -27,6 +27,7 @@ Feature: Preview a launched newsletter's layout in Stand
 	Scenario: An editor opens Edit layout and cancels without saving
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
+		And the Stand layout editor is switched on
 		When the editor opens its layout preview
 		And the editor chooses Edit layout
 		Then the Edit newsletter layout page is shown with a preview
@@ -36,6 +37,7 @@ Feature: Preview a launched newsletter's layout in Stand
 	Scenario: Edit layout is only open to editors with permission
 		Given a layout newsletter of category "article-based-legacy"
 		And layout editing is not allowed
+		And the Stand layout editor is switched on
 		When the editor opens its layout editor
 		Then the saved layout preview and both tabs are shown
 		And the Edit layout action is not shown

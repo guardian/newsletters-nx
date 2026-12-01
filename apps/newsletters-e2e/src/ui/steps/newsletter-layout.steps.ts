@@ -42,6 +42,11 @@ Given(
 		namedNewsletters.refsByName['layout'] = { kind: 'launched', ...ref };
 	},
 );
+Given('the Stand layout editor is switched on', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.localStorage.setItem('switch-layout-editor', 'true');
+	});
+});
 Given('layout editing is allowed', allowLayoutEditing(true));
 Given('layout editing is not allowed', allowLayoutEditing(false));
 When(
