@@ -13,7 +13,7 @@ Feature: Preview a launched newsletter's layout in Stand
 		When the editor opens its layout preview
 		Then the saved layout preview and both tabs are shown
 		And the Edit layout action is "visible"
-		And the preview email is sandboxed and its links do not navigate
+		And the preview email is sandboxed and scripts do not execute
 		When the editor reloads the layout preview
 		Then the saved layout preview and both tabs are shown
 

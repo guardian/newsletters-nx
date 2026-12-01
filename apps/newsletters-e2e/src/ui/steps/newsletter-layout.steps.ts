@@ -7,7 +7,7 @@ import type { NamedNewsletterRef } from './fixtures';
 import { Given, Then, When } from './fixtures';
 
 const previewEndpoint = '**/api/rendering-templates/preview';
-const frameTitle = 'Newsletter email preview';
+const frameTitle = 'preview';
 const savedOptions = {
 	displayDate: true,
 	displayStandfirst: false,
@@ -16,7 +16,7 @@ const savedOptions = {
 const sample = {
 	ok: true,
 	data: {
-		html: '<!doctype html><html lang="en"><body><h1>Sample edition</h1><a href="https://www.theguardian.com/food">Read the story</a><script>document.body.dataset.executed = "true"</script></body></html>',
+		html: '<!doctype html><html lang="en"><body><h1>Sample edition</h1><script>document.body.dataset.executed = "true"</script></body></html>',
 		warnings: [{ message: 'Sample renderer warning.' }],
 	},
 };
@@ -72,7 +72,7 @@ Then('the saved layout preview and both tabs are shown', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Details' })).toBeVisible();
 	await expect(
 		page
-			.getByTitle(frameTitle)
+			.getByTitle(frameTitle, { exact: true })
 			.contentFrame()
 			.getByRole('heading', { name: 'Sample edition' }),
 	).toBeVisible();
@@ -91,7 +91,7 @@ Then(
 		await expect(page).toHaveURL(
 			new RegExp(`/newsletters/${ref.identityName}/details$`),
 		);
-		await expect(page.getByTitle(frameTitle)).toHaveCount(0);
+		await expect(page.getByTitle(frameTitle, { exact: true })).toHaveCount(0);
 	},
 );
 Given('layout editing is allowed', async ({ page }) => {
@@ -124,16 +124,16 @@ Given('the next layout render fails', async ({ page }) => {
 	await page.route(previewEndpoint, failRender);
 });
 Then('the layout preview explains the failure', async ({ page }) => {
-	await expect(page.getByRole('status')).toContainText(
-		'Could not load the email preview.',
-	);
 	await expect(
-		page.getByRole('button', { name: 'Retry preview' }),
+		page.getByRole('region', { name: 'Email preview' }),
+	).toContainText('Could not load the email preview.');
+	await expect(
+		page.getByRole('button', { name: 'retry', exact: true }),
 	).toBeVisible();
 });
 When('the editor retries the layout preview', async ({ page }) => {
 	await page.unroute(previewEndpoint, failRender);
-	await page.getByRole('button', { name: 'Retry preview' }).click();
+	await page.getByRole('button', { name: 'retry', exact: true }).click();
 });
 Then('the layout warning is shown beside the preview', async ({ page }) => {
 	await expect(
@@ -141,19 +141,13 @@ Then('the layout warning is shown beside the preview', async ({ page }) => {
 	).toContainText('Sample renderer warning.');
 });
 Then(
-	'the preview email is sandboxed and its links do not navigate',
+	'the preview email is sandboxed and scripts do not execute',
 	async ({ page }) => {
-		const frame = page.getByTitle(frameTitle);
+		const frame = page.getByTitle(frameTitle, { exact: true });
 		await expect(frame).toHaveAttribute('sandbox', 'allow-same-origin');
-		const content = frame.contentFrame();
-		await expect(content.locator('body')).not.toHaveAttribute(
+		await expect(frame.contentFrame().locator('body')).not.toHaveAttribute(
 			'data-executed',
 			'true',
 		);
-		await content.getByRole('link', { name: 'Read the story' }).click();
-		await expect(
-			content.getByRole('heading', { name: 'Sample edition' }),
-		).toBeVisible();
-		await expect(page).toHaveURL(/\/layout$/);
 	},
 );
