@@ -44,6 +44,13 @@ const cardStyles = css`
 	border-radius: ${semanticRadius.cornerSm};
 	padding: ${semanticSpacing.stackMd};
 `;
+const dividerStyles = css`
+	width: 100%;
+	height: 0;
+	margin: 0;
+	border: none;
+	border-top: 1px solid ${semanticColors.border.weak};
+`;
 const headingStyles = css`
 	display: flex;
 	justify-content: space-between;
@@ -109,6 +116,7 @@ export const NewsletterLayoutView = () => {
 						</AriaRouterProvider>
 					)}
 				</header>
+				<hr css={dividerStyles} />
 				<NewsletterLayoutPreview
 					key={newsletter.listId}
 					newsletter={newsletter}

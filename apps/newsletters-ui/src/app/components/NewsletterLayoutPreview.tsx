@@ -1,5 +1,4 @@
 import { css } from '@emotion/react';
-import { semanticColors, semanticSpacing } from '@guardian/stand';
 import { HtmlPreview } from '@guardian/stand/HtmlPreviewLoader';
 import type {
 	ApiResponse,
@@ -11,9 +10,7 @@ import { useEffect, useState } from 'react';
 const previewStyles = css`
 	min-width: 0;
 	padding-inline: 0;
-	border: none;
-	border-top: 1px solid ${semanticColors.border.weak};
-	padding-top: ${semanticSpacing.stackMd};
+	padding-block: 0;
 	overflow-x: auto;
 	justify-content: flex-start;
 	/* Column fills the panel so the width selector stays pinned to the right. */
