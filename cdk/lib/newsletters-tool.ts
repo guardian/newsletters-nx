@@ -102,11 +102,10 @@ Environment=ENABLE_JWT_VERIFICATION=true
 Environment=ENABLE_DYNAMIC_IMAGE_SIGNING=${readOnly ? 'true' : 'false'}
 Environment=ENABLE_EMAIL_SERVICE=${enableEmailService}
 ${
-authentication ?
-`Environment=ALB_ARN=${authentication.albArn}
+	authentication
+		? `Environment=ALB_ARN=${authentication.albArn}
 Environment=GOOGLE_CLIENT_ID=${authentication.clientId}`
-:
- ''
+		: ''
 }
 [Install]
 WantedBy=multi-user.target
@@ -225,9 +224,9 @@ EOL`,
 			access: { scope: AccessScope.PUBLIC },
 			certificateProps: { domainName: domainNameTool },
 			monitoringConfiguration: {
-				http5xxAlarm: { 
-					tolerated5xxPercentage: 20,                          // Scale threshold to 20%
-					numberOfMinutesAboveThresholdBeforeAlarm: 25,                         // Evaluates a 25-minute window
+				http5xxAlarm: {
+					tolerated5xxPercentage: 20, // Scale threshold to 20%
+					numberOfMinutesAboveThresholdBeforeAlarm: 25, // Evaluates a 25-minute window
 				},
 				snsTopicName: alarmsTopicName,
 				unhealthyInstancesAlarm: true,
@@ -277,9 +276,9 @@ EOL`,
 			access: { scope: AccessScope.PUBLIC },
 			certificateProps: { domainName: domainNameApi },
 			monitoringConfiguration: {
-				http5xxAlarm: { 
-					tolerated5xxPercentage: 20,                          // Scale threshold to 20%
-					numberOfMinutesAboveThresholdBeforeAlarm: 25,                         // Evaluates a 25-minute window
+				http5xxAlarm: {
+					tolerated5xxPercentage: 20, // Scale threshold to 20%
+					numberOfMinutesAboveThresholdBeforeAlarm: 25, // Evaluates a 25-minute window
 				},
 				snsTopicName: alarmsTopicName,
 				unhealthyInstancesAlarm: true,
@@ -308,17 +307,25 @@ EOL`,
 			dataType: ParameterDataType.TEXT,
 		});
 
-		const readOnlyEndpointApiKeyParam = `/${this.stage}/${this.stack}/${apiAppName}/readOnlyEndpointApiKey`;
-		const readOnlyEndpointApiKey = StringParameter.valueForStringParameter(
-			this,
-			readOnlyEndpointApiKeyParam,
-		);
+		const legacyReadOnlyEndpointApiKeyParam = `/${this.stage}/${this.stack}/${apiAppName}/readOnlyEndpointApiKey`;
+		const legacyReadOnlyEndpointApiKey =
+			StringParameter.valueForStringParameter(
+				this,
+				legacyReadOnlyEndpointApiKeyParam,
+			);
+
+		const primaryReadOnlyEndpointApiKey = SecretValue.secretsManager(
+			`${this.stage}/newsletters/${apiAppName}/readOnlyEndpointApiKey`,
+		).unsafeUnwrap();
 
 		new ApplicationListenerRule(this, 'ReadOnlyApiHeaderRule', {
 			listener: ec2AppApi.listener,
 			priority: 1,
 			conditions: [
-				ListenerCondition.httpHeader('X-Gu-API-Key', [readOnlyEndpointApiKey]),
+				ListenerCondition.httpHeader('X-Gu-API-Key', [
+					legacyReadOnlyEndpointApiKey,
+					primaryReadOnlyEndpointApiKey,
+				]),
 			],
 			targetGroups: [ec2AppApi.targetGroup],
 		});
