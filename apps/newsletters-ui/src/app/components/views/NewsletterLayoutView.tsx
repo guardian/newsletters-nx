@@ -106,7 +106,7 @@ export const NewsletterLayoutView = () => {
 							useHref={useHref}
 						>
 							<LinkButton
-								href={`/launched/rendering-options/${encodeURIComponent(id)}`}
+								href={newsletterLayoutPath(id, 'edit')}
 								variant="tertiary"
 								size="md"
 								icon="edit"

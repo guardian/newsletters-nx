@@ -1,6 +1,15 @@
-import type { NewsletterCategory } from '@newsletters-nx/newsletters-data-client';
+import type {
+	NewsletterCategory,
+	RenderingOptions,
+} from '@newsletters-nx/newsletters-data-client';
 import { describe, expect, it } from 'vitest';
-import { hasNewsletterLayout, newsletterLayoutPath } from './newsletter-layout';
+import {
+	changedLayoutSettingKeys,
+	hasNewsletterLayout,
+	initialLayoutSettings,
+	mergeLayoutSettings,
+	newsletterLayoutPath,
+} from './newsletter-layout';
 
 describe('newsletter layout navigation', () => {
 	it.each<[NewsletterCategory, boolean]>([
@@ -16,5 +25,77 @@ describe('newsletter layout navigation', () => {
 		expect(newsletterLayoutPath('news/uk', 'layout')).toBe(
 			'/newsletters/news%2Fuk/layout',
 		);
+	});
+	it('links to the Edit layout page', () => {
+		expect(newsletterLayoutPath('news/uk', 'edit')).toBe(
+			'/newsletters/news%2Fuk/layout/edit',
+		);
+	});
+});
+
+describe('saving layout settings', () => {
+	const saved: RenderingOptions = {
+		displayDate: true,
+		displayStandfirst: false,
+		displayImageCaptions: false,
+		paletteOverride: 'news',
+		mainBannerUrl: 'https://example.com/banner.png',
+		mainBannerMobileUrl: 'https://example.com/banner-mobile.png',
+		displayNewsletterName: true,
+	};
+
+	it('fills in the required options for a newsletter that has none', () => {
+		expect(initialLayoutSettings(undefined)).toEqual({
+			displayDate: false,
+			displayStandfirst: false,
+			displayImageCaptions: false,
+		});
+	});
+
+	it('reports only the settings that changed', () => {
+		const initial = initialLayoutSettings(saved);
+		expect(changedLayoutSettingKeys(initial, { ...initial })).toEqual([]);
+		expect(
+			changedLayoutSettingKeys(initial, {
+				...initial,
+				displayStandfirst: true,
+				linkListSubheading: ['Elsewhere'],
+			}),
+		).toEqual(['displayStandfirst', 'linkListSubheading']);
+	});
+
+	it('keeps banners and fields the page does not show', () => {
+		const initial = initialLayoutSettings(saved);
+		expect(
+			mergeLayoutSettings(saved, initial, {
+				...initial,
+				displayStandfirst: true,
+			}),
+		).toEqual({ ...saved, displayStandfirst: true });
+	});
+
+	it('keeps changes saved elsewhere since the page opened', () => {
+		const initial = initialLayoutSettings(saved);
+		const latest: RenderingOptions = {
+			...saved,
+			displayDate: false,
+			mainBannerUrl: 'https://example.com/new-banner.png',
+		};
+		expect(
+			mergeLayoutSettings(latest, initial, {
+				...initial,
+				paletteOverride: 'sport',
+			}),
+		).toEqual({ ...latest, paletteOverride: 'sport' });
+	});
+
+	it('can clear an optional setting', () => {
+		const initial = initialLayoutSettings(saved);
+		expect(
+			mergeLayoutSettings(saved, initial, {
+				...initial,
+				paletteOverride: undefined,
+			}),
+		).toEqual({ ...saved, paletteOverride: undefined });
 	});
 });

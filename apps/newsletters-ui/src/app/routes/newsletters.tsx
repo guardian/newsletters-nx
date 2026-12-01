@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
 import { Navigate, useLocation } from 'react-router-dom';
 import { NewsletterDetailPageView } from '../components/views/NewsletterDetailPageView';
+import { NewsletterLayoutEditView } from '../components/views/NewsletterLayoutEditView';
 import { NewsletterLayoutView } from '../components/views/NewsletterLayoutView';
 import { ErrorPage } from '../ErrorPage';
 import {
@@ -8,6 +9,7 @@ import {
 	isFeatureSwitchEnabled,
 } from '../featureSwitches';
 import { Layout } from '../Layout';
+import { newsletterLayoutEditLoader } from '../loaders/newsletter-layout';
 import { detailLoader } from '../loaders/newsletters';
 
 checkFeatureSwitchURLParams();
@@ -42,6 +44,11 @@ export const newslettersRoute: RouteObject = {
 					path: 'layout',
 					element: <NewsletterLayoutView />,
 					loader: detailLoader,
+				},
+				{
+					path: 'layout/edit',
+					element: <NewsletterLayoutEditView />,
+					loader: newsletterLayoutEditLoader,
 				},
 			],
 		},

@@ -46,11 +46,10 @@ export const NewsletterLayoutPreview = ({
 			if (ignore) {
 				return;
 			}
-			if (data?.html) {
-				setOutput(data);
-			} else {
-				setError(errorMessage);
-			}
+			// The edit page re-renders as options change, so each result replaces
+			// the last one, whether it succeeded or failed.
+			setOutput(data?.html ? data : undefined);
+			setError(data?.html ? undefined : errorMessage);
 		});
 		return () => {
 			ignore = true;
