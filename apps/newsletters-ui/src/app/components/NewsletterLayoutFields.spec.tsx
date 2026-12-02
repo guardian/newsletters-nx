@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { LayoutSettings } from '../lib/newsletter-layout';
 import { NewsletterLayoutFields } from './NewsletterLayoutFields';
@@ -12,11 +13,23 @@ const savedSettings: LayoutSettings = {
 	paletteOverride: 'sport',
 };
 
-const renderFields = (settings: LayoutSettings = savedSettings) => {
+const renderFields = (
+	settings: LayoutSettings = savedSettings,
+	props: Partial<ComponentProps<typeof NewsletterLayoutFields>> = {},
+) => {
 	const onChange = vi.fn();
-	render(<NewsletterLayoutFields settings={settings} onChange={onChange} />);
+	render(
+		<NewsletterLayoutFields
+			settings={settings}
+			onChange={onChange}
+			{...props}
+		/>,
+	);
 	return onChange;
 };
+
+const footerEmail = () => screen.getByLabelText('Custom footer email');
+const emailError = 'Enter a valid email address';
 
 /** Stand selects render a button named "<selected option> <label>". */
 const paletteOverride = () =>
@@ -63,5 +76,55 @@ describe('NewsletterLayoutFields', () => {
 		fireEvent.click(screen.getByLabelText('Show standfirst'));
 
 		expect(onChange).toHaveBeenCalledWith('displayStandfirst', true);
+	});
+
+	it('shows the saved custom footer email', () => {
+		renderFields({ ...savedSettings, contactEmail: 'news@theguardian.com' });
+
+		expect(footerEmail()).toHaveValue('news@theguardian.com');
+	});
+
+	it('changes the custom footer email', () => {
+		const onChange = renderFields();
+		fireEvent.change(footerEmail(), {
+			target: { value: ' editor@theguardian.com ' },
+		});
+
+		expect(onChange).toHaveBeenCalledWith(
+			'contactEmail',
+			'editor@theguardian.com',
+		);
+	});
+
+	it('removes the custom footer email when the field is cleared', () => {
+		const onChange = renderFields({
+			...savedSettings,
+			contactEmail: 'news@theguardian.com',
+		});
+		fireEvent.change(footerEmail(), { target: { value: '' } });
+
+		expect(onChange).toHaveBeenCalledWith('contactEmail', undefined);
+	});
+
+	it('shows an email error once the editor leaves the field', () => {
+		renderFields(
+			{ ...savedSettings, contactEmail: 'not-an-email' },
+			{ errors: { contactEmail: emailError } },
+		);
+		expect(screen.queryByText(emailError)).toBeNull();
+
+		fireEvent.blur(footerEmail());
+
+		expect(screen.getByText(emailError)).toBeInTheDocument();
+		expect(footerEmail()).toHaveAttribute('aria-invalid', 'true');
+	});
+
+	it('shows every error when asked to', () => {
+		renderFields(
+			{ ...savedSettings, contactEmail: 'not-an-email' },
+			{ errors: { contactEmail: emailError }, showAllErrors: true },
+		);
+
+		expect(screen.getByText(emailError)).toBeInTheDocument();
 	});
 });

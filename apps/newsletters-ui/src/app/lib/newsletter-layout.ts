@@ -2,6 +2,7 @@ import type {
 	NewsletterCategory,
 	RenderingOptions,
 } from '@newsletters-nx/newsletters-data-client';
+import { renderingOptionsSchema } from '@newsletters-nx/newsletters-data-client';
 import { isFeatureSwitchEnabled } from '../featureSwitches';
 
 export const hasNewsletterLayout = (category: NewsletterCategory) =>
@@ -65,6 +66,35 @@ export const changedLayoutSettingKeys = (
 	initial: LayoutSettings,
 	edited: LayoutSettings,
 ) => layoutSettingKeys.filter((key) => !sameValue(initial[key], edited[key]));
+
+export type LayoutSettingErrors = Partial<Record<LayoutSettingKey, string>>;
+
+// Clearer than the schema's own messages, where they need to be.
+const layoutSettingErrorMessages: LayoutSettingErrors = {
+	contactEmail: 'Enter a valid email address, like newsletters@theguardian.com',
+};
+
+/**
+ * Errors in the settings changed on the page. Only changed settings are
+ * saved, so unchanged ones are not checked and can't block a save.
+ */
+export const layoutSettingErrors = (
+	initial: LayoutSettings,
+	edited: LayoutSettings,
+): LayoutSettingErrors =>
+	Object.fromEntries(
+		changedLayoutSettingKeys(initial, edited).flatMap((key) => {
+			const result = renderingOptionsSchema.shape[key].safeParse(edited[key]);
+			if (result.success) {
+				return [];
+			}
+			const message =
+				layoutSettingErrorMessages[key] ??
+				result.error.issues[0]?.message ??
+				'Invalid value';
+			return [[key, message]];
+		}),
+	);
 
 /**
  * Saving replaces the whole rendering options object, so apply only the

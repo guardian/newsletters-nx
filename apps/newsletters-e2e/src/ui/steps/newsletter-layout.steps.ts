@@ -153,3 +153,23 @@ Then('the palette override is {string}', async ({ page }, option: string) => {
 Then('{string} is ticked', async ({ page }, label: string) => {
 	await expect(page.getByLabel(label, { exact: true })).toBeChecked();
 });
+
+const customFooterEmail = (page: Page) =>
+	page.getByLabel('Custom footer email', { exact: true });
+
+When(
+	'the editor enters {string} as the custom footer email',
+	async ({ page }, email: string) => {
+		await customFooterEmail(page).fill(email);
+	},
+);
+Then('the custom footer email error is shown', async ({ page }) => {
+	await expect(
+		page.getByText(
+			'Enter a valid email address, like newsletters@theguardian.com',
+		),
+	).toBeVisible();
+});
+Then('the custom footer email is {string}', async ({ page }, email: string) => {
+	await expect(customFooterEmail(page)).toHaveValue(email);
+});

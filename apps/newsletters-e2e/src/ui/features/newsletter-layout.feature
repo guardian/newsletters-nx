@@ -55,3 +55,17 @@ Feature: Preview a launched newsletter's layout in Stand
 		When the editor opens its layout editor
 		Then the palette override is "Opinion"
 		And "Show standfirst" is ticked
+
+	Scenario: An editor sets a custom footer email
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens its layout editor
+		And the editor enters "not-an-email" as the custom footer email
+		And the editor saves the newsletter layout
+		Then the custom footer email error is shown
+		When the editor enters "editor@theguardian.com" as the custom footer email
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens its layout editor
+		Then the custom footer email is "editor@theguardian.com"
