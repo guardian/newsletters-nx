@@ -98,16 +98,14 @@ Environment=NEWSLETTERS_API_READ_WRITE=${readOnly ? 'false' : 'true'}
 Environment=NEWSLETTERS_UI_SERVE=${readOnly ? 'false' : 'true'}
 Environment=NEWSLETTER_BUCKET_NAME=${bucketName}
 Environment=USE_IN_MEMORY_STORAGE=false
-Environment=USE_GUARDIAN_PERMISSIONS=true
 Environment=ENABLE_JWT_VERIFICATION=true
 Environment=ENABLE_DYNAMIC_IMAGE_SIGNING=${readOnly ? 'true' : 'false'}
 Environment=ENABLE_EMAIL_SERVICE=${enableEmailService}
 ${
-authentication ?
-`Environment=ALB_ARN=${authentication.albArn}
+	authentication
+		? `Environment=ALB_ARN=${authentication.albArn}
 Environment=GOOGLE_CLIENT_ID=${authentication.clientId}`
-:
- ''
+		: ''
 }
 [Install]
 WantedBy=multi-user.target
@@ -125,7 +123,6 @@ EOL`,
 		const toolAppName = 'newsletters-tool';
 		const apiAppName = 'newsletters-api';
 		const s3BucketSSMParameterId = 's3BucketName';
-		const userPermissionsSSMParameterId = 'userPermissions';
 
 		// To avoid exposing the bucket name publicly, fetches the bucket name from SSM (parameter store).
 
@@ -215,12 +212,6 @@ EOL`,
 			],
 		});
 
-		const userPermissions = new GuStringParameter(this, 'User Permissions', {
-			description: 'The JSON string of user permissions',
-			default: `/${this.stage}/${this.stack}/${toolAppName}/userPermissions`,
-			fromSSM: true,
-		});
-
 		const clientId = new GuStringParameter(this, 'Google Client ID', {
 			description: 'Google OAuth client ID',
 			default: `/${this.stage}/${this.stack}/${toolAppName}/googleClientId`,
@@ -233,9 +224,9 @@ EOL`,
 			access: { scope: AccessScope.PUBLIC },
 			certificateProps: { domainName: domainNameTool },
 			monitoringConfiguration: {
-				http5xxAlarm: { 
-					tolerated5xxPercentage: 20,                          // Scale threshold to 20%
-					numberOfMinutesAboveThresholdBeforeAlarm: 25,                         // Evaluates a 25-minute window
+				http5xxAlarm: {
+					tolerated5xxPercentage: 20, // Scale threshold to 20%
+					numberOfMinutesAboveThresholdBeforeAlarm: 25, // Evaluates a 25-minute window
 				},
 				snsTopicName: alarmsTopicName,
 				unhealthyInstancesAlarm: true,
@@ -285,9 +276,9 @@ EOL`,
 			access: { scope: AccessScope.PUBLIC },
 			certificateProps: { domainName: domainNameApi },
 			monitoringConfiguration: {
-				http5xxAlarm: { 
-					tolerated5xxPercentage: 20,                          // Scale threshold to 20%
-					numberOfMinutesAboveThresholdBeforeAlarm: 25,                         // Evaluates a 25-minute window
+				http5xxAlarm: {
+					tolerated5xxPercentage: 20, // Scale threshold to 20%
+					numberOfMinutesAboveThresholdBeforeAlarm: 25, // Evaluates a 25-minute window
 				},
 				snsTopicName: alarmsTopicName,
 				unhealthyInstancesAlarm: true,
@@ -316,17 +307,25 @@ EOL`,
 			dataType: ParameterDataType.TEXT,
 		});
 
-		const readOnlyEndpointApiKeyParam = `/${this.stage}/${this.stack}/${apiAppName}/readOnlyEndpointApiKey`;
-		const readOnlyEndpointApiKey = StringParameter.valueForStringParameter(
-			this,
-			readOnlyEndpointApiKeyParam,
-		);
+		const legacyReadOnlyEndpointApiKeyParam = `/${this.stage}/${this.stack}/${apiAppName}/readOnlyEndpointApiKey`;
+		const legacyReadOnlyEndpointApiKey =
+			StringParameter.valueForStringParameter(
+				this,
+				legacyReadOnlyEndpointApiKeyParam,
+			);
+
+		const primaryReadOnlyEndpointApiKey = SecretValue.secretsManager(
+			`${this.stage}/newsletters/${apiAppName}/readOnlyEndpointApiKey`,
+		).unsafeUnwrap();
 
 		new ApplicationListenerRule(this, 'ReadOnlyApiHeaderRule', {
 			listener: ec2AppApi.listener,
 			priority: 1,
 			conditions: [
-				ListenerCondition.httpHeader('X-Gu-API-Key', [readOnlyEndpointApiKey]),
+				ListenerCondition.httpHeader('X-Gu-API-Key', [
+					legacyReadOnlyEndpointApiKey,
+					primaryReadOnlyEndpointApiKey,
+				]),
 			],
 			targetGroups: [ec2AppApi.targetGroup],
 		});
@@ -403,14 +402,6 @@ EOL`,
 				devBucketSSMParameterName,
 			);
 
-			const devUserPermissionsParameterName =
-				NewslettersTool.getSSMParameterName(
-					'DEV',
-					this.stack,
-					toolAppName,
-					userPermissionsSSMParameterId,
-				);
-
 			const friendlyName =
 				'Run Newsletters tool locally' +
 				(this.stage === 'PROD'
@@ -427,10 +418,6 @@ EOL`,
 					// Read SSM 'bucketName' parameter
 					NewslettersTool.getSSMParameterPolicy(
 						`arn:aws:ssm:${this.region}:${this.account}:parameter${devBucketSSMParameterName}`,
-					),
-					// Read 'userPermissions' parameter
-					NewslettersTool.getSSMParameterPolicy(
-						`arn:aws:ssm:${this.region}:${this.account}:parameter${devUserPermissionsParameterName}`,
 					),
 					// R/W access to storage for newsletters data.
 					NewslettersTool.readWriteDataStorageBucketPolicy(
