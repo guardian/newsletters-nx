@@ -9,6 +9,7 @@ import { Badge } from '@guardian/stand/Badge';
 import { Button } from '@guardian/stand/Button';
 import { IconButton } from '@guardian/stand/IconButton';
 import { InlineMessage } from '@guardian/stand/InlineMessage';
+import { Tooltip } from '@guardian/stand/Tooltip';
 import { Typography } from '@guardian/stand/Typography';
 import type { ReactNode } from 'react';
 import { useId } from 'react';
@@ -38,9 +39,10 @@ const countBadgeStyles = css`
 	color: ${semanticColors.text.blue};
 `;
 
-const descriptionStyles = css`
-	color: ${semanticColors.text.weak};
-	margin-top: -${baseSpacing['8Px']};
+const labelStyles = css`
+	display: flex;
+	align-items: center;
+	gap: ${baseSpacing['8Px']};
 `;
 
 const listStyles = css`
@@ -115,20 +117,18 @@ export const ArrayFieldCard = ({
 	return (
 		<div role="group" aria-labelledby={labelId} css={cardStyles}>
 			<div css={headerStyles}>
-				<Typography id={labelId} variant="labelFormMd" element="span">
-					{label}
-				</Typography>
+				<span css={labelStyles}>
+					<Typography id={labelId} variant="labelFormMd" element="span">
+						{label}
+					</Typography>
+					{description && <Tooltip>{description}</Tooltip>}
+				</span>
 				<Badge size="xs" weight="light" cssOverrides={countBadgeStyles}>
 					{countLabel(count)}
 				</Badge>
 			</div>
-			{description && (
-				<Typography variant="helpTextFormMd" css={descriptionStyles}>
-					{description}
-				</Typography>
-			)}
 			{count === 0 ? (
-				<Typography variant="bodySm" css={emptyStyles}>
+				<Typography variant="bodySm" cssOverrides={emptyStyles}>
 					No items
 				</Typography>
 			) : (

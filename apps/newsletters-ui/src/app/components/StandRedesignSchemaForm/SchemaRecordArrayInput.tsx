@@ -72,7 +72,7 @@ export const SchemaRecordArrayInput: FunctionComponent<
 					onRemove={() => deleteRecordIndex(index)}
 					readOnly={readOnly}
 					header={
-						<Typography variant="labelFormMd" element="h4">
+						<Typography variant="labelFormMd" element="span">
 							Item {index + 1}
 						</Typography>
 					}
