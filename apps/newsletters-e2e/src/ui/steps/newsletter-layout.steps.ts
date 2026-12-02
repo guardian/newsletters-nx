@@ -153,3 +153,28 @@ Then('the palette override is {string}', async ({ page }, option: string) => {
 Then('{string} is ticked', async ({ page }, label: string) => {
 	await expect(page.getByLabel(label, { exact: true })).toBeChecked();
 });
+// The preview column is the one holding the email preview.
+const layoutColumns = (page: Page) => [
+	page.getByRole('group', { name: 'Layout options' }),
+	page.getByRole('region', { name: 'Email preview' }).locator('..'),
+];
+Then(
+	'the layout options and the preview each fit on the screen',
+	async ({ page }) => {
+		await expect(
+			page.getByRole('heading', { name: 'Edit newsletter layout' }),
+		).toBeVisible();
+		const viewportHeight = page.viewportSize()?.height ?? 0;
+		for (const column of layoutColumns(page)) {
+			const box = await column.boundingBox();
+			expect(box).not.toBeNull();
+			expect(
+				Math.round((box?.y ?? 0) + (box?.height ?? 0)),
+			).toBeLessThanOrEqual(viewportHeight);
+		}
+		// So Save and Cancel stay in view while either column is scrolled.
+		await expect(
+			page.getByRole('button', { name: 'Save layout' }),
+		).toBeInViewport();
+	},
+);
