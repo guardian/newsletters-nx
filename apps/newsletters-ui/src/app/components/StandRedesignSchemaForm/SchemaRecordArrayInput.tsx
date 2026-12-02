@@ -1,6 +1,7 @@
 import { Typography } from '@guardian/stand/Typography';
 import { getEmptySchemaData } from '@newsletters-nx/newsletters-data-client';
 import type { PrimitiveRecord } from '@newsletters-nx/newsletters-data-client';
+import { useState } from 'react';
 import type { FunctionComponent } from 'react';
 import type { ZodObject, ZodRawShape } from 'zod';
 import { isPrimitiveRecord } from '../../util';
@@ -30,6 +31,10 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		readOnly,
 	} = props;
 
+	// Touched fields per record, so a field only shows its error once edited
+	// (or once the whole form is showing errors).
+	const [touched, setTouched] = useState<Array<Set<string>>>([]);
+
 	const addNew = () => {
 		const newRecord = getEmptySchemaData(recordSchema, {
 			unwrapOptionals: true,
@@ -43,10 +48,20 @@ export const SchemaRecordArrayInput: FunctionComponent<
 	};
 
 	const deleteRecordIndex = (index: number) => {
+		setTouched((prev) => [...prev.slice(0, index), ...prev.slice(index + 1)]);
 		inputHandler([...value.slice(0, index), ...value.slice(index + 1)]);
 	};
 
-	const editRecordIndex = (index: number, updatedRecord: PrimitiveRecord) => {
+	const editRecordIndex = (
+		index: number,
+		updatedRecord: PrimitiveRecord,
+		key: string,
+	) => {
+		setTouched((prev) => {
+			const next = [...prev];
+			next[index] = new Set(prev[index]).add(key);
+			return next;
+		});
 		inputHandler([
 			...value.slice(0, index),
 			updatedRecord,
@@ -80,11 +95,12 @@ export const SchemaRecordArrayInput: FunctionComponent<
 					<RecordInput
 						record={record}
 						recordSchema={recordSchema}
-						editRecord={(updatedRecord) => {
-							editRecordIndex(index, updatedRecord);
+						editRecord={(updatedRecord, key) => {
+							editRecordIndex(index, updatedRecord, key);
 						}}
 						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
 						showErrors={showErrors}
+						touchedFields={touched[index]}
 					/>
 				</ArrayFieldItem>
 			))}
