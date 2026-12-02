@@ -26,13 +26,6 @@ export type UserProfile = Partial<{
 	iss: string;
 }>;
 
-export enum UserAccessLevel {
-	Developer = 0, // Can do everything
-	Editor = 1, // Can edit and launch newsletters
-	// Drafter = 2, // Intentionally removed.
-	Viewer = 3, // Read-only access
-}
-
 export const UserPermissionsSchema = z.object({
 	editEverything: z.boolean(), // Can Edit everything (except JSON)
 	useJsonEditor: z.boolean(), // Can Edit JSON using the JSON editor
@@ -46,8 +39,6 @@ export const NewsletterToolPermissionSchema = z.toZod<keyof UserPermissions>()(
 export type NewsletterToolPermission = z.infer<
 	typeof NewsletterToolPermissionSchema
 >;
-
-export const permissionsDataSchema = z.record(z.string(), z.int().min(0));
 
 /**
  *
@@ -70,15 +61,3 @@ export const grantAll = (): UserPermissions => ({
 	editEverything: true,
 	useJsonEditor: true,
 });
-
-export const levelToPermissions = (
-	accessLevel: UserAccessLevel,
-): UserPermissions => {
-	return {
-		editEverything: [
-			UserAccessLevel.Developer,
-			UserAccessLevel.Editor,
-		].includes(accessLevel),
-		useJsonEditor: [UserAccessLevel.Developer].includes(accessLevel),
-	};
-};
