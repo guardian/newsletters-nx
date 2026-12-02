@@ -67,4 +67,10 @@ describe('ArrayInput', () => {
 
 		expect(screen.queryByRole('button')).toBeNull();
 	});
+
+	it('shows the placeholder in empty items', () => {
+		renderArrayInput({ data: [''], placeholder: 'Section title' });
+
+		expect(itemInput(1).placeholder).toBe('Section title');
+	});
 });

@@ -14,7 +14,8 @@ import { Typography } from '@guardian/stand/Typography';
 import type { ReactNode } from 'react';
 import { useId } from 'react';
 
-const cardStyles = css`
+/** The raised panel that holds a field, as used for array fields. */
+export const fieldPanelStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -42,7 +43,7 @@ const countBadgeStyles = css`
 const labelStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['8Px']};
+	gap: ${baseSpacing['4Px']};
 `;
 
 const listStyles = css`
@@ -50,15 +51,26 @@ const listStyles = css`
 	margin: 0;
 	padding: 0;
 	list-style: none;
+`;
+
+// Records are boxed, so each one's fields are kept together.
+const boxedListStyles = css`
 	border: 1px solid ${semanticColors.border.strong};
 	border-radius: ${semanticRadius.cornerSm};
+`;
+
+// Single values are rows of an input and its remove button.
+const plainListStyles = css`
+	display: flex;
+	flex-direction: column;
+	gap: ${semanticSpacing.stackMd};
 `;
 
 const emptyStyles = css`
 	color: ${semanticColors.text.weak};
 `;
 
-const itemStyles = css`
+const boxedItemStyles = css`
 	&:not(:last-of-type) {
 		border-bottom: 1px solid ${semanticColors.border.weak};
 	}
@@ -69,6 +81,12 @@ const itemRowStyles = css`
 	align-items: center;
 	gap: ${baseSpacing['16Px']};
 	padding: ${semanticSpacing.stackSm};
+`;
+
+const plainItemRowStyles = css`
+	display: flex;
+	align-items: flex-end;
+	gap: ${baseSpacing['10Px']};
 `;
 
 const itemHeaderStyles = css`
@@ -94,6 +112,11 @@ interface ArrayFieldCardProps {
 	description?: string;
 	error?: string;
 	readOnly?: boolean;
+	/**
+	 * List the items as plain rows rather than boxed, for arrays of single
+	 * values. Use with `plain` `ArrayFieldItem`s.
+	 */
+	plain?: boolean;
 	/** The `ArrayFieldItem`s, one per entry in the array. */
 	children: ReactNode;
 }
@@ -110,12 +133,13 @@ export const ArrayFieldCard = ({
 	description,
 	error,
 	readOnly,
+	plain,
 	children,
 }: ArrayFieldCardProps) => {
 	const labelId = useId();
 
 	return (
-		<div role="group" aria-labelledby={labelId} css={cardStyles}>
+		<div role="group" aria-labelledby={labelId} css={fieldPanelStyles}>
 			<div css={headerStyles}>
 				<span css={labelStyles}>
 					<Typography id={labelId} variant="labelFormMd" element="span">
@@ -132,7 +156,9 @@ export const ArrayFieldCard = ({
 					No items
 				</Typography>
 			) : (
-				<ul css={listStyles}>{children}</ul>
+				<ul css={[listStyles, plain ? plainListStyles : boxedListStyles]}>
+					{children}
+				</ul>
 			)}
 			{error && <InlineMessage level="error">{error}</InlineMessage>}
 			{!readOnly && (
@@ -149,6 +175,8 @@ interface ArrayFieldItemProps {
 	removeLabel: string;
 	onRemove: () => void;
 	readOnly?: boolean;
+	/** A plain row, for a single value in a `plain` `ArrayFieldCard`. */
+	plain?: boolean;
 	/** Shown beside the remove button: a heading for records, the input for strings. */
 	header: ReactNode;
 	/** Rendered beneath the header row, e.g. the record's fields. */
@@ -160,16 +188,24 @@ export const ArrayFieldItem = ({
 	removeLabel,
 	onRemove,
 	readOnly,
+	plain,
 	header,
 	children,
 }: ArrayFieldItemProps) => (
-	<li css={itemStyles}>
-		<div css={[itemRowStyles, children ? itemHeaderStyles : undefined]}>
+	<li css={plain ? undefined : boxedItemStyles}>
+		<div
+			css={
+				plain
+					? plainItemRowStyles
+					: [itemRowStyles, children ? itemHeaderStyles : undefined]
+			}
+		>
 			<div css={itemGrowStyles}>{header}</div>
 			{!readOnly && (
 				<IconButton
 					symbol="remove"
-					size="sm"
+					// The same height as the input beside it.
+					size={plain ? 'md' : 'sm'}
 					variant="tertiary"
 					ariaLabel={removeLabel}
 					onPress={onRemove}
