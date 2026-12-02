@@ -4,15 +4,21 @@ import { Checkbox } from '@guardian/stand/Checkbox';
 import { Option, Select } from '@guardian/stand/Select';
 import { TextInput } from '@guardian/stand/TextInput';
 import { Typography } from '@guardian/stand/Typography';
-import { themeEnumSchema } from '@newsletters-nx/newsletters-data-client';
+import {
+	renderingOptionsSchema,
+	themeEnumSchema,
+} from '@newsletters-nx/newsletters-data-client';
 import type { FC, ReactNode } from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { humanize } from '../lib/format';
 import type {
 	LayoutSettingErrors,
 	LayoutSettingKey,
 	LayoutSettings,
+	SubheadingSettingKey,
 } from '../lib/newsletter-layout';
+import { fieldPanelStyles } from './StandRedesignSchemaForm/ArrayFieldCard';
+import { ArrayInput } from './StandRedesignSchemaForm/ArrayInput';
 
 export type ChangeLayoutSetting = <K extends LayoutSettingKey>(
 	key: K,
@@ -36,28 +42,78 @@ const groupStyles = css`
 	& + & {
 		border-top: 1px solid ${semanticColors.border.weak};
 	}
-	h2 {
+`;
+
+const groupHeadingStyles = css`
+	display: flex;
+	flex-direction: column;
+	gap: ${semanticSpacing.stackXs};
+	h2,
+	p {
 		margin: 0;
+	}
+	p {
+		color: ${semanticColors.text.weak};
 	}
 `;
 
 const FieldGroup = ({
 	title,
+	description,
 	children,
 }: {
 	title: string;
+	description?: string;
 	children?: ReactNode;
 }) => (
 	<section aria-label={title} css={groupStyles}>
-		<Typography element="h2" variant="headingXl">
-			{title}
-		</Typography>
+		<div css={groupHeadingStyles}>
+			<Typography element="h2" variant="headingXl">
+				{title}
+			</Typography>
+			{description && (
+				<Typography element="p" variant="helpTextFormMd">
+					{description}
+				</Typography>
+			)}
+		</div>
 		{children}
 	</section>
 );
 
-// The option for no palette override, so the newsletter's own pillar is used.
-const NO_PALETTE_OVERRIDE = 'none';
+// A field in its own raised panel, as in the Body options design.
+const panelStyles = css`
+	align-items: stretch;
+	gap: ${semanticSpacing.stackXs};
+`;
+
+const FieldPanel = ({
+	label,
+	children,
+}: {
+	/** A heading for the panel, when the field inside has no label of its own. */
+	label?: string;
+	children: ReactNode;
+}) => {
+	const labelId = useId();
+	return (
+		<div
+			role={label ? 'group' : undefined}
+			aria-labelledby={label ? labelId : undefined}
+			css={[fieldPanelStyles, panelStyles]}
+		>
+			{label && (
+				<Typography id={labelId} variant="labelFormMd" element="span">
+					{label}
+				</Typography>
+			)}
+			{children}
+		</div>
+	);
+};
+
+// The option for no setting, so the template's default is used.
+const NONE = 'none';
 
 const PaletteOverrideField = ({
 	settings,
@@ -65,13 +121,13 @@ const PaletteOverrideField = ({
 }: NewsletterLayoutFieldsProps) => (
 	<Select
 		label="Palette override"
-		value={settings.paletteOverride ?? NO_PALETTE_OVERRIDE}
+		value={settings.paletteOverride ?? NONE}
 		// None isn't a theme, so it parses to undefined and clears the override.
 		onChange={(key) =>
 			onChange('paletteOverride', themeEnumSchema.safeParse(key).data)
 		}
 	>
-		<Option id={NO_PALETTE_OVERRIDE}>None</Option>
+		<Option id={NONE}>None</Option>
 		{themeEnumSchema.options.map((theme) => (
 			<Option key={theme} id={theme}>
 				{humanize(theme)}
@@ -100,6 +156,126 @@ const HeroOptionFields = ({
 			{label}
 		</Checkbox>
 	));
+
+const bulletListStyleSchema = renderingOptionsSchema.shape.bulletListStyle;
+
+const BulletListStyleField = ({
+	settings,
+	onChange,
+}: NewsletterLayoutFieldsProps) => (
+	<FieldPanel>
+		<Select
+			label="Bullet list style"
+			fluid
+			value={settings.bulletListStyle ?? NONE}
+			// None isn't a style, so it parses to undefined and the template decides.
+			onChange={(key) =>
+				onChange('bulletListStyle', bulletListStyleSchema.safeParse(key).data)
+			}
+		>
+			<Option id={NONE}>None</Option>
+			{bulletListStyleSchema.unwrap().options.map((style) => (
+				<Option key={style} id={style}>
+					{humanize(style)}
+				</Option>
+			))}
+		</Select>
+	</FieldPanel>
+);
+
+const BreakingNewsField = ({
+	settings,
+	onChange,
+}: NewsletterLayoutFieldsProps) => (
+	<FieldPanel label="Breaking news">
+		<Checkbox
+			isSelected={settings.includeBreakingNews ?? false}
+			onChange={(isSelected) => onChange('includeBreakingNews', isSelected)}
+		>
+			Include breaking news section
+		</Checkbox>
+	</FieldPanel>
+);
+
+const subheadingFields = [
+	{
+		key: 'linkListSubheading',
+		label: 'Link list sections',
+		description: 'Sections under these subheadings are shown as link lists.',
+	},
+	{
+		key: 'questionBlockSubheading',
+		label: 'Question block sections',
+		description:
+			'Sections under these subheadings are shown as question blocks.',
+	},
+	{
+		key: 'podcastSubheading',
+		label: 'Podcast sections',
+		description: 'Sections under these subheadings are shown as podcasts.',
+	},
+	{
+		key: 'darkThemeSubheading',
+		label: 'Dark subheading sections',
+		description: 'Sections under these subheadings have a dark background.',
+	},
+] as const satisfies ReadonlyArray<{
+	key: SubheadingSettingKey;
+	label: string;
+	description: string;
+}>;
+
+const SubheadingField = ({
+	settings,
+	onChange,
+	errors,
+	showAllErrors,
+	field: { key, label, description },
+}: NewsletterLayoutFieldsProps & {
+	field: (typeof subheadingFields)[number];
+}) => {
+	// Wait until the editor leaves a subheading, so a new one isn't an error
+	// before they have typed it.
+	const [left, setLeft] = useState(false);
+	const error = left || showAllErrors ? errors?.[key] : undefined;
+	return (
+		<div
+			onBlur={(event) => {
+				if (event.target instanceof HTMLInputElement) {
+					setLeft(true);
+				}
+			}}
+		>
+			<ArrayInput
+				label={label}
+				description={description}
+				placeholder="Section title"
+				data={settings[key] ?? []}
+				// With no subheadings left, the setting is removed.
+				change={(subheadings) =>
+					onChange(key, subheadings.length > 0 ? subheadings : undefined)
+				}
+				validationWarning={error}
+			/>
+		</div>
+	);
+};
+
+const bodyFieldsStyles = css`
+	display: flex;
+	flex-direction: column;
+	gap: ${semanticSpacing.stackMd};
+`;
+
+const BodyOptionFields = (props: NewsletterLayoutFieldsProps) => (
+	<div css={bodyFieldsStyles}>
+		<BulletListStyleField {...props} />
+		<BreakingNewsField {...props} />
+		{subheadingFields.map((field) => (
+			<SubheadingField key={field.key} {...props} field={field} />
+		))}
+	</div>
+);
 
 const ContactEmailField = ({
 	settings,
@@ -140,7 +316,12 @@ export const NewsletterLayoutFields: FC<NewsletterLayoutFieldsProps> = (
 		<FieldGroup title="Hero options">
 			<HeroOptionFields {...props} />
 		</FieldGroup>
-		<FieldGroup title="Body options" />
+		<FieldGroup
+			title="Body options"
+			description="Controls body section options of the newsletter"
+		>
+			<BodyOptionFields {...props} />
+		</FieldGroup>
 		<FieldGroup title="Footer options">
 			<ContactEmailField {...props} />
 		</FieldGroup>

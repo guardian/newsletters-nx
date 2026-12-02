@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
 	changedLayoutSettingKeys,
 	editLayoutHref,
+	emptySubheadingMessage,
 	hasNewsletterLayout,
 	initialLayoutSettings,
 	layoutSettingErrors,
@@ -159,6 +160,29 @@ describe('checking layout settings', () => {
 			layoutSettingErrors(invalidSaved, {
 				...invalidSaved,
 				displayStandfirst: true,
+			}),
+		).toEqual({});
+	});
+
+	it('rejects empty subheadings', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				linkListSubheading: ['Elsewhere', ''],
+				darkThemeSubheading: ['   '],
+			}),
+		).toEqual({
+			linkListSubheading: emptySubheadingMessage,
+			darkThemeSubheading: emptySubheadingMessage,
+		});
+	});
+
+	it('accepts filled-in subheadings and removing them all', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				questionBlockSubheading: ['Ask us'],
+				podcastSubheading: undefined,
 			}),
 		).toEqual({});
 	});
