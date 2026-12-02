@@ -1,4 +1,5 @@
 import { newsletterCategoriesSchema } from '@newsletters-nx/newsletters-data-client';
+import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { createFixtureNewsletter } from '@newsletters-internal/e2e/helpers/test-fixtures';
 import type { NamedNewsletterRef } from './fixtures';
@@ -10,6 +11,18 @@ const launched = (ref: NamedNewsletterRef | undefined) => {
 	}
 	return ref;
 };
+const layoutPages: Record<string, string> = {
+	preview: 'layout',
+	editor: 'layout/edit',
+};
+const allowLayoutEditing =
+	(editEverything: boolean) =>
+	async ({ page }: { page: Page }) => {
+		await page.route('**/api/user/permissions', (route) =>
+			route.fulfill({ json: { ok: true, data: { editEverything } } }),
+		);
+	};
+
 Given('the layout sample renderer is available', async ({ page }) => {
 	await page.route('**/api/rendering-templates/preview', (route) =>
 		route.fulfill({
@@ -29,22 +42,30 @@ Given(
 		namedNewsletters.refsByName['layout'] = { kind: 'launched', ...ref };
 	},
 );
-Given('layout editing is allowed', async ({ page }) => {
-	await page.route('**/api/user/permissions', (route) =>
-		route.fulfill({ json: { ok: true, data: { editEverything: true } } }),
-	);
+Given('the Stand layout editor is switched on', async ({ page }) => {
+	await page.addInitScript(() => {
+		window.localStorage.setItem('switch-layout-editor', 'true');
+	});
 });
+Given('layout editing is allowed', allowLayoutEditing(true));
+Given('layout editing is not allowed', allowLayoutEditing(false));
 When(
 	'the editor opens its layout {word}',
 	async ({ page, namedNewsletters }, destination: string) => {
 		const ref = launched(namedNewsletters.refsByName['layout']);
 		await page.goto(
-			`/newsletters/${ref.identityName}/${destination === 'preview' ? 'layout' : 'details'}`,
+			`/newsletters/${ref.identityName}/${layoutPages[destination] ?? 'details'}`,
 		);
 	},
 );
 When('the editor reloads the layout preview', async ({ page }) => {
 	await page.reload();
+});
+When('the editor chooses Edit layout', async ({ page }) => {
+	await page.getByRole('link', { name: 'Edit layout', exact: true }).click();
+});
+When('the editor cancels the newsletter layout changes', async ({ page }) => {
+	await page.getByRole('button', { name: 'Cancel', exact: true }).click();
 });
 Then('the saved layout preview and both tabs are shown', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Layout' })).toHaveAttribute(
@@ -64,6 +85,36 @@ Then('the Edit layout action is shown', async ({ page }) => {
 		page.getByRole('link', { name: 'Edit layout', exact: true }),
 	).toBeVisible();
 });
+Then('the Edit layout action is not shown', async ({ page }) => {
+	await expect(
+		page.getByRole('link', { name: 'Edit layout', exact: true }),
+	).toHaveCount(0);
+});
+Then(
+	'the Edit newsletter layout page is shown with a preview',
+	async ({ page, namedNewsletters }) => {
+		const ref = launched(namedNewsletters.refsByName['layout']);
+		await expect(page).toHaveURL(
+			new RegExp(`/newsletters/${ref.identityName}/layout/edit$`),
+		);
+		await expect(
+			page.getByRole('heading', { name: 'Edit newsletter layout' }),
+		).toBeVisible();
+		await expect(
+			page.getByRole('group', { name: 'Layout options' }),
+		).toBeVisible();
+		await expect(
+			page.getByRole('button', { name: 'Save layout' }),
+		).toBeDisabled();
+		await expect(
+			page
+				.getByTitle('preview', { exact: true })
+				.contentFrame()
+				.getByRole('heading', { name: 'Sample edition' }),
+		).toBeVisible();
+		await expect(page.getByRole('tab', { name: 'Layout' })).toHaveCount(0);
+	},
+);
 Then('no Layout tab is offered', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Details' })).toBeVisible();
 	await expect(page.getByRole('tab', { name: 'Layout' })).toHaveCount(0);

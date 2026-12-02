@@ -18,6 +18,7 @@ import {
 } from 'react-router-dom';
 import { usePermissions } from '../../hooks/user-hooks';
 import {
+	editLayoutHref,
 	hasNewsletterLayout,
 	newsletterLayoutPath,
 } from '../../lib/newsletter-layout';
@@ -106,7 +107,7 @@ export const NewsletterLayoutView = () => {
 							useHref={useHref}
 						>
 							<LinkButton
-								href={`/launched/rendering-options/${encodeURIComponent(id)}`}
+								href={editLayoutHref(id)}
 								variant="tertiary"
 								size="md"
 								icon="edit"
