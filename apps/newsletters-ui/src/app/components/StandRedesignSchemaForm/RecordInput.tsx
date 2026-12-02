@@ -9,6 +9,8 @@ interface Props {
 	recordSchema: ZodObject<ZodRawShape>;
 	editRecord: { (record: PrimitiveRecord, key: string): void };
 	maxOptionsForRadioButtons?: number;
+	/** Friendly text for a field's options, by field and then value. */
+	optionLabels?: Record<string, Record<string, string>>;
 	showErrors: boolean;
 	touchedFields?: Set<string>;
 }
@@ -18,6 +20,7 @@ export const RecordInput = ({
 	recordSchema,
 	editRecord,
 	maxOptionsForRadioButtons,
+	optionLabels,
 	showErrors,
 	touchedFields,
 }: Props) => {
@@ -42,6 +45,7 @@ export const RecordInput = ({
 			showErrors={showErrors}
 			touchedFields={touchedFields}
 			maxOptionsForRadioButtons={maxOptionsForRadioButtons}
+			optionLabels={optionLabels}
 			nested
 		/>
 	);

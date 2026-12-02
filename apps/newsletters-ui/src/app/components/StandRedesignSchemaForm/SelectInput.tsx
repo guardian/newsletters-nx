@@ -12,6 +12,8 @@ export const StandSelectInput: FunctionComponent<
 		StandardFormProps & {
 			value: string | undefined;
 			options: string[];
+			/** Friendly text for options, by value. Others show their value. */
+			optionLabels?: Record<string, string>;
 		}
 > = (props) => {
 	const {
@@ -19,6 +21,7 @@ export const StandSelectInput: FunctionComponent<
 		description,
 		optional,
 		options,
+		optionLabels,
 		inputHandler,
 		label = 'value',
 	} = props;
@@ -44,8 +47,10 @@ export const StandSelectInput: FunctionComponent<
 		>
 			{optional && <Option value={{ EMPTY_STRING }}>[none]</Option>}
 			{options.map((option) => (
-				// eslint-disable-next-line react/jsx-key -- There are no unique values to use as keys.
-				<Option value={{ option }}>{option}</Option>
+				// The id keeps the value selectable when the text is a friendly label.
+				<Option key={option} id={option}>
+					{optionLabels?.[option] ?? option}
+				</Option>
 			))}
 		</Select>
 	);

@@ -16,6 +16,8 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		inputHandler: { (newValue: FieldValue): void };
 		recordSchema: ZodObject<ZodRawShape>;
 		maxOptionsForRadioButtons?: number;
+		/** Friendly text for a field's options, by field and then value. */
+		optionLabels?: Record<string, Record<string, string>>;
 		showErrors: boolean;
 		description?: string;
 	}
@@ -26,6 +28,7 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		inputHandler,
 		recordSchema,
 		maxOptionsForRadioButtons,
+		optionLabels,
 		showErrors,
 		description,
 		readOnly,
@@ -99,6 +102,7 @@ export const SchemaRecordArrayInput: FunctionComponent<
 							editRecordIndex(index, updatedRecord, key);
 						}}
 						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
+						optionLabels={optionLabels}
 						showErrors={showErrors}
 						touchedFields={touched[index]}
 					/>
