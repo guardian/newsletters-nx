@@ -27,7 +27,6 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		maxOptionsForRadioButtons,
 		showErrors,
 		description,
-		error,
 		readOnly,
 	} = props;
 
@@ -61,7 +60,8 @@ export const SchemaRecordArrayInput: FunctionComponent<
 			count={value.length}
 			onAdd={addNew}
 			description={description}
-			error={error}
+			// No `error` here: the array-level message repeats the first item field's
+			// error, which RecordInput already shows beside that field.
 			readOnly={readOnly}
 		>
 			{value.map((record, index) => (
