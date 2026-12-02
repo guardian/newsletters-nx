@@ -59,10 +59,10 @@ const PaletteOverrideField = ({
 	<Select
 		label="Palette override"
 		value={settings.paletteOverride ?? NO_PALETTE_OVERRIDE}
-		onChange={(key) => {
-			const parsed = themeEnumSchema.safeParse(key);
-			onChange('paletteOverride', parsed.success ? parsed.data : undefined);
-		}}
+		// None isn't a theme, so it parses to undefined and clears the override.
+		onChange={(key) =>
+			onChange('paletteOverride', themeEnumSchema.safeParse(key).data)
+		}
 	>
 		<Option id={NO_PALETTE_OVERRIDE}>None</Option>
 		{themeEnumSchema.options.map((theme) => (
@@ -73,18 +73,12 @@ const PaletteOverrideField = ({
 	</Select>
 );
 
-type HeroOptionKey =
-	| 'displayDate'
-	| 'displayStandfirst'
-	| 'displayImageCaptions'
-	| 'darkHeadlineBackground';
-
-const heroOptions: ReadonlyArray<{ key: HeroOptionKey; label: string }> = [
+const heroOptions = [
 	{ key: 'displayDate', label: 'Show date' },
 	{ key: 'displayStandfirst', label: 'Show standfirst' },
 	{ key: 'displayImageCaptions', label: 'Show image captions' },
 	{ key: 'darkHeadlineBackground', label: 'Dark headline background' },
-];
+] as const satisfies ReadonlyArray<{ key: LayoutSettingKey; label: string }>;
 
 const HeroOptionFields = ({
 	settings,

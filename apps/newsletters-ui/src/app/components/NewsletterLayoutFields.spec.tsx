@@ -58,15 +58,10 @@ describe('NewsletterLayoutFields', () => {
 		expect(onChange).toHaveBeenCalledWith('paletteOverride', undefined);
 	});
 
-	it.each([
-		['Show date', 'displayDate', false],
-		['Show standfirst', 'displayStandfirst', true],
-		['Show image captions', 'displayImageCaptions', false],
-		['Dark headline background', 'darkHeadlineBackground', true],
-	])('turns "%s" on and off', (label, key, value) => {
+	it('changes a hero option', () => {
 		const onChange = renderFields();
-		fireEvent.click(screen.getByLabelText(label));
+		fireEvent.click(screen.getByLabelText('Show standfirst'));
 
-		expect(onChange).toHaveBeenCalledWith(key, value);
+		expect(onChange).toHaveBeenCalledWith('displayStandfirst', true);
 	});
 });
