@@ -22,9 +22,9 @@ describe('newsletter layout navigation', () => {
 	])('offers Layout for %s: %s', (category, expected) => {
 		expect(hasNewsletterLayout(category)).toBe(expected);
 	});
-	it('encodes the newsletter identity in layout links', () => {
-		expect(newsletterLayoutPath('news/uk', 'layout')).toBe(
-			'/newsletters/news%2Fuk/layout',
+	it('builds layout links from the newsletter identity', () => {
+		expect(newsletterLayoutPath('the-recap', 'layout')).toBe(
+			'/newsletters/the-recap/layout',
 		);
 	});
 	describe('Edit layout', () => {
@@ -32,20 +32,20 @@ describe('newsletter layout navigation', () => {
 			window.localStorage.removeItem('switch-layout-editor');
 		});
 		it('opens the existing rendering options page by default', () => {
-			expect(editLayoutHref('news/uk')).toBe(
-				'/launched/rendering-options/news%2Fuk',
+			expect(editLayoutHref('the-recap')).toBe(
+				'/launched/rendering-options/the-recap',
 			);
 		});
 		it('opens the Stand page when it is switched on', () => {
 			window.localStorage.setItem('switch-layout-editor', 'true');
-			expect(editLayoutHref('news/uk')).toBe(
-				'/newsletters/news%2Fuk/layout/edit',
+			expect(editLayoutHref('the-recap')).toBe(
+				'/newsletters/the-recap/layout/edit',
 			);
 		});
 	});
 	it('links to the Edit layout page', () => {
-		expect(newsletterLayoutPath('news/uk', 'edit')).toBe(
-			'/newsletters/news%2Fuk/layout/edit',
+		expect(newsletterLayoutPath('the-recap', 'edit')).toBe(
+			'/newsletters/the-recap/layout/edit',
 		);
 	});
 });

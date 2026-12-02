@@ -41,7 +41,6 @@ const PREVIEW_DELAY_MS = 300;
 const mainStyles = css`
 	box-sizing: border-box;
 	width: 100%;
-	min-width: 0;
 	max-width: 1280px;
 	margin-inline: auto;
 	padding: ${baseSpacing['24Px']};
