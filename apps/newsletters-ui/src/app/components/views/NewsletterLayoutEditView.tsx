@@ -28,6 +28,10 @@ import {
 	layoutSettingErrors,
 	newsletterLayoutPath,
 } from '../../lib/newsletter-layout';
+import {
+	layoutEditorSideBySide,
+	layoutEditorStacked,
+} from '../../lib/stand-layout';
 import type { NewsletterLayoutEditData } from '../../loaders/newsletter-layout';
 import { DiscardLayoutChangesDialog } from '../edition-layouts/DiscardLayoutChangesDialog';
 import { NewsletterDetailHeader } from '../NewsletterDetailHeader';
@@ -51,8 +55,23 @@ const mainStyles = css`
 	}
 `;
 
+// While the options and preview are side by side, the page fills the space
+// under the top bar: the options scroll on their own, and the preview scrolls
+// the email inside its frame. The bottom padding matches the sides.
+const editorMainStyles = css`
+	${layoutEditorSideBySide} {
+		min-height: 0;
+	}
+`;
+
 const formStyles = css`
 	min-width: 0;
+	${layoutEditorSideBySide} {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 0;
+	}
 	background: ${semanticColors.bg.base};
 	border: 1px solid ${semanticColors.border.weak};
 	border-radius: ${semanticRadius.cornerSm};
@@ -93,7 +112,13 @@ const errorStyles = css`
 const columnsStyles = css`
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-	@media (max-width: 600px) {
+	${layoutEditorSideBySide} {
+		flex: 1;
+		min-height: 0;
+		/* Keeps each column to the space left, so long options scroll. */
+		grid-template-rows: minmax(0, 1fr);
+	}
+	${layoutEditorStacked} {
 		grid-template-columns: minmax(0, 1fr);
 	}
 `;
@@ -102,13 +127,24 @@ const optionsStyles = css`
 	min-width: 0;
 	padding-inline: ${semanticSpacing.stackMd};
 	background: ${semanticColors.bg.raisedLevel2};
+	${layoutEditorSideBySide} {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
 `;
 
 const previewStyles = css`
 	min-width: 0;
 	padding: ${semanticSpacing.stackMd};
 	border-inline-start: 1px solid ${semanticColors.border.weak};
-	@media (max-width: 600px) {
+	/* The preview fills the column and scrolls the email itself, so the column
+	 * never scrolls. */
+	${layoutEditorSideBySide} {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+	${layoutEditorStacked} {
 		border-inline-start: 0;
 		border-top: 1px solid ${semanticColors.border.weak};
 	}
@@ -237,7 +273,10 @@ const Editor = ({ newsletter }: { newsletter: NewsletterData }) => {
 							/>
 						</div>
 						<div css={previewStyles}>
-							<NewsletterLayoutPreview newsletter={previewNewsletter} />
+							<NewsletterLayoutPreview
+								newsletter={previewNewsletter}
+								fillHeight
+							/>
 						</div>
 					</div>
 				</fieldset>
@@ -268,7 +307,10 @@ export const NewsletterLayoutEditView = () => {
 		return <Navigate to={newsletterLayoutPath(id, 'layout')} replace />;
 	}
 	return (
-		<Layout.Main css={[mainStyles, spacerStyles]}>
+		<Layout.Main
+			paddingBottom={false}
+			css={[mainStyles, spacerStyles, editorMainStyles]}
+		>
 			<NewsletterDetailHeader newsletter={newsletter} />
 			<Editor key={newsletter.listId} newsletter={newsletter} />
 		</Layout.Main>
