@@ -79,7 +79,7 @@ const itemGrowStyles = css`
 `;
 
 const itemBodyStyles = css`
-	padding: 0 ${semanticSpacing.stackSm} ${semanticSpacing.stackSm};
+	padding: ${semanticSpacing.stackSm};
 `;
 
 const countLabel = (count: number) =>
@@ -136,7 +136,7 @@ export const ArrayFieldCard = ({
 			)}
 			{error && <InlineMessage level="error">{error}</InlineMessage>}
 			{!readOnly && (
-				<Button variant="secondary" size="xs" icon="add" onPress={onAdd}>
+				<Button variant="tertiary" size="xs" icon="add" onPress={onAdd}>
 					Add new item
 				</Button>
 			)}
@@ -170,7 +170,7 @@ export const ArrayFieldItem = ({
 				<IconButton
 					symbol="remove"
 					size="sm"
-					variant="secondary"
+					variant="tertiary"
 					ariaLabel={removeLabel}
 					onPress={onRemove}
 				/>

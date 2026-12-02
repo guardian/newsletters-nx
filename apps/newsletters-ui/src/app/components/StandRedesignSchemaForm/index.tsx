@@ -30,6 +30,8 @@ interface Props<T extends z.ZodRawShape> {
 	explanations?: Partial<Record<keyof T, string>>;
 	placeholders?: Partial<Record<keyof T, string>>;
 	notedFields?: NotedFields;
+	/** Tighter spacing for a form rendered inside another field, e.g. an array item. */
+	nested?: boolean;
 }
 
 /**
@@ -53,6 +55,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 	maxOptionsForRadioButtons = 0,
 	explanations = {},
 	placeholders = {},
+	nested = false,
 }: Props<T>) {
 	const fields: FieldDef[] = [];
 	for (const key in schema.shape) {
@@ -78,8 +81,8 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 			css={css`
 				display: flex;
 				flex-direction: column;
-				gap: ${semanticSpacing.stackLg};
-				margin-top: ${semanticSpacing.stackXl};
+				gap: ${nested ? semanticSpacing.stackMd : semanticSpacing.stackLg};
+				margin-top: ${nested ? 0 : semanticSpacing.stackXl};
 			`}
 		>
 			{fields.map((field) => (
