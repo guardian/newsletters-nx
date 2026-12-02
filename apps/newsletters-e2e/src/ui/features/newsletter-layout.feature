@@ -99,3 +99,27 @@ Feature: Preview a launched newsletter's layout in Stand
 		And "Include breaking news section" is ticked
 		And "Link list sections" has the subheading "Elsewhere"
 		And "Dark subheading sections" has no subheadings
+
+	Scenario: An editor adds "Read more" and Automated Fronts sections
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens its layout editor
+		And the editor adds an item to '"Read more" sections' with:
+			| Subheading  | More on food                     |
+			| Wording     | Read more food                   |
+			| Onward path | https://www.theguardian.com/food |
+		Then the preview shows the "Read more" section "More on food"
+		When the editor saves the newsletter layout
+		Then the onward path error is shown
+		When the editor enters "/food" as the "Onward path" of '"Read more" sections' item 1
+		And the editor adds an item to "Automated Fronts sections" with:
+			| Subheading   | Top stories |
+			| Front path   | /uk         |
+			| Section name | UK          |
+		And the editor chooses "Numbered list with keyword" as the "Layout function" of "Automated Fronts sections" item 1
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens its layout editor
+		Then the "Onward path" of '"Read more" sections' item 1 is "/food"
+		And "Numbered list with keyword" is chosen as the "Layout function" of "Automated Fronts sections" item 1
