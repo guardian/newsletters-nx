@@ -7,6 +7,8 @@ interface Props {
 	change: { (data: string[]): void };
 	validationWarning?: string;
 	description?: string;
+	/** Shown in each empty item, e.g. "Section title". */
+	placeholder?: string;
 	readOnly?: boolean;
 }
 
@@ -16,6 +18,7 @@ export const ArrayInput = ({
 	validationWarning,
 	label,
 	description,
+	placeholder,
 	readOnly,
 }: Props) => {
 	const handleInput = (value: string, index: number) => {
@@ -40,6 +43,7 @@ export const ArrayInput = ({
 			description={description}
 			error={validationWarning}
 			readOnly={readOnly}
+			plain
 		>
 			{data.map((item, index) => (
 				<ArrayFieldItem
@@ -48,12 +52,15 @@ export const ArrayInput = ({
 					removeLabel={`Remove ${label} item ${index + 1}`}
 					onRemove={() => handleDelete(index)}
 					readOnly={readOnly}
+					plain
 					header={
 						<TextInput
 							aria-label={`${label} item ${index + 1}`}
 							value={item}
+							placeholder={placeholder}
 							onChange={(value) => handleInput(value, index)}
 							isDisabled={readOnly}
+							fluid
 							theme={{ shared: { marginTop: '0' } }}
 						/>
 					}
