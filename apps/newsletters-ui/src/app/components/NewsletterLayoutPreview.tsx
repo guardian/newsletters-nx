@@ -8,7 +8,6 @@ import { useEffect, useState } from 'react';
 import { fetchPostApiData } from '../api-requests/fetch-api-data';
 
 const previewStyles = css`
-	min-width: 0;
 	padding-inline: 0;
 	padding-block: 0;
 `;
