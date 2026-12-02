@@ -1,4 +1,3 @@
-import { css } from '@emotion/react';
 import { HtmlPreview } from '@guardian/stand/HtmlPreviewLoader';
 import type {
 	EmailRenderingOutput,
@@ -6,11 +5,6 @@ import type {
 } from '@newsletters-nx/newsletters-data-client';
 import { useEffect, useState } from 'react';
 import { fetchPostApiData } from '../api-requests/fetch-api-data';
-
-const previewStyles = css`
-	padding-inline: 0;
-	padding-block: 0;
-`;
 
 const errorMessage = 'Could not load the email preview.';
 
@@ -57,7 +51,6 @@ export const NewsletterLayoutPreview = ({
 				isLoading={!output && !error}
 				errorMessage={error}
 				attemptLoad={retry}
-				cssOverrides={previewStyles}
 			/>
 			{Boolean(output?.warnings?.length) && (
 				<ul aria-label="Preview warnings">
