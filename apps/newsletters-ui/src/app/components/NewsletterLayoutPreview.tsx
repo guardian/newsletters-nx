@@ -11,19 +11,6 @@ const previewStyles = css`
 	min-width: 0;
 	padding-inline: 0;
 	padding-block: 0;
-	overflow-x: auto;
-	justify-content: flex-start;
-	/* Column fills the panel so the width selector stays pinned to the right. */
-	> div:first-of-type {
-		width: 100% !important;
-		box-sizing: border-box;
-	}
-	/* Centre the frame, but keep wide emails scrollable from their start. */
-	iframe {
-		flex: 1;
-		align-self: flex-start;
-		margin-inline: auto;
-	}
 `;
 
 const errorMessage = 'Could not load the email preview.';
