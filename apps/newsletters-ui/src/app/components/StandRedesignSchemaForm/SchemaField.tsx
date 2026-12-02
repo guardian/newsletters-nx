@@ -301,7 +301,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 				return <WrongValueTypeMessage field={field} />;
 			}
 			return (
-				<FieldWrapper explanation={explanation}>
+				<FieldWrapper>
 					<SchemaArrayInput {...standardProps} value={value ?? []} />
 				</FieldWrapper>
 			);
@@ -312,7 +312,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 				return <WrongValueTypeMessage field={field} />;
 			}
 			return (
-				<FieldWrapper explanation={explanation}>
+				<FieldWrapper>
 					<SchemaRecordArrayInput
 						{...standardProps}
 						value={value ?? []}
