@@ -1,19 +1,10 @@
-import DeleteIcon from '@mui/icons-material/Delete';
-import {
-	Alert,
-	Badge,
-	Box,
-	Button,
-	Divider,
-	Grid,
-	Typography,
-} from '@mui/material';
+import { Typography } from '@guardian/stand/Typography';
 import { getEmptySchemaData } from '@newsletters-nx/newsletters-data-client';
 import type { PrimitiveRecord } from '@newsletters-nx/newsletters-data-client';
-import { Fragment } from 'react';
 import type { FunctionComponent } from 'react';
 import type { ZodObject, ZodRawShape } from 'zod';
 import { isPrimitiveRecord } from '../../util';
+import { ArrayFieldCard, ArrayFieldItem } from './ArrayFieldCard';
 // eslint-disable-next-line import/no-cycle -- schemaForm renders recursively for SchemaRecordArrayInput
 import { RecordInput } from './RecordInput';
 import type { FieldProps, FieldValue } from './util';
@@ -25,6 +16,7 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		recordSchema: ZodObject<ZodRawShape>;
 		maxOptionsForRadioButtons?: number;
 		showErrors: boolean;
+		description?: string;
 	}
 > = (props) => {
 	const {
@@ -34,6 +26,8 @@ export const SchemaRecordArrayInput: FunctionComponent<
 		recordSchema,
 		maxOptionsForRadioButtons,
 		showErrors,
+		description,
+		readOnly,
 	} = props;
 
 	const addNew = () => {
@@ -61,78 +55,39 @@ export const SchemaRecordArrayInput: FunctionComponent<
 	};
 
 	return (
-		<Box sx={{ padding: 2, border: 1, borderColor: '', borderRadius: 1 }}>
-			<Badge badgeContent={value.length} color="primary">
-				<Typography sx={{ fontWeight: 700, fontSize: 12 }}>{label}</Typography>
-			</Badge>
-			<Grid
-				container
-				sx={{ alignItems: 'stretch' }}
-				rowSpacing={1}
-				columnSpacing={2}
-			>
-				{value.length === 0 && (
-					<Grid size={12}>
-						<Alert severity="info">No Items</Alert>
-					</Grid>
-				)}
-				{value.map((propertyValue, index) => {
-					return (
-						<Fragment key={index}>
-							<Grid sx={{ mt: 2 }} size={12}>
-								<Divider>
-									<Typography variant="caption">
-										{recordSchema.description ?? 'item'} #{index + 1}
-									</Typography>
-								</Divider>
-							</Grid>
-							<Grid size={8}>
-								<RecordInput
-									record={propertyValue}
-									recordSchema={recordSchema}
-									editRecord={(record) => {
-										editRecordIndex(index, record);
-									}}
-									maxOptionsForRadioButtons={maxOptionsForRadioButtons}
-									showErrors={showErrors}
-								/>
-							</Grid>
-							<Grid
-								sx={{
-									display: 'flex',
-									alignItems: 'center',
-									marginBottom: '22px',
-									flexDirection: 'row',
-								}}
-								size={4}
-							>
-								<Button
-									size="small"
-									color="error"
-									variant="outlined"
-									title={`delete item ${index + 1}`}
-									onClick={() => {
-										deleteRecordIndex(index);
-									}}
-									startIcon={<DeleteIcon />}
-								>
-									Delete
-								</Button>
-							</Grid>
-						</Fragment>
-					);
-				})}
-			</Grid>
-			<Button
-				fullWidth
-				size="small"
-				variant="outlined"
-				color="success"
-				title={`add new entry to ${label ?? ''} list`}
-				onClick={addNew}
-			>
-				Add new item
-			</Button>
-		</Box>
+		<ArrayFieldCard
+			label={label ?? ''}
+			count={value.length}
+			onAdd={addNew}
+			description={description}
+			// No `error` here: the array-level message repeats the first item field's
+			// error, which RecordInput already shows beside that field.
+			readOnly={readOnly}
+		>
+			{value.map((record, index) => (
+				<ArrayFieldItem
+					// Records have no stable id, and removing one shifts the rest up.
+					key={index}
+					removeLabel={`Remove item ${index + 1}`}
+					onRemove={() => deleteRecordIndex(index)}
+					readOnly={readOnly}
+					header={
+						<Typography variant="labelFormMd" element="span">
+							Item {index + 1}
+						</Typography>
+					}
+				>
+					<RecordInput
+						record={record}
+						recordSchema={recordSchema}
+						editRecord={(updatedRecord) => {
+							editRecordIndex(index, updatedRecord);
+						}}
+						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
+						showErrors={showErrors}
+					/>
+				</ArrayFieldItem>
+			))}
+		</ArrayFieldCard>
 	);
 };

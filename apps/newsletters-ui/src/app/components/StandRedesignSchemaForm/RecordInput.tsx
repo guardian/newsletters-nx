@@ -39,6 +39,7 @@ export const RecordInput = ({
 			}}
 			showErrors={showErrors}
 			maxOptionsForRadioButtons={maxOptionsForRadioButtons}
+			nested
 		/>
 	);
 };
