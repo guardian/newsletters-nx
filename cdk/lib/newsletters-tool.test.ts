@@ -21,6 +21,27 @@ describe('The Newsletters stack', () => {
 		expect(template.toJSON()).toMatchSnapshot();
 	});
 
+	it('accepts both the legacy (SSM) and primary (Secrets Manager) read-only API keys', () => {
+		template.hasResourceProperties(
+			'AWS::ElasticLoadBalancingV2::ListenerRule',
+			{
+				Priority: 1,
+				Conditions: [
+					{
+						Field: 'http-header',
+						HttpHeaderConfig: {
+							HttpHeaderName: 'X-Gu-API-Key',
+							Values: [
+								{ Ref: Match.stringLikeRegexp('readOnlyEndpointApiKey') },
+								'{{resolve:secretsmanager:TEST/newsletters/newsletters-api/readOnlyEndpointApiKey:SecretString:::}}',
+							],
+						},
+					},
+				],
+			},
+		);
+	});
+
 	describe.each(['CODE', 'PROD'])('WAF onboarding in %s', (stage) => {
 		let stageTemplate: Template;
 		beforeAll(() => {
