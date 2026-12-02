@@ -26,7 +26,6 @@ export const StandSelectInput: FunctionComponent<
 		label = 'value',
 	} = props;
 	const handleChange = (value: Key | Key[] | null) => {
-		console.log(value);
 		if (value === EMPTY_STRING || value === null) {
 			return inputHandler(undefined);
 		}
