@@ -48,7 +48,6 @@ const listStyles = css`
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	background: ${semanticColors.bg.base};
 	border: 1px solid ${semanticColors.border.strong};
 	border-radius: ${semanticRadius.cornerSm};
 `;
