@@ -20,6 +20,7 @@ const routeMap = {
 		'',
 		'/:id',
 		'/newsletter-data/:listId',
+		'/newsletter-data/:listId/:stepSlug',
 		'/newsletter-data-rendering/:listId',
 		'/newsletter-data-rendering',
 		'/newsletter-data',
@@ -28,7 +29,7 @@ const routeMap = {
 	],
 	'/layouts': ['', '/:id', '/edit/:id', '/edit-json/:id'],
 	// Stand launched newsletter page (!switch-legacy).
-	'/newsletters': ['/:id', '/:id/details'],
+	'/newsletters': ['/:id', '/:id/details', '/:id/layout', '/:id/layout/edit'],
 };
 
 const readIndexHtml = async (filePath: string): Promise<Buffer | null> => {

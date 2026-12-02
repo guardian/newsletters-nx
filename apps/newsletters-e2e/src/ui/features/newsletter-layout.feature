@@ -1,0 +1,43 @@
+Feature: Preview a launched newsletter's layout in Stand
+	As a newsletter editor
+	I want to preview an article-based newsletter inside its own page
+	So that I can check the template before editing it
+
+	Background:
+		Given an editor's workspace uses the Stand design
+		And the layout sample renderer is available
+
+	Scenario: A saved preview can be opened directly and reloaded
+		Given a layout newsletter of category "article-based-legacy"
+		And layout editing is allowed
+		When the editor opens its layout preview
+		Then the saved layout preview and both tabs are shown
+		And the Edit layout action is shown
+		When the editor reloads the layout preview
+		Then the saved layout preview and both tabs are shown
+
+	Scenario: An unsupported category has no Layout tab or direct preview
+		Given a layout newsletter of category "fronts-based"
+		When the editor opens its layout details
+		Then no Layout tab is offered
+		When the editor opens its layout preview
+		Then the editor is returned to its layout details
+		And no Layout tab is offered
+
+	Scenario: An editor opens Edit layout and cancels without saving
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens its layout preview
+		And the editor chooses Edit layout
+		Then the Edit newsletter layout page is shown with a preview
+		When the editor cancels the newsletter layout changes
+		Then the saved layout preview and both tabs are shown
+
+	Scenario: Edit layout is only open to editors with permission
+		Given a layout newsletter of category "article-based-legacy"
+		And layout editing is not allowed
+		And the Stand layout editor is switched on
+		When the editor opens its layout editor
+		Then the saved layout preview and both tabs are shown
+		And the Edit layout action is not shown
