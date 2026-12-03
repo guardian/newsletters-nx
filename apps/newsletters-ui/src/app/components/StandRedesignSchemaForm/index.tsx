@@ -18,6 +18,8 @@ interface Props<T extends z.ZodRawShape> {
 	data: Record<string, unknown>;
 	changeValue: { (value: FieldValue, field: FieldDef): void };
 	options?: Partial<Record<keyof T, string[]>>;
+	/** Friendly text for a field's options, by field and then value. */
+	optionLabels?: Partial<Record<keyof T, Record<string, string>>>;
 	numberConfig?: Partial<Record<keyof T, NumberInputSettings>>;
 	stringConfig?: Partial<Record<keyof T, StringInputSettings>>;
 	showUnsupported?: boolean;
@@ -30,6 +32,8 @@ interface Props<T extends z.ZodRawShape> {
 	explanations?: Partial<Record<keyof T, string>>;
 	placeholders?: Partial<Record<keyof T, string>>;
 	notedFields?: NotedFields;
+	/** Tighter spacing for a form rendered inside another field, e.g. an array item. */
+	nested?: boolean;
 }
 
 /**
@@ -41,6 +45,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 	data,
 	changeValue,
 	options = {},
+	optionLabels = {},
 	numberConfig = {},
 	stringConfig = {},
 	showUnsupported = false,
@@ -53,6 +58,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 	maxOptionsForRadioButtons = 0,
 	explanations = {},
 	placeholders = {},
+	nested = false,
 }: Props<T>) {
 	const fields: FieldDef[] = [];
 	for (const key in schema.shape) {
@@ -78,8 +84,8 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 			css={css`
 				display: flex;
 				flex-direction: column;
-				gap: ${semanticSpacing.stackLg};
-				margin-top: ${semanticSpacing.stackXl};
+				gap: ${nested ? semanticSpacing.stackMd : semanticSpacing.stackLg};
+				margin-top: ${nested ? 0 : semanticSpacing.stackXl};
 			`}
 		>
 			{fields.map((field) => (
@@ -87,6 +93,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 					isNoted={notedFields.includes(field.key)}
 					key={field.key}
 					options={options[field.key]}
+					optionLabels={optionLabels[field.key]}
 					numberInputSettings={numberConfig[field.key]}
 					stringInputSettings={stringConfig[field.key]}
 					change={changeValue}
@@ -94,6 +101,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 					showUnsupported={showUnsupported}
 					validationWarning={validationWarnings[field.key]}
 					showErrors={showErrors || (touchedFields?.has(field.key) ?? false)}
+					showAllErrors={showErrors}
 					maxOptionsForRadioButtons={maxOptionsForRadioButtons}
 					explanation={explanations[field.key]}
 					placeholder={placeholders[field.key]}

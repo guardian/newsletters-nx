@@ -56,11 +56,15 @@ interface SchemaFieldProps<T extends z.ZodRawShape> {
 	field: FieldDef;
 	change: { (value: FieldValue, field: FieldDef): void };
 	options?: string[];
+	/** Friendly text for this field's options, by value. */
+	optionLabels?: Record<string, string>;
 	showUnsupported?: boolean;
 	numberInputSettings?: NumberInputSettings;
 	stringInputSettings?: StringInputSettings;
 	validationWarning?: string;
 	showErrors: boolean;
+	/** The form-level flag, ignoring whether this field has been touched. */
+	showAllErrors?: boolean;
 	maxOptionsForRadioButtons: number;
 	explanation?: string;
 	isNoted?: boolean;
@@ -101,12 +105,14 @@ export function SchemaField<T extends z.ZodRawShape>({
 	field,
 	change,
 	options,
+	optionLabels,
 	showUnsupported = false,
 	isNoted = false,
 	numberInputSettings = {},
 	stringInputSettings = {},
 	validationWarning,
 	showErrors,
+	showAllErrors,
 	maxOptionsForRadioButtons,
 	explanation,
 	placeholder,
@@ -190,6 +196,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 					value={value}
 					isNoted={isNoted}
 					options={options}
+					optionLabels={optionLabels}
 				/>
 			);
 		}
@@ -270,6 +277,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 				placeholder={placeholder}
 				value={value}
 				options={options ?? []}
+				optionLabels={optionLabels}
 				isNoted={isNoted}
 			/>
 		);
@@ -301,7 +309,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 				return <WrongValueTypeMessage field={field} />;
 			}
 			return (
-				<FieldWrapper explanation={explanation}>
+				<FieldWrapper>
 					<SchemaArrayInput {...standardProps} value={value ?? []} />
 				</FieldWrapper>
 			);
@@ -312,13 +320,15 @@ export function SchemaField<T extends z.ZodRawShape>({
 				return <WrongValueTypeMessage field={field} />;
 			}
 			return (
-				<FieldWrapper explanation={explanation}>
+				<FieldWrapper>
 					<SchemaRecordArrayInput
 						{...standardProps}
 						value={value ?? []}
 						recordSchema={innerZod.element}
 						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
-						showErrors={showErrors}
+						// Records track their own touched fields, so adding an item
+						// doesn't flag the new, empty one straight away.
+						showErrors={showAllErrors ?? showErrors}
 					/>
 				</FieldWrapper>
 			);

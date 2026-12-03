@@ -8,6 +8,7 @@ import { matchPath, Outlet, useLocation } from 'react-router-dom';
 import { MainNav } from './components/MainNav';
 import { StandMainNav } from './components/StandMainNav';
 import { isFeatureSwitchEnabled } from './featureSwitches';
+import { layoutEditorSideBySide } from './lib/stand-layout';
 
 const pinnedToViewport = `
 	height: 100svh;
@@ -29,6 +30,13 @@ const viewportHeightCss = (options: { fromLgOnly?: boolean } = {}) =>
 
 const allNewslettersViewportCss = viewportHeightCss();
 const homeViewportCss = viewportHeightCss({ fromLgOnly: true });
+// Edit layout scrolls its options and preview separately while they're side
+// by side.
+const layoutEditorViewportCss = emotionCss`
+	${layoutEditorSideBySide} {
+		${pinnedToViewport}
+	}
+`;
 
 const frameCss = css`
 	display: flex;
@@ -86,6 +94,10 @@ export function Layout(props: IRootRoute) {
 	const isNewslettersDetailPageStand =
 		location.pathname.startsWith('/newsletters/');
 	const isDraftDetailPage = !!matchPath('/drafts/:id', location.pathname);
+	const isLayoutEditorRoute = !!matchPath(
+		'/newsletters/:id/layout/edit',
+		location.pathname,
+	);
 	// Stand detail pages own their main landmark, as do the wizard and landing pages.
 	const usesStandShell =
 		isWizardRoute ||
@@ -121,7 +133,9 @@ export function Layout(props: IRootRoute) {
 						? allNewslettersViewportCss
 						: isHomeRoute
 							? homeViewportCss
-							: undefined
+							: isLayoutEditorRoute
+								? layoutEditorViewportCss
+								: undefined
 				}
 			>
 				{(isOnCode || isOnLocal) && (

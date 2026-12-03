@@ -1,32 +1,29 @@
-import {
-	Alert,
-	Badge,
-	Box,
-	Button,
-	Grid,
-	TextField,
-	Typography,
-} from '@mui/material';
-import { Fragment } from 'react';
+import { TextInput } from '@guardian/stand/TextInput';
+import { ArrayFieldCard, ArrayFieldItem } from './ArrayFieldCard';
 
 interface Props {
 	data: string[];
 	label: string;
 	change: { (data: string[]): void };
 	validationWarning?: string;
+	description?: string;
+	/** Shown in each empty item, e.g. "Section title". */
+	placeholder?: string;
+	readOnly?: boolean;
 }
+
 export const ArrayInput = ({
 	data,
 	change,
 	validationWarning,
 	label,
+	description,
+	placeholder,
+	readOnly,
 }: Props) => {
-	const handleInput = (
-		event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-		index: number,
-	) => {
+	const handleInput = (value: string, index: number) => {
 		const dataCopy = [...data];
-		dataCopy[index] = event.target.value;
+		dataCopy[index] = value;
 		change(dataCopy);
 	};
 
@@ -39,62 +36,36 @@ export const ArrayInput = ({
 	const handleAdd = () => change([...data, '']);
 
 	return (
-		<Box sx={{ padding: 2, border: 1, borderColor: '', borderRadius: 1 }}>
-			<Badge badgeContent={data.length} color="primary">
-				<Typography sx={{ fontWeight: 700, fontSize: 12 }}>{label}</Typography>
-			</Badge>
-			<Grid
-				container
-				sx={{ alignItems: 'center' }}
-				rowSpacing={1}
-				columnSpacing={2}
-			>
-				{data.length === 0 && (
-					<Grid size={12}>
-						<Alert severity="info">No Items</Alert>
-					</Grid>
-				)}
-
-				{data.map((item, index) => (
-					<Fragment key={index}>
-						<Grid size={9}>
-							<TextField
-								variant="standard"
-								fullWidth
-								value={item}
-								onChange={(event) => handleInput(event, index)}
-							/>
-						</Grid>
-						<Grid size={3}>
-							<Button
-								size="small"
-								color="error"
-								variant="outlined"
-								title={`delete entry "${item}"`}
-								onClick={() => handleDelete(index)}
-							>
-								x
-							</Button>
-						</Grid>
-					</Fragment>
-				))}
-
-				<Grid size={9}>
-					<Button
-						fullWidth
-						size="small"
-						variant="outlined"
-						color="success"
-						title={`add new entry to ${label} list`}
-						onClick={() => handleAdd()}
-					>
-						Add new item
-					</Button>
-				</Grid>
-			</Grid>
-			{validationWarning && (
-				<Alert severity="warning">{validationWarning}</Alert>
-			)}
-		</Box>
+		<ArrayFieldCard
+			label={label}
+			count={data.length}
+			onAdd={handleAdd}
+			description={description}
+			error={validationWarning}
+			readOnly={readOnly}
+			plain
+		>
+			{data.map((item, index) => (
+				<ArrayFieldItem
+					// Items have no stable id, and removing one shifts the rest up.
+					key={index}
+					removeLabel={`Remove ${label} item ${index + 1}`}
+					onRemove={() => handleDelete(index)}
+					readOnly={readOnly}
+					plain
+					header={
+						<TextInput
+							aria-label={`${label} item ${index + 1}`}
+							value={item}
+							placeholder={placeholder}
+							onChange={(value) => handleInput(value, index)}
+							isDisabled={readOnly}
+							fluid
+							theme={{ shared: { marginTop: '0' } }}
+						/>
+					}
+				/>
+			))}
+		</ArrayFieldCard>
 	);
 };

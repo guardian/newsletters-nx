@@ -6,8 +6,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
 	changedLayoutSettingKeys,
 	editLayoutHref,
+	emptySubheadingMessage,
 	hasNewsletterLayout,
 	initialLayoutSettings,
+	layoutSettingErrors,
 	mergeLayoutSettings,
 	newsletterLayoutPath,
 } from './newsletter-layout';
@@ -114,5 +116,135 @@ describe('saving layout settings', () => {
 				paletteOverride: undefined,
 			}),
 		).toEqual({ ...saved, paletteOverride: undefined });
+	});
+});
+
+describe('checking layout settings', () => {
+	const initial = initialLayoutSettings({
+		displayDate: true,
+		displayStandfirst: false,
+		displayImageCaptions: false,
+		contactEmail: 'old@theguardian.com',
+	});
+
+	it('accepts a valid custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				contactEmail: 'newsletters@theguardian.com',
+			}),
+		).toEqual({});
+	});
+
+	it('rejects an invalid custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				contactEmail: 'not-an-email',
+			}),
+		).toEqual({
+			contactEmail:
+				'Enter a valid email address, like newsletters@theguardian.com',
+		});
+	});
+
+	it('accepts clearing the custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, { ...initial, contactEmail: undefined }),
+		).toEqual({});
+	});
+
+	it('does not check settings that have not changed', () => {
+		const invalidSaved = { ...initial, contactEmail: 'not-an-email' };
+		expect(
+			layoutSettingErrors(invalidSaved, {
+				...invalidSaved,
+				displayStandfirst: true,
+			}),
+		).toEqual({});
+	});
+
+	it('rejects empty subheadings', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				linkListSubheading: ['Elsewhere', ''],
+				darkThemeSubheading: ['   '],
+			}),
+		).toEqual({
+			linkListSubheading: emptySubheadingMessage,
+			darkThemeSubheading: emptySubheadingMessage,
+		});
+	});
+
+	const readMore = {
+		subheading: 'More on food',
+		wording: 'Read more food',
+		onwardPath: '/food',
+	};
+	const front = {
+		subheading: 'Top stories',
+		insertPosition: 2,
+		frontPath: '/uk',
+		sectionName: 'UK',
+		maxArticles: 3,
+		partBuilderFunction: 'buildNumberedListPart',
+	};
+
+	it('accepts complete "Read more" and Automated Fronts sections', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [readMore],
+				automatedFrontSections: [front],
+			}),
+		).toEqual({});
+	});
+
+	it('requires an onward path for a "Read more" section', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [
+					{
+						...readMore,
+						onwardPath: undefined,
+						url: 'https://www.theguardian.com/food',
+					},
+				],
+			}),
+		).toHaveProperty('readMoreSections');
+	});
+
+	it('rejects a full URL as the onward path', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [
+					{ ...readMore, onwardPath: 'https://www.theguardian.com/food' },
+				],
+			}).readMoreSections,
+		).toMatch(/^Please add a Guardian URL from the slash/);
+	});
+
+	it('rejects a layout function email-rendering does not support', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				automatedFrontSections: [
+					{ ...front, partBuilderFunction: 'buildSomethingElse' },
+				],
+			}),
+		).toHaveProperty('automatedFrontSections');
+	});
+
+	it('accepts filled-in subheadings and removing them all', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				questionBlockSubheading: ['Ask us'],
+				podcastSubheading: undefined,
+			}),
+		).toEqual({});
 	});
 });
