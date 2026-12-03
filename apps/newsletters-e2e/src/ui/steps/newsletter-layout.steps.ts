@@ -129,7 +129,6 @@ Then(
 	},
 );
 
-/** Stand selects render a button named "<selected option> <label>". */
 const paletteOverride = (page: Page) =>
 	page.getByRole('button', { name: /Palette override$/ });
 
