@@ -85,6 +85,7 @@ export const SchemaRecordArrayInput: FunctionComponent<
 						}}
 						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
 						showErrors={showErrors}
+						readOnly={readOnly}
 					/>
 				</ArrayFieldItem>
 			))}
