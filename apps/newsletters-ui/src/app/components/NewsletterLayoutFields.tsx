@@ -1,7 +1,11 @@
 import { css } from '@emotion/react';
 import { semanticColors, semanticSpacing } from '@guardian/stand';
+import { Checkbox } from '@guardian/stand/Checkbox';
+import { Option, Select } from '@guardian/stand/Select';
 import { Typography } from '@guardian/stand/Typography';
+import { themeEnumSchema } from '@newsletters-nx/newsletters-data-client';
 import type { FC, ReactNode } from 'react';
+import { humanize } from '../lib/format';
 import type {
 	LayoutSettingKey,
 	LayoutSettings,
@@ -45,14 +49,65 @@ const FieldGroup = ({
 	</section>
 );
 
+// The option for no palette override, so the newsletter's own pillar is used.
+const NO_PALETTE_OVERRIDE = 'none';
+
+const PaletteOverrideField = ({
+	settings,
+	onChange,
+}: NewsletterLayoutFieldsProps) => (
+	<Select
+		label="Palette override"
+		value={settings.paletteOverride ?? NO_PALETTE_OVERRIDE}
+		// None isn't a theme, so it parses to undefined and clears the override.
+		onChange={(key) =>
+			onChange('paletteOverride', themeEnumSchema.safeParse(key).data)
+		}
+	>
+		<Option id={NO_PALETTE_OVERRIDE}>None</Option>
+		{themeEnumSchema.options.map((theme) => (
+			<Option key={theme} id={theme}>
+				{humanize(theme)}
+			</Option>
+		))}
+	</Select>
+);
+
+const heroOptions = [
+	{ key: 'displayDate', label: 'Show date' },
+	{ key: 'displayStandfirst', label: 'Show standfirst' },
+	{ key: 'displayImageCaptions', label: 'Show image captions' },
+	{ key: 'darkHeadlineBackground', label: 'Dark headline background' },
+] as const satisfies ReadonlyArray<{ key: LayoutSettingKey; label: string }>;
+
+const HeroOptionFields = ({
+	settings,
+	onChange,
+}: NewsletterLayoutFieldsProps) =>
+	heroOptions.map(({ key, label }) => (
+		<Checkbox
+			key={key}
+			isSelected={settings[key] ?? false}
+			onChange={(isSelected) => onChange(key, isSelected)}
+		>
+			{label}
+		</Checkbox>
+	));
+
 /**
  * The groups of layout options, in the order of the design. The fields in
  * each group are added separately and use `settings` and `onChange`.
  */
-export const NewsletterLayoutFields: FC<NewsletterLayoutFieldsProps> = () => (
+export const NewsletterLayoutFields: FC<NewsletterLayoutFieldsProps> = (
+	props,
+) => (
 	<>
-		<FieldGroup title="Overall theme" />
-		<FieldGroup title="Hero options" />
+		<FieldGroup title="Overall theme">
+			<PaletteOverrideField {...props} />
+		</FieldGroup>
+		<FieldGroup title="Hero options">
+			<HeroOptionFields {...props} />
+		</FieldGroup>
 		<FieldGroup title="Body options" />
 		<FieldGroup title="Footer options" />
 	</>

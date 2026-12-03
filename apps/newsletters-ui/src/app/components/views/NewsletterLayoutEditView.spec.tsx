@@ -8,7 +8,6 @@ import {
 	saveNewsletterLayout,
 } from '../../api-requests/save-newsletter-layout';
 import { isFeatureSwitchEnabled } from '../../featureSwitches';
-import type { NewsletterLayoutFieldsProps } from '../NewsletterLayoutFields';
 import { NewsletterLayoutEditView } from './NewsletterLayoutEditView';
 
 vi.mock(
@@ -18,25 +17,6 @@ vi.mock(
 		saveNewsletterLayout: vi.fn(),
 	}),
 );
-
-// Replace this stand-in with a real control when the first layout field is added.
-vi.mock('../NewsletterLayoutFields', () => ({
-	NewsletterLayoutFields: ({
-		settings,
-		onChange,
-	}: NewsletterLayoutFieldsProps) => (
-		<label>
-			<input
-				type="checkbox"
-				checked={settings.displayStandfirst}
-				onChange={(event) =>
-					onChange('displayStandfirst', event.currentTarget.checked)
-				}
-			/>
-			Display standfirst
-		</label>
-	),
-}));
 
 vi.mock('../NewsletterLayoutPreview', () => ({
 	NewsletterLayoutPreview: ({
@@ -90,7 +70,7 @@ const renderEditPage = (category: NewsletterCategory = 'article-based') => {
 };
 
 const changeAnOption = async () => {
-	fireEvent.click(await screen.findByLabelText('Display standfirst'));
+	fireEvent.click(await screen.findByLabelText('Show standfirst'));
 };
 const saveButton = () => screen.getByRole('button', { name: 'Save layout' });
 const cancelButton = () => screen.getByRole('button', { name: 'Cancel' });
@@ -138,7 +118,7 @@ describe('NewsletterLayoutEditView', () => {
 		expect(await screen.findByRole('alert')).toHaveTextContent(
 			saveLayoutErrorMessage,
 		);
-		expect(screen.getByLabelText('Display standfirst')).toBeChecked();
+		expect(screen.getByLabelText('Show standfirst')).toBeChecked();
 		expect(saveButton()).toBeEnabled();
 	});
 
@@ -152,7 +132,7 @@ describe('NewsletterLayoutEditView', () => {
 		await waitFor(() =>
 			expect(screen.queryByText('Discard unsaved changes?')).toBeNull(),
 		);
-		expect(screen.getByLabelText('Display standfirst')).toBeChecked();
+		expect(screen.getByLabelText('Show standfirst')).toBeChecked();
 
 		fireEvent.click(cancelButton());
 		fireEvent.click(
