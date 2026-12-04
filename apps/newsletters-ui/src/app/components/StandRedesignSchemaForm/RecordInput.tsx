@@ -7,9 +7,10 @@ import { StandRedesignSchemaForm } from '.';
 interface Props {
 	record: PrimitiveRecord;
 	recordSchema: ZodObject<ZodRawShape>;
-	editRecord: { (record: PrimitiveRecord): void };
+	editRecord: { (record: PrimitiveRecord, key: string): void };
 	maxOptionsForRadioButtons?: number;
 	showErrors: boolean;
+	touchedFields?: Set<string>;
 	readOnly?: boolean;
 }
 
@@ -19,6 +20,7 @@ export const RecordInput = ({
 	editRecord,
 	maxOptionsForRadioButtons,
 	showErrors,
+	touchedFields,
 	readOnly,
 }: Props) => {
 	const warnings = getValidationWarnings(record, recordSchema);
@@ -37,9 +39,10 @@ export const RecordInput = ({
 						mod[field.key] = value;
 						break;
 				}
-				return editRecord({ ...record, ...mod });
+				return editRecord({ ...record, ...mod }, field.key);
 			}}
 			showErrors={showErrors}
+			touchedFields={touchedFields}
 			maxOptionsForRadioButtons={maxOptionsForRadioButtons}
 			readOnlyKeys={readOnly ? Object.keys(recordSchema.shape) : []}
 			nested

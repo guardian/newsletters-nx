@@ -61,6 +61,8 @@ interface SchemaFieldProps<T extends z.ZodRawShape> {
 	stringInputSettings?: StringInputSettings;
 	validationWarning?: string;
 	showErrors: boolean;
+	/** The form-level flag, ignoring whether this field has been touched. */
+	showAllErrors?: boolean;
 	maxOptionsForRadioButtons: number;
 	explanation?: string;
 	isNoted?: boolean;
@@ -107,6 +109,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 	stringInputSettings = {},
 	validationWarning,
 	showErrors,
+	showAllErrors,
 	maxOptionsForRadioButtons,
 	explanation,
 	placeholder,
@@ -318,7 +321,9 @@ export function SchemaField<T extends z.ZodRawShape>({
 						value={value ?? []}
 						recordSchema={innerZod.element}
 						maxOptionsForRadioButtons={maxOptionsForRadioButtons}
-						showErrors={showErrors}
+						// Records track their own touched fields, so adding an item
+						// doesn't flag the new, empty one straight away.
+						showErrors={showAllErrors ?? showErrors}
 					/>
 				</FieldWrapper>
 			);
