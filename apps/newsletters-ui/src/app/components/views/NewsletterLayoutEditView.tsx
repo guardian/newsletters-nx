@@ -25,6 +25,7 @@ import {
 	hasNewsletterLayout,
 	initialLayoutSettings,
 	isLayoutEditorEnabled,
+	layoutSettingErrors,
 	newsletterLayoutPath,
 } from '../../lib/newsletter-layout';
 import {
@@ -167,9 +168,13 @@ const Editor = ({ newsletter }: { newsletter: NewsletterData }) => {
 	const [settings, setSettings] = useState<LayoutSettings>(initial);
 	const [saving, setSaving] = useState(false);
 	const [saveError, setSaveError] = useState<string>();
+	// Set when saving is tried with errors, so every error is shown.
+	const [showAllErrors, setShowAllErrors] = useState(false);
 	// Set just before leaving after a save, so the editor isn't warned.
 	const saved = useRef(false);
 	const dirty = changedLayoutSettingKeys(initial, settings).length > 0;
+	const errors = layoutSettingErrors(initial, settings);
+	const invalid = Object.keys(errors).length > 0;
 
 	const blocker = useBlocker(
 		({ currentLocation, nextLocation }) =>
@@ -198,6 +203,10 @@ const Editor = ({ newsletter }: { newsletter: NewsletterData }) => {
 
 	const save = async () => {
 		if (saving || !dirty) {
+			return;
+		}
+		if (invalid) {
+			setShowAllErrors(true);
 			return;
 		}
 		setSaving(true);
@@ -256,7 +265,12 @@ const Editor = ({ newsletter }: { newsletter: NewsletterData }) => {
 					)}
 					<div css={columnsStyles}>
 						<div role="group" aria-label="Layout options" css={optionsStyles}>
-							<NewsletterLayoutFields settings={settings} onChange={onChange} />
+							<NewsletterLayoutFields
+								settings={settings}
+								onChange={onChange}
+								errors={errors}
+								errorDisplay={showAllErrors ? 'all' : 'afterEdit'}
+							/>
 						</div>
 						<div css={previewStyles}>
 							<NewsletterLayoutPreview

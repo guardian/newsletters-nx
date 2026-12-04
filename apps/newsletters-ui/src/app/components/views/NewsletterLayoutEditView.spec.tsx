@@ -144,6 +144,21 @@ describe('NewsletterLayoutEditView', () => {
 		expect(saveNewsletterLayout).not.toHaveBeenCalled();
 	});
 
+	it('does not save an invalid custom footer email', async () => {
+		renderEditPage();
+		fireEvent.change(await screen.findByLabelText('Custom footer email'), {
+			target: { value: 'not-an-email' },
+		});
+		fireEvent.click(saveButton());
+
+		expect(
+			await screen.findByText(
+				'Enter a valid email address, like newsletters@theguardian.com',
+			),
+		).toBeInTheDocument();
+		expect(saveNewsletterLayout).not.toHaveBeenCalled();
+	});
+
 	it('sends editors to the Layout tab while the page is switched off', async () => {
 		vi.mocked(isFeatureSwitchEnabled).mockReturnValue(false);
 		renderEditPage();

@@ -2,14 +2,19 @@ import { css } from '@emotion/react';
 import { semanticColors, semanticSpacing } from '@guardian/stand';
 import { Checkbox } from '@guardian/stand/Checkbox';
 import { Option, Select } from '@guardian/stand/Select';
+import { TextInput } from '@guardian/stand/TextInput';
 import { Typography } from '@guardian/stand/Typography';
 import { themeEnumSchema } from '@newsletters-nx/newsletters-data-client';
 import type { FC, ReactNode } from 'react';
+import { useState } from 'react';
 import { humanize } from '../lib/format';
 import type {
+	LayoutSettingErrors,
 	LayoutSettingKey,
 	LayoutSettings,
 } from '../lib/newsletter-layout';
+
+export type ErrorDisplay = 'afterEdit' | 'all';
 
 export type ChangeLayoutSetting = <K extends LayoutSettingKey>(
 	key: K,
@@ -19,6 +24,10 @@ export type ChangeLayoutSetting = <K extends LayoutSettingKey>(
 export interface NewsletterLayoutFieldsProps {
 	settings: LayoutSettings;
 	onChange: ChangeLayoutSetting;
+	/** Errors in the changed settings. */
+	errors?: LayoutSettingErrors;
+	/** When errors show: after the editor has edited and left a field, or in every field. */
+	errorDisplay?: ErrorDisplay;
 }
 
 const groupStyles = css`
@@ -94,6 +103,32 @@ const HeroOptionFields = ({
 		</Checkbox>
 	));
 
+const ContactEmailField = ({
+	settings,
+	onChange,
+	errors,
+	errorDisplay = 'afterEdit',
+}: NewsletterLayoutFieldsProps) => {
+	// Wait until the editor leaves the field, so they aren't told off mid-typing.
+	const [left, setLeft] = useState(false);
+	const error =
+		left || errorDisplay === 'all' ? errors?.contactEmail : undefined;
+	return (
+		<TextInput
+			label="Custom footer email"
+			type="email"
+			fluid
+			value={settings.contactEmail ?? ''}
+			// Emails have no spaces, and a blank field removes the custom email.
+			onChange={(value) => onChange('contactEmail', value.trim() || undefined)}
+			onBlur={() => setLeft(true)}
+			isInvalid={Boolean(error)}
+			validationBehavior="aria"
+			error={error}
+		/>
+	);
+};
+
 /**
  * The groups of layout options, in the order of the design. The fields in
  * each group are added separately and use `settings` and `onChange`.
@@ -109,6 +144,8 @@ export const NewsletterLayoutFields: FC<NewsletterLayoutFieldsProps> = (
 			<HeroOptionFields {...props} />
 		</FieldGroup>
 		<FieldGroup title="Body options" />
-		<FieldGroup title="Footer options" />
+		<FieldGroup title="Footer options">
+			<ContactEmailField {...props} />
+		</FieldGroup>
 	</>
 );

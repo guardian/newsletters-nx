@@ -8,6 +8,7 @@ import {
 	editLayoutHref,
 	hasNewsletterLayout,
 	initialLayoutSettings,
+	layoutSettingErrors,
 	mergeLayoutSettings,
 	newsletterLayoutPath,
 } from './newsletter-layout';
@@ -114,5 +115,51 @@ describe('saving layout settings', () => {
 				paletteOverride: undefined,
 			}),
 		).toEqual({ ...saved, paletteOverride: undefined });
+	});
+});
+
+describe('checking layout settings', () => {
+	const initial = initialLayoutSettings({
+		displayDate: true,
+		displayStandfirst: false,
+		displayImageCaptions: false,
+		contactEmail: 'old@theguardian.com',
+	});
+
+	it('accepts a valid custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				contactEmail: 'newsletters@theguardian.com',
+			}),
+		).toEqual({});
+	});
+
+	it('rejects an invalid custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				contactEmail: 'not-an-email',
+			}),
+		).toEqual({
+			contactEmail:
+				'Enter a valid email address, like newsletters@theguardian.com',
+		});
+	});
+
+	it('accepts clearing the custom footer email', () => {
+		expect(
+			layoutSettingErrors(initial, { ...initial, contactEmail: undefined }),
+		).toEqual({});
+	});
+
+	it('does not check settings that have not changed', () => {
+		const invalidSaved = { ...initial, contactEmail: 'not-an-email' };
+		expect(
+			layoutSettingErrors(invalidSaved, {
+				...invalidSaved,
+				displayStandfirst: true,
+			}),
+		).toEqual({});
 	});
 });

@@ -50,7 +50,7 @@ Given('the Stand layout editor is switched on', async ({ page }) => {
 Given('layout editing is allowed', allowLayoutEditing(true));
 Given('layout editing is not allowed', allowLayoutEditing(false));
 When(
-	'the editor opens its layout {word}',
+	'the editor opens their layout {word}',
 	async ({ page, namedNewsletters }, destination: string) => {
 		const ref = launched(namedNewsletters.refsByName['layout']);
 		await page.goto(
@@ -129,6 +129,7 @@ Then(
 	},
 );
 
+/** Stand selects render a button named "<selected option> <label>". */
 const paletteOverride = (page: Page) =>
 	page.getByRole('button', { name: /Palette override$/ });
 
@@ -151,6 +152,26 @@ Then('the palette override is {string}', async ({ page }, option: string) => {
 });
 Then('{string} is ticked', async ({ page }, label: string) => {
 	await expect(page.getByLabel(label, { exact: true })).toBeChecked();
+});
+
+const customFooterEmail = (page: Page) =>
+	page.getByLabel('Custom footer email', { exact: true });
+
+When(
+	'the editor enters {string} as the custom footer email',
+	async ({ page }, email: string) => {
+		await customFooterEmail(page).fill(email);
+	},
+);
+Then('the custom footer email error is shown', async ({ page }) => {
+	await expect(
+		page.getByText(
+			'Enter a valid email address, like newsletters@theguardian.com',
+		),
+	).toBeVisible();
+});
+Then('the custom footer email is {string}', async ({ page }, email: string) => {
+	await expect(customFooterEmail(page)).toHaveValue(email);
 });
 // The preview column is the one holding the email preview.
 const layoutColumns = (page: Page) => [
