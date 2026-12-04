@@ -1,5 +1,4 @@
-import { Box } from '@mui/material';
-import type { BoxProps } from '@mui/material';
+import { css } from '@emotion/react';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -7,18 +6,13 @@ interface Props {
 	explanation?: ReactNode;
 }
 
-export const defaultBoxProps: BoxProps = {
-	sx: {
-		display: 'flex',
-		justifyContent: 'space-between',
-		marginBottom: 3,
-		maxWidth: 'sm',
-	},
-};
+const wrapperStyles = css`
+	max-width: 600px;
+`;
 
 export const FieldWrapper = ({ children, explanation }: Props) => (
 	<>
-		<Box {...defaultBoxProps}>{children}</Box>
+		<div css={wrapperStyles}>{children}</div>
 		{explanation}
 	</>
 );

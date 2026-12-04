@@ -6,9 +6,10 @@ export const SchemaArrayInput: FunctionComponent<
 	FieldProps & {
 		value: string[];
 		inputHandler: { (newValue: FieldValue): void };
+		description?: string;
 	}
 > = (props) => {
-	const { value, label, inputHandler } = props;
+	const { value, label, inputHandler, description, readOnly } = props;
 	const sendValue = (data: string[]) => {
 		inputHandler(data);
 	};
@@ -19,6 +20,8 @@ export const SchemaArrayInput: FunctionComponent<
 			label={label ?? ''}
 			change={sendValue}
 			validationWarning={props.error}
+			description={description}
+			readOnly={readOnly}
 		/>
 	);
 };
