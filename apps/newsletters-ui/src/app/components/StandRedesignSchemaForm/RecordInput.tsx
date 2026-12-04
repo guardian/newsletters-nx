@@ -10,6 +10,7 @@ interface Props {
 	editRecord: { (record: PrimitiveRecord): void };
 	maxOptionsForRadioButtons?: number;
 	showErrors: boolean;
+	readOnly?: boolean;
 }
 
 export const RecordInput = ({
@@ -18,6 +19,7 @@ export const RecordInput = ({
 	editRecord,
 	maxOptionsForRadioButtons,
 	showErrors,
+	readOnly,
 }: Props) => {
 	const warnings = getValidationWarnings(record, recordSchema);
 	return (
@@ -39,6 +41,8 @@ export const RecordInput = ({
 			}}
 			showErrors={showErrors}
 			maxOptionsForRadioButtons={maxOptionsForRadioButtons}
+			readOnlyKeys={readOnly ? Object.keys(recordSchema.shape) : []}
+			nested
 		/>
 	);
 };
