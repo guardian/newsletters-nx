@@ -12,6 +12,7 @@ interface Props {
 	/** Friendly text for a field's options, by field and then value. */
 	optionLabels?: Record<string, Record<string, string>>;
 	showErrors: boolean;
+	touchedFields?: Set<string>;
 	readOnly?: boolean;
 	touchedFields?: Set<string>;
 }
@@ -23,6 +24,7 @@ export const RecordInput = ({
 	maxOptionsForRadioButtons,
 	optionLabels,
 	showErrors,
+	touchedFields,
 	readOnly,
 	touchedFields,
 }: Props) => {

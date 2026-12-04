@@ -28,6 +28,8 @@ import { fieldPanelStyles } from './StandRedesignSchemaForm/ArrayFieldCard';
 import { ArrayInput } from './StandRedesignSchemaForm/ArrayInput';
 import { SchemaRecordArrayInput } from './StandRedesignSchemaForm/SchemaRecordArrayInput';
 
+export type ErrorDisplay = 'afterEdit' | 'all';
+
 export type ChangeLayoutSetting = <K extends LayoutSettingKey>(
 	key: K,
 	value: LayoutSettings[K],
@@ -38,8 +40,8 @@ export interface NewsletterLayoutFieldsProps {
 	onChange: ChangeLayoutSetting;
 	/** Errors in the changed settings. */
 	errors?: LayoutSettingErrors;
-	/** Show every error, not just those in fields the editor has left. */
-	showAllErrors?: boolean;
+	/** When errors show: after the editor has edited and left a field, or in every field. */
+	errorDisplay?: ErrorDisplay;
 }
 
 const groupStyles = css`
@@ -237,7 +239,7 @@ const SubheadingField = ({
 	settings,
 	onChange,
 	errors,
-	showAllErrors,
+	errorDisplay = 'afterEdit',
 	field: { key, label, description },
 }: NewsletterLayoutFieldsProps & {
 	field: (typeof subheadingFields)[number];
@@ -245,7 +247,7 @@ const SubheadingField = ({
 	// Wait until the editor leaves a subheading, so a new one isn't an error
 	// before they have typed it.
 	const [left, setLeft] = useState(false);
-	const error = left || showAllErrors ? errors?.[key] : undefined;
+	const error = left || errorDisplay === 'all' ? errors?.[key] : undefined;
 	return (
 		<div
 			onBlur={(event) => {
@@ -347,11 +349,12 @@ const ContactEmailField = ({
 	settings,
 	onChange,
 	errors,
-	showAllErrors,
+	errorDisplay = 'afterEdit',
 }: NewsletterLayoutFieldsProps) => {
 	// Wait until the editor leaves the field, so they aren't told off mid-typing.
 	const [left, setLeft] = useState(false);
-	const error = left || showAllErrors ? errors?.contactEmail : undefined;
+	const error =
+		left || errorDisplay === 'all' ? errors?.contactEmail : undefined;
 	return (
 		<TextInput
 			label="Custom footer email"
