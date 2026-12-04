@@ -1,3 +1,4 @@
+import { css } from '@emotion/react';
 import { HtmlPreview } from '@guardian/stand/HtmlPreviewLoader';
 import type {
 	EmailRenderingOutput,
@@ -5,13 +6,42 @@ import type {
 } from '@newsletters-nx/newsletters-data-client';
 import { useEffect, useState } from 'react';
 import { fetchPostApiData } from '../api-requests/fetch-api-data';
+import {
+	layoutEditorSideBySide,
+	layoutEditorStacked,
+} from '../lib/stand-layout';
 
 const errorMessage = 'Could not load the email preview.';
 
+// The preview's usual height, used when it isn't filling a column.
+const PREVIEW_MIN_HEIGHT = 600;
+
+// Fills the column it's in, so the email scrolls inside the preview frame and
+// the column itself never needs to scroll.
+const fillSectionStyles = css`
+	display: flex;
+	flex-direction: column;
+	${layoutEditorSideBySide} {
+		flex: 1;
+		min-height: 0;
+	}
+	${layoutEditorStacked} {
+		min-height: ${PREVIEW_MIN_HEIGHT}px;
+	}
+`;
+
+const fillPreviewStyles = css`
+	flex: 1;
+	min-height: 0;
+`;
+
 export const NewsletterLayoutPreview = ({
 	newsletter,
+	fillHeight = false,
 }: {
 	newsletter: NewsletterData;
+	/** Fill the height of a flex column instead of using a fixed height. */
+	fillHeight?: boolean;
 }) => {
 	const [attempt, setAttempt] = useState(0);
 	const [output, setOutput] = useState<EmailRenderingOutput>();
@@ -43,9 +73,14 @@ export const NewsletterLayoutPreview = ({
 	};
 
 	return (
-		<section aria-label="Email preview">
+		<section
+			aria-label="Email preview"
+			css={fillHeight ? fillSectionStyles : undefined}
+		>
 			<HtmlPreview
 				defaultWidth={650}
+				minHeight={fillHeight ? 0 : PREVIEW_MIN_HEIGHT}
+				cssOverrides={fillHeight ? fillPreviewStyles : undefined}
 				html={output?.html}
 				isLoading={!output && !error}
 				errorMessage={error}
