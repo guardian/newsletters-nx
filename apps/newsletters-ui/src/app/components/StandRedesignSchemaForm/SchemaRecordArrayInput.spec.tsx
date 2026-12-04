@@ -5,18 +5,21 @@ import { z } from 'zod';
 import { SchemaRecordArrayInput } from './SchemaRecordArrayInput';
 
 const recordSchema = z.object({
-	subheading: z.string().describe('read more subheading'),
+	subheading: z
+		.string()
+		.min(1, { error: 'Must not be empty' })
+		.describe('read more subheading'),
 	isDarkTheme: z.boolean().optional().describe('use dark theme for section'),
 });
 
 const records = [{ subheading: 'Recipes' }, { subheading: 'Reviews' }];
 
-const renderRecordArrayInput = () => {
+const renderRecordArrayInput = (value = records) => {
 	const inputHandler = vi.fn();
 	render(
 		<SchemaRecordArrayInput
 			label='"Read more" sections'
-			value={records}
+			value={value}
 			inputHandler={inputHandler}
 			recordSchema={recordSchema}
 			showErrors={false}
@@ -64,6 +67,15 @@ describe('SchemaRecordArrayInput', () => {
 			{ subheading: 'Recipes' },
 			{ subheading: 'Puzzles' },
 		]);
+	});
+
+	it('only shows a field error once that field has been edited', () => {
+		renderRecordArrayInput([{ subheading: '' }]);
+		expect(screen.queryByText('Must not be empty')).toBeNull();
+
+		fireEvent.input(subheadingInputs()[0]!, { target: { value: '' } });
+
+		expect(screen.getByText('Must not be empty')).toBeTruthy();
 	});
 
 	it('removes a record', async () => {
