@@ -210,7 +210,7 @@ describe('NewsletterLayoutFields', () => {
 				{ ...bodySettings, linkListSubheading: [''] },
 				{
 					errors: { linkListSubheading: subheadingError },
-					showAllErrors: true,
+					errorDisplay: 'all',
 				},
 			);
 
@@ -262,7 +262,7 @@ describe('NewsletterLayoutFields', () => {
 	it('shows every error when asked to', () => {
 		renderFields(
 			{ ...savedSettings, contactEmail: 'not-an-email' },
-			{ errors: { contactEmail: emailError }, showAllErrors: true },
+			{ errors: { contactEmail: emailError }, errorDisplay: 'all' },
 		);
 
 		expect(screen.getByText(emailError)).toBeInTheDocument();

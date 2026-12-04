@@ -97,6 +97,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 					showUnsupported={showUnsupported}
 					validationWarning={validationWarnings[field.key]}
 					showErrors={showErrors || (touchedFields?.has(field.key) ?? false)}
+					showAllErrors={showErrors}
 					maxOptionsForRadioButtons={maxOptionsForRadioButtons}
 					explanation={explanations[field.key]}
 					placeholder={placeholders[field.key]}
