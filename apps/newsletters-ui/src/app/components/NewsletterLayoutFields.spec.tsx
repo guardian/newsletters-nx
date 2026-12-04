@@ -345,7 +345,7 @@ describe('NewsletterLayoutFields', () => {
 						{ ...readMore, onwardPath: 'https://example.com' },
 					],
 				},
-				{ showAllErrors: true },
+				{ errorDisplay: 'all' },
 			);
 
 			expect(screen.getByText(pathError, { exact: false })).toBeInTheDocument();

@@ -296,7 +296,7 @@ const sectionFields = [
 const SectionField = ({
 	settings,
 	onChange,
-	showAllErrors,
+	errorDisplay,
 	field,
 }: NewsletterLayoutFieldsProps & {
 	field: (typeof sectionFields)[number];
@@ -322,7 +322,7 @@ const SectionField = ({
 		}}
 		// Each section shows a field's error once it's edited, or all of them
 		// once saving is tried.
-		showErrors={showAllErrors ?? false}
+		showErrors={errorDisplay === 'all'}
 	/>
 );
 

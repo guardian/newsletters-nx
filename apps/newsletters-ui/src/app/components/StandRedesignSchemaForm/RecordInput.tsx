@@ -14,7 +14,6 @@ interface Props {
 	showErrors: boolean;
 	touchedFields?: Set<string>;
 	readOnly?: boolean;
-	touchedFields?: Set<string>;
 }
 
 export const RecordInput = ({
@@ -26,7 +25,6 @@ export const RecordInput = ({
 	showErrors,
 	touchedFields,
 	readOnly,
-	touchedFields,
 }: Props) => {
 	const warnings = getValidationWarnings(record, recordSchema);
 	return (

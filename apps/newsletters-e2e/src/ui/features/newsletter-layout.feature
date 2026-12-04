@@ -104,7 +104,7 @@ Feature: Preview a launched newsletter's layout in Stand
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		And the editor adds an item to '"Read more" sections' with:
 			| Subheading  | More on food                     |
 			| Wording     | Read more food                   |
@@ -120,6 +120,6 @@ Feature: Preview a launched newsletter's layout in Stand
 		And the editor chooses "Numbered list with keyword" as the "Layout function" of "Automated Fronts sections" item 1
 		And the editor saves the newsletter layout
 		Then the saved layout preview and both tabs are shown
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the "Onward path" of '"Read more" sections' item 1 is "/food"
 		And "Numbered list with keyword" is chosen as the "Layout function" of "Automated Fronts sections" item 1
