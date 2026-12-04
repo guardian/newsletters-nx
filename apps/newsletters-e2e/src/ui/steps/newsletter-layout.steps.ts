@@ -1,3 +1,4 @@
+import type { NewsletterData } from '@newsletters-nx/newsletters-data-client';
 import { newsletterCategoriesSchema } from '@newsletters-nx/newsletters-data-client';
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -23,15 +24,27 @@ const allowLayoutEditing =
 		);
 	};
 
+const previewFrame = (page: Page) =>
+	page.getByTitle('preview', { exact: true }).contentFrame();
+
 Given('the layout sample renderer is available', async ({ page }) => {
-	await page.route('**/api/rendering-templates/preview', (route) =>
-		route.fulfill({
+	await page.route('**/api/rendering-templates/preview', (route) => {
+		// Echo an option back, so tests can tell the preview has the latest ones.
+		const newsletter = route.request().postDataJSON() as
+			| Partial<NewsletterData>
+			| undefined;
+		const bulletListStyle =
+			newsletter?.renderingOptions?.bulletListStyle ?? 'default';
+		return route.fulfill({
 			json: {
 				ok: true,
-				data: { html: '<h1>Sample edition</h1>', warnings: [] },
+				data: {
+					html: `<h1>Sample edition</h1><p>Bullet list style: ${bulletListStyle}</p>`,
+					warnings: [],
+				},
 			},
-		}),
-	);
+		});
+	});
 });
 Given(
 	'a layout newsletter of category {string}',
@@ -74,10 +87,7 @@ Then('the saved layout preview and both tabs are shown', async ({ page }) => {
 	);
 	await expect(page.getByRole('tab', { name: 'Details' })).toBeVisible();
 	await expect(
-		page
-			.getByTitle('preview', { exact: true })
-			.contentFrame()
-			.getByRole('heading', { name: 'Sample edition' }),
+		previewFrame(page).getByRole('heading', { name: 'Sample edition' }),
 	).toBeVisible();
 });
 Then('the Edit layout action is shown', async ({ page }) => {
@@ -107,10 +117,7 @@ Then(
 			page.getByRole('button', { name: 'Save layout' }),
 		).toBeDisabled();
 		await expect(
-			page
-				.getByTitle('preview', { exact: true })
-				.contentFrame()
-				.getByRole('heading', { name: 'Sample edition' }),
+			previewFrame(page).getByRole('heading', { name: 'Sample edition' }),
 		).toBeVisible();
 		await expect(page.getByRole('tab', { name: 'Layout' })).toHaveCount(0);
 	},
@@ -130,13 +137,13 @@ Then(
 );
 
 /** Stand selects render a button named "<selected option> <label>". */
-const paletteOverride = (page: Page) =>
-	page.getByRole('button', { name: /Palette override$/ });
+const layoutSelect = (page: Page, label: string) =>
+	page.getByRole('button', { name: new RegExp(`${label}$`) });
 
 When(
-	'the editor chooses the {string} palette override',
-	async ({ page }, option: string) => {
-		await paletteOverride(page).click();
+	'the editor chooses {string} for the {string}',
+	async ({ page }, option: string, label: string) => {
+		await layoutSelect(page, label).click();
 		await page.getByRole('option', { name: option, exact: true }).click();
 	},
 );
@@ -147,11 +154,66 @@ When('the editor turns on {string}', async ({ page }, label: string) => {
 When('the editor saves the newsletter layout', async ({ page }) => {
 	await page.getByRole('button', { name: 'Save layout', exact: true }).click();
 });
-Then('the palette override is {string}', async ({ page }, option: string) => {
-	await expect(paletteOverride(page)).toContainText(option);
-});
+Then(
+	'the {string} is {string}',
+	async ({ page }, label: string, option: string) => {
+		await expect(layoutSelect(page, label)).toContainText(option);
+	},
+);
 Then('{string} is ticked', async ({ page }, label: string) => {
 	await expect(page.getByLabel(label, { exact: true })).toBeChecked();
+});
+Then(
+	'the preview shows the {string} bullet list style',
+	async ({ page }, style: string) => {
+		await expect(previewFrame(page).locator('body')).toContainText(
+			`Bullet list style: ${style}`,
+		);
+	},
+);
+
+const subheadings = (page: Page, sections: string) =>
+	page.getByRole('group', { name: sections, exact: true });
+
+When(
+	'the editor adds the subheading {string} to {string}',
+	async ({ page }, subheading: string, sections: string) => {
+		const group = subheadings(page, sections);
+		await group.getByRole('button', { name: 'Add new item' }).click();
+		await group.getByRole('textbox').last().fill(subheading);
+	},
+);
+When(
+	'the editor adds an empty subheading to {string}',
+	async ({ page }, sections: string) => {
+		await subheadings(page, sections)
+			.getByRole('button', { name: 'Add new item' })
+			.click();
+	},
+);
+When(
+	'the editor removes subheading {int} from {string}',
+	async ({ page }, n: number, sections: string) => {
+		await page
+			.getByRole('button', { name: `Remove ${sections} item ${n}` })
+			.click();
+	},
+);
+Then('the empty subheading error is shown', async ({ page }) => {
+	await expect(page.getByText('Subheadings can’t be empty')).toBeVisible();
+});
+Then(
+	'{string} has the subheading {string}',
+	async ({ page }, sections: string, subheading: string) => {
+		await expect(
+			subheadings(page, sections).getByRole('textbox', {
+				name: `${sections} item 1`,
+			}),
+		).toHaveValue(subheading);
+	},
+);
+Then('{string} has no subheadings', async ({ page }, sections: string) => {
+	await expect(subheadings(page, sections)).toContainText('No items');
 });
 
 const customFooterEmail = (page: Page) =>

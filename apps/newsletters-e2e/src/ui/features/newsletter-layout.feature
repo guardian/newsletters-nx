@@ -54,13 +54,13 @@ Feature: Preview a launched newsletter's layout in Stand
 		And layout editing is allowed
 		And the Stand layout editor is switched on
 		When the editor opens their layout editor
-		Then the palette override is "None"
-		When the editor chooses the "Opinion" palette override
+		Then the "Palette override" is "None"
+		When the editor chooses "Opinion" for the "Palette override"
 		And the editor turns on "Show standfirst"
 		And the editor saves the newsletter layout
 		Then the saved layout preview and both tabs are shown
 		When the editor opens their layout editor
-		Then the palette override is "Opinion"
+		Then the "Palette override" is "Opinion"
 		And "Show standfirst" is ticked
 
 	Scenario: An editor sets a custom footer email
@@ -76,3 +76,26 @@ Feature: Preview a launched newsletter's layout in Stand
 		Then the saved layout preview and both tabs are shown
 		When the editor opens their layout editor
 		Then the custom footer email is "editor@theguardian.com"
+
+	Scenario: An editor sets the bullet list style, breaking news and subheadings
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens their layout editor
+		Then the "Bullet list style" is "None"
+		And "Link list sections" has no subheadings
+		When the editor chooses "Lined" for the "Bullet list style"
+		Then the preview shows the "lined" bullet list style
+		When the editor turns on "Include breaking news section"
+		And the editor adds the subheading "Elsewhere" to "Link list sections"
+		And the editor adds an empty subheading to "Dark subheading sections"
+		And the editor saves the newsletter layout
+		Then the empty subheading error is shown
+		When the editor removes subheading 1 from "Dark subheading sections"
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens their layout editor
+		Then the "Bullet list style" is "Lined"
+		And "Include breaking news section" is ticked
+		And "Link list sections" has the subheading "Elsewhere"
+		And "Dark subheading sections" has no subheadings

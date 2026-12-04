@@ -48,6 +48,16 @@ export const layoutSettingKeys = [
 export type LayoutSettingKey = (typeof layoutSettingKeys)[number];
 export type LayoutSettings = Pick<RenderingOptions, LayoutSettingKey>;
 
+/** The lists of subheadings that mark special sections in the email. */
+export const subheadingSettingKeys = [
+	'linkListSubheading',
+	'questionBlockSubheading',
+	'podcastSubheading',
+	'darkThemeSubheading',
+] as const satisfies readonly LayoutSettingKey[];
+
+export type SubheadingSettingKey = (typeof subheadingSettingKeys)[number];
+
 // The required rendering options, for newsletters that have never saved any.
 const defaultRenderingOptions = {
 	displayDate: false,
@@ -74,6 +84,35 @@ const layoutSettingErrorMessages: LayoutSettingErrors = {
 	contactEmail: 'Enter a valid email address, like newsletters@theguardian.com',
 };
 
+export const emptySubheadingMessage =
+	'Subheadings can’t be empty. Fill them in or remove them.';
+
+// Checks the schema doesn't make. An empty subheading would never match one
+// in the email, so it can't be saved.
+const extraLayoutSettingChecks: Partial<
+	Record<LayoutSettingKey, (settings: LayoutSettings) => string | undefined>
+> = Object.fromEntries(
+	subheadingSettingKeys.map((key) => [
+		key,
+		(settings: LayoutSettings) =>
+			settings[key]?.some((subheading) => !subheading.trim())
+				? emptySubheadingMessage
+				: undefined,
+	]),
+);
+
+const layoutSettingError = (key: LayoutSettingKey, edited: LayoutSettings) => {
+	const result = renderingOptionsSchema.shape[key].safeParse(edited[key]);
+	if (!result.success) {
+		return (
+			layoutSettingErrorMessages[key] ??
+			result.error.issues[0]?.message ??
+			'Invalid value'
+		);
+	}
+	return extraLayoutSettingChecks[key]?.(edited);
+};
+
 /**
  * Errors in the settings changed on the page. Only changed settings are
  * saved, so unchanged ones are not checked and can't block a save.
@@ -84,15 +123,8 @@ export const layoutSettingErrors = (
 ): LayoutSettingErrors =>
 	Object.fromEntries(
 		changedLayoutSettingKeys(initial, edited).flatMap((key) => {
-			const result = renderingOptionsSchema.shape[key].safeParse(edited[key]);
-			if (result.success) {
-				return [];
-			}
-			const message =
-				layoutSettingErrorMessages[key] ??
-				result.error.issues[0]?.message ??
-				'Invalid value';
-			return [[key, message]];
+			const message = layoutSettingError(key, edited);
+			return message ? [[key, message]] : [];
 		}),
 	);
 
