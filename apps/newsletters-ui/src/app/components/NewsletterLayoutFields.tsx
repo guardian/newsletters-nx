@@ -14,6 +14,8 @@ import type {
 	LayoutSettings,
 } from '../lib/newsletter-layout';
 
+export type ErrorDisplay = 'afterEdit' | 'all';
+
 export type ChangeLayoutSetting = <K extends LayoutSettingKey>(
 	key: K,
 	value: LayoutSettings[K],
@@ -24,8 +26,8 @@ export interface NewsletterLayoutFieldsProps {
 	onChange: ChangeLayoutSetting;
 	/** Errors in the changed settings. */
 	errors?: LayoutSettingErrors;
-	/** Show every error, not just those in fields the editor has left. */
-	showAllErrors?: boolean;
+	/** When errors show: after the editor has edited and left a field, or in every field. */
+	errorDisplay?: ErrorDisplay;
 }
 
 const groupStyles = css`
@@ -105,11 +107,12 @@ const ContactEmailField = ({
 	settings,
 	onChange,
 	errors,
-	showAllErrors,
+	errorDisplay = 'afterEdit',
 }: NewsletterLayoutFieldsProps) => {
 	// Wait until the editor leaves the field, so they aren't told off mid-typing.
 	const [left, setLeft] = useState(false);
-	const error = left || showAllErrors ? errors?.contactEmail : undefined;
+	const error =
+		left || errorDisplay === 'all' ? errors?.contactEmail : undefined;
 	return (
 		<TextInput
 			label="Custom footer email"

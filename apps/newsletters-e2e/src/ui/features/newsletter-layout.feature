@@ -10,7 +10,7 @@ Feature: Preview a launched newsletter's layout in Stand
 	Scenario: A saved preview can be opened directly and reloaded
 		Given a layout newsletter of category "article-based-legacy"
 		And layout editing is allowed
-		When the editor opens its layout preview
+		When the editor opens their layout preview
 		Then the saved layout preview and both tabs are shown
 		And the Edit layout action is shown
 		When the editor reloads the layout preview
@@ -18,9 +18,9 @@ Feature: Preview a launched newsletter's layout in Stand
 
 	Scenario: An unsupported category has no Layout tab or direct preview
 		Given a layout newsletter of category "fronts-based"
-		When the editor opens its layout details
+		When the editor opens their layout details
 		Then no Layout tab is offered
-		When the editor opens its layout preview
+		When the editor opens their layout preview
 		Then the editor is returned to its layout details
 		And no Layout tab is offered
 
@@ -28,7 +28,7 @@ Feature: Preview a launched newsletter's layout in Stand
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout preview
+		When the editor opens their layout preview
 		And the editor chooses Edit layout
 		Then the Edit newsletter layout page is shown with a preview
 		When the editor cancels the newsletter layout changes
@@ -38,14 +38,14 @@ Feature: Preview a launched newsletter's layout in Stand
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the layout options and the preview each fit on the screen
 
 	Scenario: Edit layout is only open to editors with permission
 		Given a layout newsletter of category "article-based-legacy"
 		And layout editing is not allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the saved layout preview and both tabs are shown
 		And the Edit layout action is not shown
 
@@ -53,13 +53,13 @@ Feature: Preview a launched newsletter's layout in Stand
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the palette override is "None"
 		When the editor chooses the "Opinion" palette override
 		And the editor turns on "Show standfirst"
 		And the editor saves the newsletter layout
 		Then the saved layout preview and both tabs are shown
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the palette override is "Opinion"
 		And "Show standfirst" is ticked
 
@@ -67,12 +67,12 @@ Feature: Preview a launched newsletter's layout in Stand
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		And the editor enters "not-an-email" as the custom footer email
 		And the editor saves the newsletter layout
 		Then the custom footer email error is shown
 		When the editor enters "editor@theguardian.com" as the custom footer email
 		And the editor saves the newsletter layout
 		Then the saved layout preview and both tabs are shown
-		When the editor opens its layout editor
+		When the editor opens their layout editor
 		Then the custom footer email is "editor@theguardian.com"

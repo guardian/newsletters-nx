@@ -269,7 +269,7 @@ const Editor = ({ newsletter }: { newsletter: NewsletterData }) => {
 								settings={settings}
 								onChange={onChange}
 								errors={errors}
-								showAllErrors={showAllErrors}
+								errorDisplay={showAllErrors ? 'all' : 'afterEdit'}
 							/>
 						</div>
 						<div css={previewStyles}>

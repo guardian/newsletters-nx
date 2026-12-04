@@ -50,7 +50,7 @@ Given('the Stand layout editor is switched on', async ({ page }) => {
 Given('layout editing is allowed', allowLayoutEditing(true));
 Given('layout editing is not allowed', allowLayoutEditing(false));
 When(
-	'the editor opens its layout {word}',
+	'the editor opens their layout {word}',
 	async ({ page, namedNewsletters }, destination: string) => {
 		const ref = launched(namedNewsletters.refsByName['layout']);
 		await page.goto(
