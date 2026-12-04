@@ -2,7 +2,11 @@ import type {
 	NewsletterCategory,
 	RenderingOptions,
 } from '@newsletters-nx/newsletters-data-client';
-import { renderingOptionsSchema } from '@newsletters-nx/newsletters-data-client';
+import {
+	dataCollectionRenderingOptionsSchema,
+	renderingOptionsSchema,
+} from '@newsletters-nx/newsletters-data-client';
+import { z } from 'zod';
 import { isFeatureSwitchEnabled } from '../featureSwitches';
 
 export const hasNewsletterLayout = (category: NewsletterCategory) =>
@@ -58,6 +62,48 @@ export const subheadingSettingKeys = [
 
 export type SubheadingSettingKey = (typeof subheadingSettingKeys)[number];
 
+// The data-collection versions require `onwardPath` (and drop the old `url`)
+// and only offer the layout functions email-rendering supports.
+const dataCollectionShape = dataCollectionRenderingOptionsSchema.shape;
+const readMoreShape =
+	dataCollectionShape.readMoreSections.unwrap().element.shape;
+const automatedFrontShape =
+	dataCollectionShape.automatedFrontSections.unwrap().element.shape;
+
+/** A "Read more" section, with the field labels the page shows. */
+export const readMoreItemSchema = z.object({
+	subheading: readMoreShape.subheading.describe('Subheading'),
+	wording: readMoreShape.wording.describe('Wording'),
+	onwardPath: readMoreShape.onwardPath.describe('Onward path'),
+	isDarkTheme: readMoreShape.isDarkTheme.describe('Use dark theme for section'),
+});
+
+/** An Automated Fronts section, with the field labels the page shows. */
+export const automatedFrontItemSchema = z.object({
+	subheading: automatedFrontShape.subheading.describe('Subheading'),
+	insertPosition:
+		automatedFrontShape.insertPosition.describe('Insert position'),
+	frontPath: automatedFrontShape.frontPath.describe('Front path'),
+	sectionName: automatedFrontShape.sectionName.describe('Section name'),
+	maxArticles: automatedFrontShape.maxArticles.describe('Max articles'),
+	partBuilderFunction:
+		automatedFrontShape.partBuilderFunction.describe('Layout function'),
+});
+
+type LayoutFunction = z.infer<
+	typeof automatedFrontItemSchema
+>['partBuilderFunction'];
+
+/** What each email-rendering layout function shows, for the select. */
+export const layoutFunctionLabels: Record<LayoutFunction, string> = {
+	buildLinkListPart: 'Link list',
+	buildListPartWithTrailText: 'List with trail text',
+	buildListPartWithKeyword: 'List with keyword',
+	buildNumberedListPartWithKeyword: 'Numbered list with keyword',
+	buildNumberedListPart: 'Numbered list',
+	buildNumberedListPartWithContributors: 'Numbered list with contributors',
+};
+
 // The required rendering options, for newsletters that have never saved any.
 const defaultRenderingOptions = {
 	displayDate: false,
@@ -101,8 +147,16 @@ const extraLayoutSettingChecks: Partial<
 	]),
 );
 
+// The schema each setting is checked against. Sections are checked as the
+// page edits them, so a "Read more" section needs an onward path.
+const layoutSettingSchemas = {
+	...renderingOptionsSchema.shape,
+	readMoreSections: z.array(readMoreItemSchema).optional(),
+	automatedFrontSections: z.array(automatedFrontItemSchema).optional(),
+} satisfies Record<LayoutSettingKey, z.ZodType>;
+
 const layoutSettingError = (key: LayoutSettingKey, edited: LayoutSettings) => {
-	const result = renderingOptionsSchema.shape[key].safeParse(edited[key]);
+	const result = layoutSettingSchemas[key].safeParse(edited[key]);
 	if (!result.success) {
 		return (
 			layoutSettingErrorMessages[key] ??

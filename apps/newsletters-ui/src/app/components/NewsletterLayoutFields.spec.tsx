@@ -218,6 +218,140 @@ describe('NewsletterLayoutFields', () => {
 		});
 	});
 
+	describe('"Read more" and Automated Fronts sections', () => {
+		const readMore = {
+			subheading: 'More on food',
+			wording: 'Read more food',
+			onwardPath: '/food',
+			isDarkTheme: true,
+		};
+		const front = {
+			subheading: 'Top stories',
+			insertPosition: 2,
+			frontPath: '/uk',
+			sectionName: 'UK',
+			maxArticles: 3,
+			partBuilderFunction: 'buildNumberedListPartWithKeyword' as const,
+		};
+		const sectionSettings: LayoutSettings = {
+			...savedSettings,
+			readMoreSections: [readMore],
+			automatedFrontSections: [front],
+		};
+		const readMoreGroup = () =>
+			screen.getByRole('group', { name: '"Read more" sections' });
+		const frontsGroup = () =>
+			screen.getByRole('group', { name: 'Automated Fronts sections' });
+		const onwardPath = () =>
+			within(readMoreGroup()).getByRole('textbox', { name: 'Onward path' });
+		const pathError = 'Please add a Guardian URL from the slash';
+
+		it('shows the saved sections as numbered items', () => {
+			renderFields(sectionSettings);
+
+			expect(within(readMoreGroup()).getByText('Item 1')).toBeInTheDocument();
+			expect(
+				within(readMoreGroup()).getByRole('textbox', { name: 'Subheading' }),
+			).toHaveValue('More on food');
+			expect(onwardPath()).toHaveValue('/food');
+			expect(
+				within(readMoreGroup()).getByLabelText('Use dark theme for section'),
+			).toBeChecked();
+			expect(within(frontsGroup()).getByText('Item 1')).toBeInTheDocument();
+			expect(
+				within(frontsGroup()).getByRole('textbox', { name: 'Front path' }),
+			).toHaveValue('/uk');
+		});
+
+		it('has no URL field for a "Read more" section', () => {
+			renderFields(sectionSettings);
+
+			expect(
+				within(readMoreGroup()).queryByRole('textbox', { name: /url/i }),
+			).toBeNull();
+		});
+
+		it('shows layout functions by their friendly labels', () => {
+			renderFields(sectionSettings);
+
+			expect(selectButton('Layout function')).toHaveTextContent(
+				'Numbered list with keyword',
+			);
+		});
+
+		it('changes the layout function', async () => {
+			const onChange = renderFields(sectionSettings);
+			await choose('Layout function', 'Numbered list');
+
+			expect(onChange).toHaveBeenCalledWith('automatedFrontSections', [
+				{ ...front, partBuilderFunction: 'buildNumberedListPart' },
+			]);
+		});
+
+		it('adds a "Read more" section', async () => {
+			const onChange = renderFields(sectionSettings);
+			await userEvent.click(
+				within(readMoreGroup()).getByRole('button', { name: 'Add new item' }),
+			);
+
+			expect(onChange).toHaveBeenCalledWith('readMoreSections', [
+				readMore,
+				expect.objectContaining({ subheading: '', onwardPath: '' }),
+			]);
+		});
+
+		it('changes the onward path', () => {
+			const onChange = renderFields(sectionSettings);
+			fireEvent.input(onwardPath(), { target: { value: '/travel' } });
+
+			expect(onChange).toHaveBeenCalledWith('readMoreSections', [
+				{ ...readMore, onwardPath: '/travel' },
+			]);
+		});
+
+		it('removes the setting when the last section is removed', async () => {
+			const onChange = renderFields(sectionSettings);
+			await userEvent.click(
+				within(frontsGroup()).getByRole('button', { name: 'Remove item 1' }),
+			);
+
+			expect(onChange).toHaveBeenCalledWith(
+				'automatedFrontSections',
+				undefined,
+			);
+		});
+
+		it('rejects a full URL as the onward path once it is edited', () => {
+			renderFields({
+				...sectionSettings,
+				readMoreSections: [
+					{ ...readMore, onwardPath: 'https://www.theguardian.com/food' },
+				],
+			});
+			expect(screen.queryByText(pathError, { exact: false })).toBeNull();
+
+			fireEvent.input(onwardPath(), {
+				target: { value: 'https://www.theguardian.com/travel' },
+			});
+
+			expect(screen.getByText(pathError, { exact: false })).toBeInTheDocument();
+		});
+
+		it('shows section errors when asked to', () => {
+			renderFields(
+				{
+					...sectionSettings,
+					readMoreSections: [
+						{ ...readMore, onwardPath: 'https://example.com' },
+					],
+				},
+				{ errorDisplay: 'all' },
+			);
+
+			expect(screen.getByText(pathError, { exact: false })).toBeInTheDocument();
+		});
+	});
+
 	it('shows the saved custom footer email', () => {
 		renderFields({ ...savedSettings, contactEmail: 'news@theguardian.com' });
 

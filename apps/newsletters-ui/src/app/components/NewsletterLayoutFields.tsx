@@ -10,15 +10,23 @@ import {
 } from '@newsletters-nx/newsletters-data-client';
 import type { FC, ReactNode } from 'react';
 import { useId, useState } from 'react';
+import type { ZodObject, ZodRawShape } from 'zod';
 import { humanize } from '../lib/format';
+import {
+	automatedFrontItemSchema,
+	layoutFunctionLabels,
+	readMoreItemSchema,
+} from '../lib/newsletter-layout';
 import type {
 	LayoutSettingErrors,
 	LayoutSettingKey,
 	LayoutSettings,
 	SubheadingSettingKey,
 } from '../lib/newsletter-layout';
+import { isPrimitiveRecordArray } from '../util';
 import { fieldPanelStyles } from './StandRedesignSchemaForm/ArrayFieldCard';
 import { ArrayInput } from './StandRedesignSchemaForm/ArrayInput';
+import { SchemaRecordArrayInput } from './StandRedesignSchemaForm/SchemaRecordArrayInput';
 
 export type ErrorDisplay = 'afterEdit' | 'all';
 
@@ -263,6 +271,61 @@ const SubheadingField = ({
 	);
 };
 
+const sectionFields = [
+	{
+		key: 'readMoreSections',
+		label: '"Read more" sections',
+		description: 'Sections that link out to a part of the site, such as /food.',
+		recordSchema: readMoreItemSchema,
+	},
+	{
+		key: 'automatedFrontSections',
+		label: 'Automated Fronts sections',
+		description: 'Sections that pull in articles from a front.',
+		recordSchema: automatedFrontItemSchema,
+		optionLabels: { partBuilderFunction: layoutFunctionLabels },
+	},
+] as const satisfies ReadonlyArray<{
+	key: LayoutSettingKey;
+	label: string;
+	description: string;
+	recordSchema: ZodObject<ZodRawShape>;
+	optionLabels?: Record<string, Record<string, string>>;
+}>;
+
+const SectionField = ({
+	settings,
+	onChange,
+	errorDisplay,
+	field,
+}: NewsletterLayoutFieldsProps & {
+	field: (typeof sectionFields)[number];
+}) => (
+	<SchemaRecordArrayInput
+		label={field.label}
+		description={field.description}
+		value={settings[field.key] ?? []}
+		recordSchema={field.recordSchema}
+		optionLabels={'optionLabels' in field ? field.optionLabels : undefined}
+		inputHandler={(sections) => {
+			if (!isPrimitiveRecordArray(sections)) {
+				return;
+			}
+			// With no sections left, the setting is removed. Sections may be
+			// incomplete while being edited; their errors block saving.
+			onChange(
+				field.key,
+				sections.length > 0
+					? (sections as LayoutSettings[typeof field.key])
+					: undefined,
+			);
+		}}
+		// Each section shows a field's error once it's edited, or all of them
+		// once saving is tried.
+		showErrors={errorDisplay === 'all'}
+	/>
+);
+
 const bodyFieldsStyles = css`
 	display: flex;
 	flex-direction: column;
@@ -275,6 +338,9 @@ const BodyOptionFields = (props: NewsletterLayoutFieldsProps) => (
 		<BreakingNewsField {...props} />
 		{subheadingFields.map((field) => (
 			<SubheadingField key={field.key} {...props} field={field} />
+		))}
+		{sectionFields.map((field) => (
+			<SectionField key={field.key} {...props} field={field} />
 		))}
 	</div>
 );
