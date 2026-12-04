@@ -12,7 +12,7 @@ interface Props {
 	/** Friendly text for a field's options, by field and then value. */
 	optionLabels?: Record<string, Record<string, string>>;
 	showErrors: boolean;
-	touchedFields?: Set<string>;
+	readOnly?: boolean;
 }
 
 export const RecordInput = ({
@@ -22,7 +22,7 @@ export const RecordInput = ({
 	maxOptionsForRadioButtons,
 	optionLabels,
 	showErrors,
-	touchedFields,
+	readOnly,
 }: Props) => {
 	const warnings = getValidationWarnings(record, recordSchema);
 	return (
@@ -45,7 +45,7 @@ export const RecordInput = ({
 			showErrors={showErrors}
 			touchedFields={touchedFields}
 			maxOptionsForRadioButtons={maxOptionsForRadioButtons}
-			optionLabels={optionLabels}
+			readOnlyKeys={readOnly ? Object.keys(recordSchema.shape) : []}
 			nested
 		/>
 	);
