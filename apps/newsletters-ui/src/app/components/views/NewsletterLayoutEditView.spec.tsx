@@ -1,13 +1,12 @@
 import type { NewsletterCategory } from '@newsletters-nx/newsletters-data-client';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { newsletterFixture } from '../../../test-utils/newsletter';
 import {
 	saveLayoutErrorMessage,
 	saveNewsletterLayout,
 } from '../../api-requests/save-newsletter-layout';
-import { isFeatureSwitchEnabled } from '../../featureSwitches';
 import { NewsletterLayoutEditView } from './NewsletterLayoutEditView';
 
 vi.mock(
@@ -30,12 +29,6 @@ vi.mock('../NewsletterLayoutPreview', () => ({
 		</p>
 	),
 }));
-
-vi.mock('../../featureSwitches', () => ({ isFeatureSwitchEnabled: vi.fn() }));
-
-beforeEach(() => {
-	vi.mocked(isFeatureSwitchEnabled).mockReturnValue(true);
-});
 
 afterEach(() => {
 	vi.resetAllMocks();
@@ -157,16 +150,6 @@ describe('NewsletterLayoutEditView', () => {
 			),
 		).toBeInTheDocument();
 		expect(saveNewsletterLayout).not.toHaveBeenCalled();
-	});
-
-	it('sends editors to the Layout tab while the page is switched off', async () => {
-		vi.mocked(isFeatureSwitchEnabled).mockReturnValue(false);
-		renderEditPage();
-
-		expect(
-			await screen.findByRole('heading', { name: 'Layout tab' }),
-		).toBeInTheDocument();
-		expect(isFeatureSwitchEnabled).toHaveBeenCalledWith('switch-layout-editor');
 	});
 
 	it('sends other newsletter categories to the Details tab', async () => {
