@@ -141,11 +141,11 @@ Then(
 );
 
 /**
- * Stand selects render a button named "<selected option> <label>", so the
- * label can't be matched exactly. Match on its text instead.
+ * Stand selects render a button with the accessible name "<selected option>
+ * <label>", so the label can only be matched as part of the name.
  */
 const layoutSelect = (scope: Page | Locator, label: string) =>
-	scope.getByRole('button').filter({ hasText: label });
+	scope.getByRole('button', { name: label });
 
 When(
 	'the editor chooses {string} for the {string}',
