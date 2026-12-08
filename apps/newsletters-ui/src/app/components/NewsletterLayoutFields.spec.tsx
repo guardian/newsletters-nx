@@ -250,7 +250,7 @@ describe('NewsletterLayoutFields', () => {
 			screen.getByRole('group', { name: 'Automated Fronts sections' });
 		const onwardPath = () =>
 			within(readMoreGroup()).getByRole('textbox', { name: 'Onward path' });
-		const pathError = 'Please add a Guardian URL from the slash';
+		const pathError = 'Enter only the path, starting with a slash';
 
 		it('shows the saved sections as numbered items', () => {
 			renderFields(sectionSettings);

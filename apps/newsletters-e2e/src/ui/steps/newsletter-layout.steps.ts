@@ -317,7 +317,7 @@ When(
 );
 Then('the onward path error is shown', async ({ page }) => {
 	await expect(
-		page.getByText('Please add a Guardian URL from the slash', {
+		page.getByText('Enter only the path, starting with a slash', {
 			exact: false,
 		}),
 	).toBeVisible();

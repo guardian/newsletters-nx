@@ -225,7 +225,7 @@ describe('checking layout settings', () => {
 					{ ...readMore, onwardPath: 'https://www.theguardian.com/food' },
 				],
 			}).readMoreSections,
-		).toMatch(/^Please add a Guardian URL from the slash/);
+		).toMatch(/^Enter only the path, starting with a slash/);
 	});
 
 	it('rejects a layout function email-rendering does not support', () => {
