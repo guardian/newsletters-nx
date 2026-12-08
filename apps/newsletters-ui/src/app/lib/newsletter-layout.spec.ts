@@ -177,6 +177,68 @@ describe('checking layout settings', () => {
 		});
 	});
 
+	const readMore = {
+		subheading: 'More on food',
+		wording: 'Read more food',
+		onwardPath: '/food',
+	};
+	const front = {
+		subheading: 'Top stories',
+		insertPosition: 2,
+		frontPath: '/uk',
+		sectionName: 'UK',
+		maxArticles: 3,
+		partBuilderFunction: 'buildNumberedListPart',
+	};
+
+	it('accepts complete "Read more" and Automated Fronts sections', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [readMore],
+				automatedFrontSections: [front],
+			}),
+		).toEqual({});
+	});
+
+	it('requires an onward path for a "Read more" section, even with a legacy url', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [
+					{
+						...readMore,
+						onwardPath: undefined,
+						// sections saved before onwardPath existed only have a url
+						url: 'https://www.theguardian.com/food',
+					},
+				],
+			}),
+		).toHaveProperty('readMoreSections');
+	});
+
+	it('rejects a full URL as the onward path', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				readMoreSections: [
+					{ ...readMore, onwardPath: 'https://www.theguardian.com/food' },
+				],
+			}).readMoreSections,
+		).toMatch(/^Enter only the path, starting with a slash/);
+	});
+
+	it('rejects a layout function email-rendering does not support', () => {
+		expect(
+			layoutSettingErrors(initial, {
+				...initial,
+				automatedFrontSections: [
+					{ ...front, partBuilderFunction: 'buildSomethingElse' },
+				],
+			}),
+		).toHaveProperty('automatedFrontSections');
+	});
+
 	it('accepts filled-in subheadings and removing them all', () => {
 		expect(
 			layoutSettingErrors(initial, {

@@ -56,6 +56,8 @@ interface SchemaFieldProps<T extends z.ZodRawShape> {
 	field: FieldDef;
 	change: { (value: FieldValue, field: FieldDef): void };
 	options?: string[];
+	/** Friendly text for this field's options, by value. */
+	optionLabels?: Record<string, string>;
 	showUnsupported?: boolean;
 	numberInputSettings?: NumberInputSettings;
 	stringInputSettings?: StringInputSettings;
@@ -103,6 +105,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 	field,
 	change,
 	options,
+	optionLabels,
 	showUnsupported = false,
 	isNoted = false,
 	numberInputSettings = {},
@@ -193,6 +196,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 					value={value}
 					isNoted={isNoted}
 					options={options}
+					optionLabels={optionLabels}
 				/>
 			);
 		}
@@ -273,6 +277,7 @@ export function SchemaField<T extends z.ZodRawShape>({
 				placeholder={placeholder}
 				value={value}
 				options={options ?? []}
+				optionLabels={optionLabels}
 				isNoted={isNoted}
 			/>
 		);

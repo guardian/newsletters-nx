@@ -77,17 +77,28 @@ Feature: Preview a launched newsletter's layout in Stand
 		When the editor opens their layout editor
 		Then the custom footer email is "editor@theguardian.com"
 
-	Scenario: An editor sets the bullet list style, breaking news and subheadings
+	Scenario: An editor sets the bullet list style and breaking news
 		Given a layout newsletter of category "article-based"
 		And layout editing is allowed
 		And the Stand layout editor is switched on
 		When the editor opens their layout editor
 		Then the "Bullet list style" is "None"
-		And "Link list sections" has no subheadings
 		When the editor chooses "Lined" for the "Bullet list style"
 		Then the preview shows the "lined" bullet list style
 		When the editor turns on "Include breaking news section"
-		And the editor adds the subheading "Elsewhere" to "Link list sections"
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens their layout editor
+		Then the "Bullet list style" is "Lined"
+		And "Include breaking news section" is ticked
+
+	Scenario: An editor adds subheadings and cannot save an empty one
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens their layout editor
+		Then "Link list sections" has no subheadings
+		When the editor adds the subheading "Elsewhere" to "Link list sections"
 		And the editor adds an empty subheading to "Dark subheading sections"
 		And the editor saves the newsletter layout
 		Then the empty subheading error is shown
@@ -95,7 +106,38 @@ Feature: Preview a launched newsletter's layout in Stand
 		And the editor saves the newsletter layout
 		Then the saved layout preview and both tabs are shown
 		When the editor opens their layout editor
-		Then the "Bullet list style" is "Lined"
-		And "Include breaking news section" is ticked
-		And "Link list sections" has the subheading "Elsewhere"
+		Then "Link list sections" has the subheading "Elsewhere"
 		And "Dark subheading sections" has no subheadings
+
+	Scenario: An editor adds a "Read more" section
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens their layout editor
+		And the editor adds an item to '"Read more" sections' with:
+			| Subheading  | More on food                     |
+			| Wording     | Read more food                   |
+			| Onward path | https://www.theguardian.com/food |
+		Then the preview shows the "Read more" section "More on food"
+		When the editor saves the newsletter layout
+		Then the onward path error is shown
+		When the editor enters "/food" as the "Onward path" of '"Read more" sections' item 1
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens their layout editor
+		Then the "Onward path" of '"Read more" sections' item 1 is "/food"
+
+	Scenario: An editor adds an Automated Fronts section
+		Given a layout newsletter of category "article-based"
+		And layout editing is allowed
+		And the Stand layout editor is switched on
+		When the editor opens their layout editor
+		And the editor adds an item to "Automated Fronts sections" with:
+			| Subheading   | Top stories |
+			| Front path   | /uk         |
+			| Section name | UK          |
+		And the editor chooses "Numbered list with keyword" as the "Layout function" of "Automated Fronts sections" item 1
+		And the editor saves the newsletter layout
+		Then the saved layout preview and both tabs are shown
+		When the editor opens their layout editor
+		Then "Numbered list with keyword" is chosen as the "Layout function" of "Automated Fronts sections" item 1
