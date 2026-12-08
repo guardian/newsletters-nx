@@ -158,6 +158,8 @@ const layoutSettingSchemas = {
 const layoutSettingError = (key: LayoutSettingKey, edited: LayoutSettings) => {
 	const result = layoutSettingSchemas[key].safeParse(edited[key]);
 	if (!result.success) {
+		// One message per setting is enough: section items show their own field
+		// errors inline, and the other settings can only fail in one way.
 		return (
 			layoutSettingErrorMessages[key] ??
 			result.error.issues[0]?.message ??

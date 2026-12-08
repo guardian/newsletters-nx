@@ -201,7 +201,7 @@ describe('checking layout settings', () => {
 		).toEqual({});
 	});
 
-	it('requires an onward path for a "Read more" section', () => {
+	it('requires an onward path for a "Read more" section, even with a legacy url', () => {
 		expect(
 			layoutSettingErrors(initial, {
 				...initial,
@@ -209,6 +209,7 @@ describe('checking layout settings', () => {
 					{
 						...readMore,
 						onwardPath: undefined,
+						// sections saved before onwardPath existed only have a url
 						url: 'https://www.theguardian.com/food',
 					},
 				],

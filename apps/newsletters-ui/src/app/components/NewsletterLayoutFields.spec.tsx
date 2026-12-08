@@ -111,17 +111,23 @@ describe('NewsletterLayoutFields', () => {
 			).toHaveTextContent('No items');
 		});
 
-		it('shows the bullet list style and breaking news in their own panels', () => {
+		it('shows the bullet list style and breaking news in the body options', () => {
 			renderFields(bodySettings);
 
+			const bodyOptions = screen.getByRole('region', { name: 'Body options' });
+			expect(
+				within(bodyOptions).getByRole('button', {
+					name: /Bullet list style$/,
+				}),
+			).toHaveTextContent('Lined');
 			expect(
 				within(
 					screen.getByRole('group', { name: 'Breaking news' }),
 				).getByLabelText('Include breaking news section'),
 			).toBeChecked();
-			expect(
-				screen.getByRole('region', { name: 'Body options' }),
-			).toHaveTextContent('Controls body section options of the newsletter');
+			expect(bodyOptions).toHaveTextContent(
+				'Controls body section options of the newsletter',
+			);
 			expect(linkListItem(1)).toHaveAttribute('placeholder', 'Section title');
 		});
 

@@ -1,6 +1,6 @@
 import type { NewsletterData } from '@newsletters-nx/newsletters-data-client';
 import { newsletterCategoriesSchema } from '@newsletters-nx/newsletters-data-client';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import type { DataTable } from 'playwright-bdd';
 import { createFixtureNewsletter } from '@newsletters-internal/e2e/helpers/test-fixtures';
@@ -140,9 +140,12 @@ Then(
 	},
 );
 
-/** Stand selects render a button named "<selected option> <label>". */
-const layoutSelect = (page: Page, label: string) =>
-	page.getByRole('button', { name: new RegExp(`${label}$`) });
+/**
+ * Stand selects render a button named "<selected option> <label>", so the
+ * label can't be matched exactly. Match on its text instead.
+ */
+const layoutSelect = (scope: Page | Locator, label: string) =>
+	scope.getByRole('button').filter({ hasText: label });
 
 When(
 	'the editor chooses {string} for the {string}',
@@ -308,9 +311,7 @@ When(
 		sections: string,
 		n: number,
 	) => {
-		await sectionCard(page, sections, n)
-			.getByRole('button', { name: new RegExp(`${field}$`) })
-			.click();
+		await layoutSelect(sectionCard(page, sections, n), field).click();
 		await page.getByRole('option', { name: option, exact: true }).click();
 	},
 );

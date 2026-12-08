@@ -58,13 +58,15 @@ const groupHeadingStyles = css`
 	display: flex;
 	flex-direction: column;
 	gap: ${semanticSpacing.stackXs};
-	h2,
-	p {
-		margin: 0;
-	}
-	p {
-		color: ${semanticColors.text.weak};
-	}
+`;
+
+const groupTitleStyles = css`
+	margin: 0;
+`;
+
+const groupDescriptionStyles = css`
+	margin: 0;
+	color: ${semanticColors.text.weak};
 `;
 
 const FieldGroup = ({
@@ -78,11 +80,19 @@ const FieldGroup = ({
 }) => (
 	<section aria-label={title} css={groupStyles}>
 		<div css={groupHeadingStyles}>
-			<Typography element="h2" variant="headingXl">
+			<Typography
+				element="h2"
+				variant="headingXl"
+				cssOverrides={groupTitleStyles}
+			>
 				{title}
 			</Typography>
 			{description && (
-				<Typography element="p" variant="helpTextFormMd">
+				<Typography
+					element="p"
+					variant="helpTextFormMd"
+					cssOverrides={groupDescriptionStyles}
+				>
 					{description}
 				</Typography>
 			)}
