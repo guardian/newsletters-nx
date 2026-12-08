@@ -1,7 +1,8 @@
 import type { NewsletterData } from '@newsletters-nx/newsletters-data-client';
 import { newsletterCategoriesSchema } from '@newsletters-nx/newsletters-data-client';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import type { DataTable } from 'playwright-bdd';
 import { createFixtureNewsletter } from '@newsletters-internal/e2e/helpers/test-fixtures';
 import type { NamedNewsletterRef } from './fixtures';
 import { Given, Then, When } from './fixtures';
@@ -35,11 +36,14 @@ Given('the layout sample renderer is available', async ({ page }) => {
 			| undefined;
 		const bulletListStyle =
 			newsletter?.renderingOptions?.bulletListStyle ?? 'default';
+		const readMore = (newsletter?.renderingOptions?.readMoreSections ?? [])
+			.map((section) => section.subheading)
+			.join(', ');
 		return route.fulfill({
 			json: {
 				ok: true,
 				data: {
-					html: `<h1>Sample edition</h1><p>Bullet list style: ${bulletListStyle}</p>`,
+					html: `<h1>Sample edition</h1><p>Bullet list style: ${bulletListStyle}</p><p>Read more: ${readMore}</p>`,
 					warnings: [],
 				},
 			},
@@ -136,9 +140,12 @@ Then(
 	},
 );
 
-/** Stand selects render a button named "<selected option> <label>". */
-const layoutSelect = (page: Page, label: string) =>
-	page.getByRole('button', { name: new RegExp(`${label}$`) });
+/**
+ * Stand selects render a button with the accessible name "<selected option>
+ * <label>", so the label can only be matched as part of the name.
+ */
+const layoutSelect = (scope: Page | Locator, label: string) =>
+	scope.getByRole('button', { name: label });
 
 When(
 	'the editor chooses {string} for the {string}',
@@ -258,5 +265,101 @@ Then(
 		await expect(
 			page.getByRole('button', { name: 'Save layout' }),
 		).toBeInViewport();
+	},
+);
+
+const sectionCard = (page: Page, sections: string, n: number) =>
+	page
+		.getByRole('group', { name: sections, exact: true })
+		.getByRole('listitem')
+		.nth(n - 1);
+When(
+	'the editor adds an item to {string} with:',
+	async ({ page }, sections: string, table: DataTable) => {
+		const group = page.getByRole('group', { name: sections, exact: true });
+		await group.getByRole('button', { name: 'Add new item' }).click();
+		const card = sectionCard(
+			page,
+			sections,
+			await group.getByRole('listitem').count(),
+		);
+		for (const [field, value] of table.raw()) {
+			await card.getByRole('textbox', { name: field, exact: true }).fill(value);
+		}
+	},
+);
+When(
+	'the editor enters {string} as the {string} of {string} item {int}',
+	async (
+		{ page },
+		value: string,
+		field: string,
+		sections: string,
+		n: number,
+	) => {
+		await sectionCard(page, sections, n)
+			.getByRole('textbox', { name: field, exact: true })
+			.fill(value);
+	},
+);
+When(
+	'the editor chooses {string} as the {string} of {string} item {int}',
+	async (
+		{ page },
+		option: string,
+		field: string,
+		sections: string,
+		n: number,
+	) => {
+		await layoutSelect(sectionCard(page, sections, n), field).click();
+		await page.getByRole('option', { name: option, exact: true }).click();
+	},
+);
+Then('the onward path error is shown', async ({ page }) => {
+	await expect(
+		page.getByText('Enter only the path, starting with a slash', {
+			exact: false,
+		}),
+	).toBeVisible();
+});
+Then(
+	'the preview shows the "Read more" section {string}',
+	async ({ page }, subheading: string) => {
+		await expect(previewFrame(page).locator('body')).toContainText(
+			`Read more: ${subheading}`,
+		);
+	},
+);
+Then(
+	'the {string} of {string} item {int} is {string}',
+	async (
+		{ page },
+		field: string,
+		sections: string,
+		n: number,
+		value: string,
+	) => {
+		await expect(
+			sectionCard(page, sections, n).getByRole('textbox', {
+				name: field,
+				exact: true,
+			}),
+		).toHaveValue(value);
+	},
+);
+Then(
+	'{string} is chosen as the {string} of {string} item {int}',
+	async (
+		{ page },
+		option: string,
+		field: string,
+		sections: string,
+		n: number,
+	) => {
+		await expect(
+			sectionCard(page, sections, n).getByRole('button', {
+				name: new RegExp(`${field}$`),
+			}),
+		).toContainText(option);
 	},
 );

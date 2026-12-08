@@ -18,6 +18,8 @@ interface Props<T extends z.ZodRawShape> {
 	data: Record<string, unknown>;
 	changeValue: { (value: FieldValue, field: FieldDef): void };
 	options?: Partial<Record<keyof T, string[]>>;
+	/** Friendly text for a field's options, by field and then value. */
+	optionLabels?: Partial<Record<keyof T, Record<string, string>>>;
 	numberConfig?: Partial<Record<keyof T, NumberInputSettings>>;
 	stringConfig?: Partial<Record<keyof T, StringInputSettings>>;
 	showUnsupported?: boolean;
@@ -43,6 +45,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 	data,
 	changeValue,
 	options = {},
+	optionLabels = {},
 	numberConfig = {},
 	stringConfig = {},
 	showUnsupported = false,
@@ -90,6 +93,7 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 					isNoted={notedFields.includes(field.key)}
 					key={field.key}
 					options={options[field.key]}
+					optionLabels={optionLabels[field.key]}
 					numberInputSettings={numberConfig[field.key]}
 					stringInputSettings={stringConfig[field.key]}
 					change={changeValue}
