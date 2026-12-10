@@ -24,7 +24,6 @@ import {
 	changedLayoutSettingKeys,
 	hasNewsletterLayout,
 	initialLayoutSettings,
-	isLayoutEditorEnabled,
 	layoutSettingErrors,
 	newsletterLayoutPath,
 } from '../../lib/newsletter-layout';
@@ -303,7 +302,7 @@ export const NewsletterLayoutEditView = () => {
 	if (!hasNewsletterLayout(newsletter.category)) {
 		return <Navigate to={newsletterLayoutPath(id, 'details')} replace />;
 	}
-	if (!canEdit || !isLayoutEditorEnabled()) {
+	if (!canEdit) {
 		return <Navigate to={newsletterLayoutPath(id, 'layout')} replace />;
 	}
 	return (
