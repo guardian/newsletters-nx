@@ -32,9 +32,13 @@ describe('getEmailRenderingApiKey', () => {
 			send.mockResolvedValue({ SecretString: 'the-key' });
 
 			expect(await getEmailRenderingApiKey()).toBe('the-key');
-			expect(send.mock.calls[0][0].input).toEqual({
-				SecretId: `${secretStage}/newsletters/email-rendering/api-keys/internal`,
-			});
+			expect(send).toHaveBeenCalledWith(
+				expect.objectContaining({
+					input: {
+						SecretId: `${secretStage}/newsletters/email-rendering/api-keys/internal`,
+					},
+				}),
+			);
 			expect(getEmailRenderingApiKeySecretId(stage)).toBe(
 				`${secretStage}/newsletters/email-rendering/api-keys/internal`,
 			);

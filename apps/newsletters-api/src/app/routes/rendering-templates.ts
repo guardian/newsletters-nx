@@ -1,7 +1,8 @@
 import type { EmailRenderingOutput } from '@newsletters-nx/newsletters-data-client';
-import type { Express } from 'express';
-import { getEmailRenderingHost } from '../../apiDeploymentSettings';
+import type { Express, Response } from 'express';
+import { fetchEmailRendering } from '../../services/email-rendering/fetch-email-rendering';
 import { newsletterStore } from '../../services/storage';
+import { errorContext, log } from '../logger';
 import {
 	makeErrorResponse,
 	makeSuccessResponse,
@@ -14,25 +15,55 @@ export type RenderingTemplate = {
 	title: string;
 };
 
-const emailRenderingHost = getEmailRenderingHost();
-const NEWSLETTER_RENDER_URL = `${emailRenderingHost}/data-article/render-template.json`;
-const TEMPLATES_LIST_URL = `${emailRenderingHost}/info/templates/`;
+const TEMPLATES_LIST_PATH = '/info/templates/';
+const NEWSLETTER_RENDER_PATH = '/data-article/render-template.json';
+
+const TEMPLATES_FAILURE_MESSAGE =
+	'Failed to get list of templates from the email-rendering service.';
+const PREVIEW_FAILURE_MESSAGE = 'Failed to fetch from email rendering';
+
+async function renderPreview(res: Response, newsletter: unknown) {
+	try {
+		const emailRenderingResponse = await fetchEmailRendering(
+			NEWSLETTER_RENDER_PATH,
+			{
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(newsletter),
+			},
+		);
+
+		if (!emailRenderingResponse.ok) {
+			throw new Error(
+				`email-rendering responded with status ${emailRenderingResponse.status}`,
+			);
+		}
+
+		const emailRenderingJson =
+			(await emailRenderingResponse.json()) as EmailRenderingOutput;
+		return res.send(makeSuccessResponse(emailRenderingJson));
+	} catch (err) {
+		log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
+		return res.status(500).send(makeErrorResponse(PREVIEW_FAILURE_MESSAGE));
+	}
+}
 
 export function registerRenderingTemplatesRoutes(app: Express) {
 	app.get('/api/rendering-templates', async (req, res) => {
-		const fetchResponse = await fetch(TEMPLATES_LIST_URL);
-		if (!fetchResponse.ok) {
-			return res
-				.status(500)
-				.send(
-					makeErrorResponse(
-						'Failed to get list of templates from the email-rendering service.',
-					),
+		try {
+			const fetchResponse = await fetchEmailRendering(TEMPLATES_LIST_PATH);
+			if (!fetchResponse.ok) {
+				throw new Error(
+					`email-rendering responded with status ${fetchResponse.status}`,
 				);
-		}
+			}
 
-		const body = (await fetchResponse.json()) as RenderingTemplate[];
-		return res.send(makeSuccessResponse(body));
+			const body = (await fetchResponse.json()) as RenderingTemplate[];
+			return res.send(makeSuccessResponse(body));
+		} catch (err) {
+			log('error', TEMPLATES_FAILURE_MESSAGE, errorContext(err));
+			return res.status(500).send(makeErrorResponse(TEMPLATES_FAILURE_MESSAGE));
+		}
 	});
 
 	app.get<{ newsletterId: string }>(
@@ -47,38 +78,11 @@ export function registerRenderingTemplatesRoutes(app: Express) {
 					.send(makeErrorResponse(storageResponse.message));
 			}
 
-			try {
-				const emailRenderingResponse = await fetch(NEWSLETTER_RENDER_URL, {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-					},
-					body: JSON.stringify(storageResponse.data),
-				});
-
-				const emailRenderingJson =
-					(await emailRenderingResponse.json()) as EmailRenderingOutput;
-				return res.send(makeSuccessResponse(emailRenderingJson));
-			} catch (fetchFail) {
-				return res
-					.status(500)
-					.send(makeErrorResponse('Failed to fetch from email rendering'));
-			}
+			return renderPreview(res, storageResponse.data);
 		},
 	);
 
-	app.post('/api/rendering-templates/preview', async (req, res) => {
-		const emailRenderingResponse = await fetch(NEWSLETTER_RENDER_URL, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
-			body: JSON.stringify(req.body),
-		});
-
-		const emailRenderingJson =
-			(await emailRenderingResponse.json()) as EmailRenderingOutput;
-
-		return res.send(makeSuccessResponse(emailRenderingJson));
-	});
+	app.post('/api/rendering-templates/preview', async (req, res) =>
+		renderPreview(res, req.body),
+	);
 }
