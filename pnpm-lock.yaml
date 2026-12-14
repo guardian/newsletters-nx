@@ -48,8 +48,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0
       '@guardian/permissions-client':
-        specifier: 0.0.0-canary-20261214105606
-        version: 0.0.0-canary-20261214105606(@aws-sdk/client-s3@3.1047.0)(@aws-sdk/credential-providers@3.1047.0)
+        specifier: 0.0.5
+        version: 0.0.5(@aws-sdk/client-s3@3.1047.0)(@aws-sdk/credential-providers@3.1047.0)
       '@guardian/source':
         specifier: ^12.2.1
         version: 12.2.1(@emotion/react@11.14.0(@types/react@18.3.1)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.1)(react@18.3.1)(tslib@2.8.1)(typescript@6.0.2)
@@ -1099,8 +1099,8 @@ packages:
   '@guardian/image@1.1.0':
     resolution: {integrity: sha512-EiBcBwpe1/HECBZP4BbRcBNR1SL2glrhYFsStWNCJ7rn9ixoo7+WoT23k3FSA5pqU+VVkjVEd7q6Qvaq9+hawg==}
 
-  '@guardian/permissions-client@0.0.0-canary-20261214105606':
-    resolution: {integrity: sha512-lIrM5n2u4GvARbPxQ4KIv/tqGs5dI53j2kMTTCR4C3qkCNEc1SmuWuvVOxNSZB3SAdOL1jL3u7u4CXaYaNmGGA==}
+  '@guardian/permissions-client@0.0.5':
+    resolution: {integrity: sha512-6FVnO4ASNDrln3uhOXqOX063BmR5XCNd/m2wlRFpTL17nZ1HW/WDD2KUkhlOt7gi+ANhVQE/sncQ1ETe67ahzg==}
     peerDependencies:
       '@aws-sdk/client-s3': ^3.1090.0
       '@aws-sdk/credential-providers': ^3.1090.0
@@ -6192,7 +6192,7 @@ snapshots:
     dependencies:
       md5: 2.3.0
 
-  '@guardian/permissions-client@0.0.0-canary-20261214105606(@aws-sdk/client-s3@3.1047.0)(@aws-sdk/credential-providers@3.1047.0)':
+  '@guardian/permissions-client@0.0.5(@aws-sdk/client-s3@3.1047.0)(@aws-sdk/credential-providers@3.1047.0)':
     dependencies:
       '@aws-sdk/client-s3': 3.1047.0
       '@aws-sdk/credential-providers': 3.1047.0
