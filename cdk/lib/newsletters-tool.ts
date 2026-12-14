@@ -212,7 +212,9 @@ EOL`,
 			],
 		});
 
-		// Both apps serve the email-rendering preview routes.
+		/**
+		 * API keys needed for communicating with email-rendering api are stored in secrets-manager.
+		 */
 		const emailRenderingApiKeyPolicy = new GuPolicy(
 			this,
 			'email-rendering-api-key-policy',
