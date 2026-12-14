@@ -13,7 +13,7 @@ describe('fetchEmailRendering', () => {
 	let fetchMock: jest.SpyInstance;
 
 	beforeEach(() => {
-		process.env = { ...originalEnv };
+		process.env = { ...originalEnv, STAGE: 'PROD' };
 		delete process.env.USE_LOCAL_EMAIL_RENDERING;
 		fetchMock = jest
 			.spyOn(globalThis, 'fetch')

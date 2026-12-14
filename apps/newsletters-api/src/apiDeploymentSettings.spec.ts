@@ -1,5 +1,6 @@
 import {
 	areTestFixturesEnabled,
+	getEmailRenderingHost,
 	isJwtVerificationEnabled,
 	isServingReadEndpoints,
 	isServingReadWriteEndpoints,
@@ -228,5 +229,26 @@ describe('areTestFixturesEnabled', () => {
 		delete process.env.ENABLE_TEST_FIXTURES;
 		delete process.env.USE_IN_MEMORY_STORAGE;
 		expect(areTestFixturesEnabled()).toBe(false);
+	});
+});
+
+describe('getEmailRenderingHost', () => {
+	beforeEach(() => {
+		delete process.env.USE_LOCAL_EMAIL_RENDERING;
+	});
+
+	it.each([
+		['PROD', 'https://email-rendering.guardianapis.com'],
+		['CODE', 'https://email-rendering.code.dev-guardianapis.com'],
+		['DEV', 'https://email-rendering.code.dev-guardianapis.com'],
+	])('uses the right service for STAGE=%s', (stage, host) => {
+		process.env.STAGE = stage;
+		expect(getEmailRenderingHost()).toBe(host);
+	});
+
+	it('uses the local instance when requested, whatever the stage', () => {
+		process.env.STAGE = 'PROD';
+		process.env.USE_LOCAL_EMAIL_RENDERING = 'true';
+		expect(getEmailRenderingHost()).toBe('http://localhost:3010');
 	});
 });
