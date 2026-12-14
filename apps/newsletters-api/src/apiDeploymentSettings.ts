@@ -137,7 +137,6 @@ const EMAIL_RENDERING_PROD = 'https://email-rendering.guardianapis.com';
 export const isUsingLocalEmailRendering = (): boolean =>
 	process.env.USE_LOCAL_EMAIL_RENDERING === 'true';
 
-/** Local runs (STAGE=DEV) and CODE use the CODE service. */
 export const getEmailRenderingHost = (): string => {
 	if (isUsingLocalEmailRendering()) {
 		return EMAIL_RENDERING_LOCAL;
