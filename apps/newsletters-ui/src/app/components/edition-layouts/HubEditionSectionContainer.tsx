@@ -36,12 +36,10 @@ const sectionHeaderStyles = css`
 
 const sectionNumberStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.strong};
 `;
 
 const sectionTitleStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.strong};
 `;
 
 const newsletterListStyles = css`
@@ -90,7 +88,6 @@ const newsletterLinkStyles = css`
 
 const newsletterTitleStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.strong};
 `;
 
 interface NewsletterListItemProps {
@@ -119,6 +116,7 @@ const NewsletterListItem = ({ newsletter }: NewsletterListItemProps) => {
 						<Typography
 							element="span"
 							variant="bodyBoldMd"
+							theme={{ color: semantic.colors.text.strong }}
 							dangerouslyOverrideCss={newsletterTitleStyles}
 						>
 							{newsletter.name}
@@ -153,6 +151,7 @@ export const HubEditionSectionContainer = ({
 			<Typography
 				element="h3"
 				variant="headingSm"
+				theme={{ color: semantic.colors.text.strong }}
 				dangerouslyOverrideCss={sectionNumberStyles}
 			>
 				{`Section ${sectionNumber}:`}
@@ -160,6 +159,7 @@ export const HubEditionSectionContainer = ({
 			<Typography
 				element="h4"
 				variant="bodyBoldLg"
+				theme={{ color: semantic.colors.text.strong }}
 				dangerouslyOverrideCss={sectionTitleStyles}
 			>
 				{section.title}

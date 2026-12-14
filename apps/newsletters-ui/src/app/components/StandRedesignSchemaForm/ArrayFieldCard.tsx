@@ -31,8 +31,6 @@ const headerStyles = css`
 
 const countBadgeStyles = css`
 	flex-shrink: 0;
-	background: ${semantic.colors.fill.blueWeak};
-	color: ${semantic.colors.text.blue};
 `;
 
 const labelStyles = css`
@@ -59,10 +57,6 @@ const plainListStyles = css`
 	display: flex;
 	flex-direction: column;
 	gap: ${semantic.spacing.stackMd};
-`;
-
-const emptyStyles = css`
-	color: ${semantic.colors.text.weak};
 `;
 
 const boxedItemStyles = css`
@@ -144,14 +138,30 @@ export const ArrayFieldCard = ({
 				</span>
 				<Badge
 					size="xs"
+					color="green"
 					weight="light"
+					theme={{
+						color: {
+							green: {
+								weight: {
+									light: {
+										background: semantic.colors.fill.blueWeak,
+										color: semantic.colors.text.blue,
+									},
+								},
+							},
+						},
+					}}
 					dangerouslyOverrideCss={countBadgeStyles}
 				>
 					{countLabel(count)}
 				</Badge>
 			</div>
 			{count === 0 ? (
-				<Typography variant="bodySm" dangerouslyOverrideCss={emptyStyles}>
+				<Typography
+					variant="bodySm"
+					theme={{ color: semantic.colors.text.weak }}
+				>
 					No items
 				</Typography>
 			) : (

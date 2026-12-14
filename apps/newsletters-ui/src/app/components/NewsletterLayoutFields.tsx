@@ -66,7 +66,6 @@ const groupTitleStyles = css`
 
 const groupDescriptionStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.weak};
 `;
 
 const FieldGroup = ({
@@ -91,6 +90,7 @@ const FieldGroup = ({
 				<Typography
 					element="p"
 					variant="helpTextFormMd"
+					theme={{ color: semantic.colors.text.weak }}
 					dangerouslyOverrideCss={groupDescriptionStyles}
 				>
 					{description}

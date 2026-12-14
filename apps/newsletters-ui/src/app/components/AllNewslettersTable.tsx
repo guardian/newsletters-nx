@@ -41,8 +41,6 @@ const listBorderRadius = semantic.radius.cornerSm;
 // rounded corners.
 const tableStyle = css`
 	overflow: clip;
-	border: none;
-	border-radius: 0;
 `;
 
 // Header pins below the count block while rows scroll beneath.
@@ -54,7 +52,6 @@ const stickyHeaderStyle = css`
 	position: sticky;
 	top: var(${stickyListHeaderOffsetVar});
 	z-index: var(${stickyListLayerVar});
-	background-color: ${semantic.colors.bg.base};
 
 	& > tr {
 		background-color: ${component.table.header.backgroundColor};
@@ -92,7 +89,6 @@ const emptyStateStyle = css`
 	display: block;
 	text-align: center;
 	padding: ${base.spacing['64Rem']} ${semantic.spacing.stackXxs};
-	color: ${semantic.colors.text.weak};
 `;
 
 export interface AllNewslettersTableProps {
@@ -114,9 +110,13 @@ export const AllNewslettersTable = ({ rows }: AllNewslettersTableProps) => {
 				aria-label="All newsletters"
 				columns={tableColumns}
 				headerVisibleFrom="sm"
+				theme={{ table: { border: 'none', borderRadius: '0' } }}
 				dangerouslyOverrideCss={tableStyle}
 			>
-				<TableHeader dangerouslyOverrideCss={stickyHeaderStyle}>
+				<TableHeader
+					theme={{ header: { backgroundColor: semantic.colors.bg.base } }}
+					dangerouslyOverrideCss={stickyHeaderStyle}
+				>
 					<TableColumnHeader isRowHeader>Newsletters</TableColumnHeader>
 					<TableColumnHeader dangerouslyOverrideCss={hideOnMobileStyle}>
 						Last updated
@@ -129,6 +129,7 @@ export const AllNewslettersTable = ({ rows }: AllNewslettersTableProps) => {
 						<Typography
 							element="span"
 							variant="bodyBoldMd"
+							theme={{ color: semantic.colors.text.weak }}
 							dangerouslyOverrideCss={emptyStateStyle}
 						>
 							No results found

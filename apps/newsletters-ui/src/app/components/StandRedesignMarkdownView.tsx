@@ -282,10 +282,11 @@ export const StandRedesignMarkdownView: React.FC<MarkdownViewProps> = ({
 								typography="bodySm"
 								href={node?.properties.href as string}
 								target={node?.properties.target as string | undefined}
-								dangerouslyOverrideCss={css`
-									/* this needs to be fixed in stand */
-									color: ${semantic.colors.fill.link};
-								`}
+								theme={{
+									shared: {
+										enabled: { color: semantic.colors.fill.link },
+									},
+								}}
 							>
 								{children}
 							</Link>

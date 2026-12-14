@@ -1,3 +1,4 @@
+import { semantic } from '@guardian/stand';
 import type { ResponsiveTableValue } from '@guardian/stand/Table';
 import {
 	Table,
@@ -73,6 +74,7 @@ export const NewsletterPanel = ({
 					<Typography
 						element="span"
 						variant="bodyBoldMd"
+						theme={{ color: semantic.colors.text.weak }}
 						dangerouslyOverrideCss={emptyStateStyle}
 					>
 						{emptyText}

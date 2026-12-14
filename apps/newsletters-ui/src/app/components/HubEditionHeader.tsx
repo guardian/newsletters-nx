@@ -44,7 +44,6 @@ const headingChildrenStyles = css`
 `;
 
 const headingStyles = css`
-	color: ${semantic.colors.text.strong};
 	margin: 0;
 	overflow-wrap: anywhere;
 `;
@@ -61,6 +60,7 @@ export const HubEditionHeader = ({
 				<Typography
 					element="h2"
 					variant="heading2Xl"
+					theme={{ color: semantic.colors.text.strong }}
 					dangerouslyOverrideCss={headingStyles}
 				>
 					{title}

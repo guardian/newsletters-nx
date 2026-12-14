@@ -44,7 +44,6 @@ const emptyStateTextStyles = css`
 	max-width: calc(100% - 2 * ${base.spacing['48Px']});
 	margin: 0;
 	text-align: center;
-	color: ${semantic.colors.text.strong};
 `;
 
 export const LayoutView = () => {
@@ -114,6 +113,7 @@ export const LayoutView = () => {
 						<StandTypography
 							element="p"
 							variant="bodyMd"
+							theme={{ color: semantic.colors.text.strong }}
 							dangerouslyOverrideCss={emptyStateTextStyles}
 						>
 							{'No content available. Click on "Edit layout" to add content.'}

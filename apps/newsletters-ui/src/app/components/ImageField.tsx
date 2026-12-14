@@ -71,11 +71,6 @@ const imageBoxStyles = (shape: ImageShape) => css`
 	object-position: left;
 `;
 
-const notSetStyles = css`
-	${imageTextStyles};
-	color: ${semantic.colors.text.weak};
-`;
-
 const placeholderStyles = css`
 	display: flex;
 	flex-direction: column;
@@ -133,7 +128,6 @@ const statusStyles = css`
 	display: flex;
 	align-items: center;
 	gap: ${base.spacing['4Px']};
-	color: ${semantic.colors.text.weak};
 `;
 
 /**
@@ -216,7 +210,8 @@ export const ImageValue = ({
 					<Typography
 						element="span"
 						variant="bodyXs"
-						dangerouslyOverrideCss={notSetStyles}
+						theme={{ color: semantic.colors.text.weak }}
+						dangerouslyOverrideCss={imageTextStyles}
 					>
 						Not set
 					</Typography>
@@ -294,6 +289,7 @@ const ImageStatus = ({ draft }: { draft: ImageDraft }) => {
 				<Typography
 					element="span"
 					variant="bodySm"
+					theme={{ color: semantic.colors.text.weak }}
 					dangerouslyOverrideCss={statusStyles}
 				>
 					<Spinner />

@@ -90,10 +90,6 @@ const actionsStyle = css`
 	margin-left: auto;
 `;
 
-const mutedStyle = css`
-	color: ${semantic.colors.text.weak};
-`;
-
 const footerStyle = css`
 	grid-column: 1 / -1;
 	margin-top: ${base.spacing['16Rem']};
@@ -114,11 +110,6 @@ const buttonsStyle = css`
 const errorWrapperStyle = css`
 	width: 100%;
 	max-width: 350px;
-`;
-
-const errorStyle = css`
-	height: auto;
-	padding-block: ${base.spacing['12Px']};
 `;
 
 const errorContentStyle = css`
@@ -248,7 +239,7 @@ const EditableStandPanel = ({
 							<Typography
 								element="span"
 								variant="bodySm"
-								dangerouslyOverrideCss={mutedStyle}
+								theme={{ color: semantic.colors.text.weak }}
 							>
 								Editing
 							</Typography>
@@ -290,7 +281,15 @@ const EditableStandPanel = ({
 									<AlertBanner
 										level="error"
 										showIcon
-										dangerouslyOverrideCss={errorStyle}
+										theme={{
+											shared: {
+												height: 'auto',
+												padding: {
+													top: semantic.spacing.stackSm,
+													bottom: semantic.spacing.stackSm,
+												},
+											},
+										}}
 									>
 										<div css={errorContentStyle}>
 											<Typography element="p" variant="bodyBoldSm">

@@ -101,10 +101,6 @@ const listBlockStyle = css`
 	padding-bottom: ${mainPadding.sm.padding.bottom};
 `;
 
-const countStyle = css`
-	color: ${semantic.colors.text.weak};
-`;
-
 const errorMessageStyle = css`
 	background-color: ${semantic.colors.fill.errorWeaker};
 	border: 1px solid ${semantic.colors.border.error};
@@ -268,7 +264,7 @@ export const AllNewslettersView = () => {
 					<Typography
 						element="p"
 						variant="bodySm"
-						dangerouslyOverrideCss={countStyle}
+						theme={{ color: semantic.colors.text.weak }}
 					>
 						{filteredAndSortedRows.length === 1
 							? '1 newsletter'

@@ -13,10 +13,6 @@ const wrapperStyles = css`
 	gap: ${base.spacing['12Px']};
 `;
 
-const messageStyles = css`
-	color: ${semantic.colors.text.weak};
-`;
-
 export const CopyToClipboardButton = ({
 	text,
 	label = 'Copy',
@@ -66,7 +62,7 @@ export const CopyToClipboardButton = ({
 					<Typography
 						element="span"
 						variant="bodySm"
-						dangerouslyOverrideCss={messageStyles}
+						theme={{ color: semantic.colors.text.weak }}
 					>
 						{message}
 					</Typography>

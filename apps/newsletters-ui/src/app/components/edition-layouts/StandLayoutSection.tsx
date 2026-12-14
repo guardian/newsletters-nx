@@ -126,14 +126,6 @@ const detailsStyles = css`
 	gap: ${semantic.spacing.stackXs};
 `;
 
-const removeButtonStyles = css`
-	/* Stand's hover colour matches the row background, so it can't be seen. */
-	&[data-hovered],
-	&:hover {
-		background: ${semantic.colors.fill.weak};
-	}
-`;
-
 const emptyStyles = css`
 	padding: ${semantic.spacing.stackMd};
 	text-align: center;
@@ -201,7 +193,13 @@ export const StandNewsletterRow = ({
 					size="sm"
 					icon="remove"
 					aria-label={`Remove ${name}`}
-					dangerouslyOverrideCss={removeButtonStyles}
+					theme={{
+						tertiary: {
+							shared: {
+								hover: { backgroundColor: semantic.colors.fill.weak },
+							},
+						},
+					}}
 					isDisabled={disabled}
 					onPress={onRemove}
 				>

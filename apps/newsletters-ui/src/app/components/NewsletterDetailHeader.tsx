@@ -79,13 +79,11 @@ const textStyles = css`
 
 const titleStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.strong};
 	overflow-wrap: anywhere;
 `;
 
 const labelStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.weak};
 	line-height: 1.5;
 `;
 
@@ -144,6 +142,7 @@ export const NewsletterDetailHeader = ({
 						<Typography
 							element="h2"
 							variant="heading2Xl"
+							theme={{ color: semantic.colors.text.strong }}
 							dangerouslyOverrideCss={titleStyles}
 						>
 							{newsletter ? newsletter.name : formatDraftName(draft)}
@@ -151,6 +150,7 @@ export const NewsletterDetailHeader = ({
 						<Typography
 							element="p"
 							variant="bodySm"
+							theme={{ color: semantic.colors.text.weak }}
 							dangerouslyOverrideCss={labelStyles}
 						>
 							{formatLabel(details)}

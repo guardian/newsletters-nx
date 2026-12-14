@@ -124,15 +124,10 @@ export const statusCellStyle = css`
 	justify-content: flex-start;
 `;
 
-export const subTextStyle = css`
-	color: ${semantic.colors.text.weak};
-`;
-
 export const emptyStateStyle = css`
 	display: block;
 	text-align: center;
 	padding: ${base.spacing['64Rem']} ${semantic.spacing.stackXxs};
-	color: ${semantic.colors.text.weak};
 `;
 
 // Stretches the empty-state row across the table so its text can be centred.

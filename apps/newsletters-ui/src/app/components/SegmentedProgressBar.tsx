@@ -52,12 +52,7 @@ const headingStyle = css`
 	gap: ${base.spacing['8Px']};
 `;
 
-const labelStyle = css`
-	color: ${semantic.colors.text.strong};
-`;
-
 const countStyle = css`
-	color: ${semantic.colors.text.weak};
 	margin-left: auto;
 	text-align: right;
 `;
@@ -120,13 +115,14 @@ export const SegmentedProgressBar = ({
 						id={labelId}
 						element="span"
 						variant="headingMd"
-						dangerouslyOverrideCss={labelStyle}
+						theme={{ color: semantic.colors.text.strong }}
 					>
 						{label}
 					</Typography>
 					<Typography
 						element="span"
 						variant="bodySm"
+						theme={{ color: semantic.colors.text.weak }}
 						dangerouslyOverrideCss={countStyle}
 					>
 						{count}

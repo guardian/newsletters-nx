@@ -166,7 +166,7 @@ export const StandRedesignReviewStep: React.FC<Props> = ({
 							<Typography
 								variant="bodyXs"
 								dangerouslyOverrideCss={headerOptionalStyles}
-								theme={{ color: 'grey' }}
+								theme={{ color: semantic.colors.text.weak }}
 							>
 								Optional
 							</Typography>

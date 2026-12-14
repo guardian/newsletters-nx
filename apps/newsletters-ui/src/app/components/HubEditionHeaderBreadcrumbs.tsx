@@ -36,10 +36,6 @@ const listStyles = css`
 	}
 `;
 
-const textStyles = css`
-	color: ${semantic.colors.text.strong};
-`;
-
 const linkStyles = css`
 	color: inherit;
 	text-decoration: underline;
@@ -56,7 +52,7 @@ export const HubEditionHeaderBreadcrumbs = ({
 					<Typography
 						element="span"
 						variant="bodyXs"
-						dangerouslyOverrideCss={textStyles}
+						theme={{ color: semantic.colors.text.strong }}
 					>
 						<Link to={href} css={linkStyles}>
 							{label}
@@ -68,7 +64,7 @@ export const HubEditionHeaderBreadcrumbs = ({
 				<Typography
 					element="span"
 					variant="bodyXs"
-					dangerouslyOverrideCss={textStyles}
+					theme={{ color: semantic.colors.text.strong }}
 				>
 					{currentLabel}
 				</Typography>

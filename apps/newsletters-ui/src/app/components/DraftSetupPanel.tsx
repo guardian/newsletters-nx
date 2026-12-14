@@ -28,19 +28,13 @@ const optionalRowStyles = css`
 `;
 
 const optionalBadgeStyles = css`
-	background-color: ${semantic.colors.fill.blueWeak};
 	border-radius: ${semantic.radius.cornerXs};
-	padding: 0 ${base.spacing['6Px']} ${base.spacing['2Px']};
 `;
 
 const actionsStyles = css`
 	display: flex;
 	flex-flow: row wrap;
 	gap: ${semantic.spacing.stackXs};
-`;
-
-const weakTextStyles = css`
-	color: ${semantic.colors.text.weak};
 `;
 
 interface Props {
@@ -110,6 +104,25 @@ export const DraftSetupPanel = ({ draft }: Props) => {
 						color="grey"
 						weight="light"
 						size="xs"
+						theme={{
+							color: {
+								grey: {
+									weight: {
+										light: { background: semantic.colors.fill.blueWeak },
+									},
+								},
+							},
+							size: {
+								xs: {
+									padding: {
+										top: '0',
+										right: base.spacing['6Px'],
+										bottom: base.spacing['2Px'],
+										left: base.spacing['6Px'],
+									},
+								},
+							},
+						}}
 						dangerouslyOverrideCss={optionalBadgeStyles}
 					>
 						Optional
@@ -128,7 +141,7 @@ export const DraftSetupPanel = ({ draft }: Props) => {
 					<Typography
 						element="span"
 						variant="bodySm"
-						dangerouslyOverrideCss={weakTextStyles}
+						theme={{ color: semantic.colors.text.weak }}
 					>
 						You can launch without this.
 					</Typography>

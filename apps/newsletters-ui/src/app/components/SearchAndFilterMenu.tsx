@@ -190,9 +190,7 @@ export const SearchAndFilterMenu = ({
 						<Typography
 							element="span"
 							variant="bodySm"
-							dangerouslyOverrideCss={css`
-								color: inherit;
-							`}
+							theme={{ color: 'inherit' }}
 						>
 							Clear all
 						</Typography>

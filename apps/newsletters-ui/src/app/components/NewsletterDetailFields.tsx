@@ -26,13 +26,8 @@ const rowStyles = css`
 	row-gap: ${semantic.spacing.stackXxs};
 `;
 
-const weakTextStyles = css`
-	color: ${semantic.colors.text.weak};
-`;
-
 const valueStyles = css`
 	margin: 0;
-	color: ${semantic.colors.text.strong};
 	overflow-wrap: anywhere;
 `;
 
@@ -59,9 +54,8 @@ export const Field = ({
 		<Typography
 			element="dt"
 			variant="bodySm"
-			dangerouslyOverrideCss={
-				help ? [weakTextStyles, labelWithHelpStyles] : weakTextStyles
-			}
+			theme={{ color: semantic.colors.text.weak }}
+			dangerouslyOverrideCss={help ? labelWithHelpStyles : undefined}
 		>
 			{label}
 			{help && <Tooltip>{help}</Tooltip>}
@@ -69,13 +63,14 @@ export const Field = ({
 		<Typography
 			element="dd"
 			variant="bodySm"
+			theme={{ color: semantic.colors.text.strong }}
 			dangerouslyOverrideCss={valueStyles}
 		>
 			{isEmpty(children) ? (
 				<Typography
 					element="span"
 					variant="bodyXs"
-					dangerouslyOverrideCss={weakTextStyles}
+					theme={{ color: semantic.colors.text.weak }}
 				>
 					Not set
 				</Typography>
