@@ -1,5 +1,5 @@
 import type { EmailRenderingOutput } from '@newsletters-nx/newsletters-data-client';
-import type { Express, Response } from 'express';
+import type { Express } from 'express';
 import { fetchEmailRendering } from '../../services/email-rendering/fetch-email-rendering';
 import { newsletterStore } from '../../services/storage';
 import { errorContext, log } from '../logger';
@@ -22,30 +22,26 @@ const TEMPLATES_FAILURE_MESSAGE =
 	'Failed to get list of templates from the email-rendering service.';
 const PREVIEW_FAILURE_MESSAGE = 'Failed to fetch from email rendering';
 
-async function renderPreview(res: Response, newsletter: unknown) {
-	try {
-		const emailRenderingResponse = await fetchEmailRendering(
-			NEWSLETTER_RENDER_PATH,
-			{
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(newsletter),
-			},
+/** Returns the rendered email, or throws if the request fails or is not ok. */
+async function renderPreview(
+	newsletter: unknown,
+): Promise<EmailRenderingOutput> {
+	const emailRenderingResponse = await fetchEmailRendering(
+		NEWSLETTER_RENDER_PATH,
+		{
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(newsletter),
+		},
+	);
+
+	if (!emailRenderingResponse.ok) {
+		throw new Error(
+			`email-rendering responded with status ${emailRenderingResponse.status}`,
 		);
-
-		if (!emailRenderingResponse.ok) {
-			throw new Error(
-				`email-rendering responded with status ${emailRenderingResponse.status}`,
-			);
-		}
-
-		const emailRenderingJson =
-			(await emailRenderingResponse.json()) as EmailRenderingOutput;
-		return res.send(makeSuccessResponse(emailRenderingJson));
-	} catch (err) {
-		log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
-		return res.status(500).send(makeErrorResponse(PREVIEW_FAILURE_MESSAGE));
 	}
+
+	return (await emailRenderingResponse.json()) as EmailRenderingOutput;
 }
 
 export function registerRenderingTemplatesRoutes(app: Express) {
@@ -78,11 +74,23 @@ export function registerRenderingTemplatesRoutes(app: Express) {
 					.send(makeErrorResponse(storageResponse.message));
 			}
 
-			return renderPreview(res, storageResponse.data);
+			try {
+				const output = await renderPreview(storageResponse.data);
+				return res.send(makeSuccessResponse(output));
+			} catch (err) {
+				log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
+				return res.status(500).send(makeErrorResponse(PREVIEW_FAILURE_MESSAGE));
+			}
 		},
 	);
 
-	app.post('/api/rendering-templates/preview', async (req, res) =>
-		renderPreview(res, req.body),
-	);
+	app.post('/api/rendering-templates/preview', async (req, res) => {
+		try {
+			const output = await renderPreview(req.body);
+			return res.send(makeSuccessResponse(output));
+		} catch (err) {
+			log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
+			return res.status(500).send(makeErrorResponse(PREVIEW_FAILURE_MESSAGE));
+		}
+	});
 }
