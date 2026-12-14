@@ -2,6 +2,7 @@ import { getEmailRenderingHost } from '../../apiDeploymentSettings';
 import { getEmailRenderingApiKey } from './api-key';
 
 export const EMAIL_RENDERING_API_KEY_HEADER = 'x-gu-api-key';
+export const EMAIL_RENDERING_USER_AGENT = 'gu-newsletters-tool';
 
 /**
  * Fetches from the email-rendering service, adding the API key when one is needed.
@@ -13,6 +14,7 @@ export const fetchEmailRendering = async (
 ): Promise<Response> => {
 	const apiKey = await getEmailRenderingApiKey();
 	const headers = new Headers(init.headers);
+	headers.set('user-agent', EMAIL_RENDERING_USER_AGENT);
 	if (apiKey) {
 		headers.set(EMAIL_RENDERING_API_KEY_HEADER, apiKey);
 	}
