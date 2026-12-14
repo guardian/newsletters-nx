@@ -131,10 +131,12 @@ export const getLocalUserPermissions = (): Map<string, UserPermissions> => {
 
 const EMAIL_RENDERING_LOCAL = 'http://localhost:3010';
 const EMAIL_RENDERING = 'https://email-rendering.guardianapis.com';
+
+export const isUsingLocalEmailRendering = (): boolean =>
+	process.env.USE_LOCAL_EMAIL_RENDERING === 'true';
+
 export const getEmailRenderingHost = (): string => {
-	return process.env.USE_LOCAL_EMAIL_RENDERING === 'true'
-		? EMAIL_RENDERING_LOCAL
-		: EMAIL_RENDERING;
+	return isUsingLocalEmailRendering() ? EMAIL_RENDERING_LOCAL : EMAIL_RENDERING;
 };
 
 export const areEmailNotificationsEnabled = () =>

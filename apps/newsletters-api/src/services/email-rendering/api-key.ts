@@ -1,5 +1,6 @@
 import { GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
 import { getSecretsManagerClient } from '@newsletters-nx/util';
+import { isUsingLocalEmailRendering } from '../../apiDeploymentSettings';
 
 export const getEmailRenderingApiKeySecretId = (
 	stage: string | undefined,
@@ -14,7 +15,7 @@ export const getEmailRenderingApiKeySecretId = (
 export const getEmailRenderingApiKey = async (): Promise<
 	string | undefined
 > => {
-	if (process.env.USE_LOCAL_EMAIL_RENDERING === 'true') {
+	if (isUsingLocalEmailRendering()) {
 		return undefined;
 	}
 
