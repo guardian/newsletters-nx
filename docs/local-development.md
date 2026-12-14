@@ -105,18 +105,17 @@ The `LOCAL/permissions.json` permissions cache is only updated when changes are 
 
 ## Using email-rendering
 
-The layout preview and template list are served by the [email-rendering](https://github.com/guardian/email-rendering) API, which requires an API key (sent as the `x-gu-api-key` header). The key is loaded from AWS Secrets Manager each time a request is made, so the requests fail with an error if the secret cannot be read.
+Some API endpoints make requests to [email-rendering](https://github.com/guardian/email-rendering) to enable previewing the design of a newsletter.
 
-> [!NOTE]
-> You'll need the following [janus](https://janus.gutools.co.uk/) credentials: **Frontend** > **Run newsletters tool locally**. It grants read access to the `CODE/newsletters/email-rendering/api-keys/internal` secret.
+The email-rendering API requires an API key (sent as the `x-gu-api-key` header). The key is loaded from AWS Secrets Manager each time a request is made, so the requests fail with an error if the secret cannot be read.s
 
-When `STAGE=DEV`, the `CODE` secret is used. Deployed instances use the secret for their own stage (`CODE` or `PROD`): `<STAGE>/newsletters/email-rendering/api-keys/internal`.
-
-To use a local instance of email-rendering on port 3010 instead, set the following in `apps/newsletters-api/.env.local`. No API key is loaded or sent in this case.
+To use a local instance of email-rendering on port 3010 instead, set the following in `apps/newsletters-api/.env.local`.
 
 ```
 USE_LOCAL_EMAIL_RENDERING=true
 ```
+
+No API keys are needed when a local instance of email-rendering is used.
 
 ## Testing
 
