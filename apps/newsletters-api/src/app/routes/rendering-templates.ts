@@ -23,7 +23,7 @@ const TEMPLATES_FAILURE_MESSAGE =
 const PREVIEW_FAILURE_MESSAGE = 'Failed to fetch from email rendering';
 
 /** Returns the rendered email, or throws if the request fails or is not ok. */
-async function renderPreview(
+async function fetchPreview(
 	newsletter: unknown,
 ): Promise<EmailRenderingOutput> {
 	const emailRenderingResponse = await fetchEmailRendering(
@@ -75,7 +75,7 @@ export function registerRenderingTemplatesRoutes(app: Express) {
 			}
 
 			try {
-				const output = await renderPreview(storageResponse.data);
+				const output = await fetchPreview(storageResponse.data);
 				return res.send(makeSuccessResponse(output));
 			} catch (err) {
 				log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
@@ -86,7 +86,7 @@ export function registerRenderingTemplatesRoutes(app: Express) {
 
 	app.post('/api/rendering-templates/preview', async (req, res) => {
 		try {
-			const output = await renderPreview(req.body);
+			const output = await fetchPreview(req.body);
 			return res.send(makeSuccessResponse(output));
 		} catch (err) {
 			log('error', PREVIEW_FAILURE_MESSAGE, errorContext(err));
