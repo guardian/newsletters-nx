@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { AlertBanner } from '@guardian/stand/AlertBanner';
 import { Button } from '@guardian/stand/Button';
 import { Layout } from '@guardian/stand/Layout';
@@ -48,9 +43,9 @@ const mainStyles = css`
 	min-width: 0;
 	max-width: 1280px;
 	margin-inline: auto;
-	padding: ${baseSpacing['24Px']};
+	padding: ${base.spacing['24Px']};
 	@media (max-width: 393px) {
-		padding-inline: ${semanticSpacing.stackSm};
+		padding-inline: ${semantic.spacing.stackSm};
 	}
 `;
 
@@ -71,9 +66,9 @@ const formStyles = css`
 		flex: 1;
 		min-height: 0;
 	}
-	background: ${semanticColors.bg.base};
-	border: 1px solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm};
+	background: ${semantic.colors.bg.base};
+	border: 1px solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm};
 `;
 
 // Lets the fieldset disable every control while saving without adding a box.
@@ -86,26 +81,26 @@ const headingStyles = css`
 	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
-	gap: ${semanticSpacing.stackSm};
-	padding: ${semanticSpacing.stackMd};
-	border-bottom: 1px solid ${semanticColors.border.weak};
+	gap: ${semantic.spacing.stackSm};
+	padding: ${semantic.spacing.stackMd};
+	border-bottom: 1px solid ${semantic.colors.border.weak};
 	h1,
 	p {
 		margin: 0;
 	}
 	p {
-		margin-top: ${semanticSpacing.stackXs};
-		color: ${semanticColors.text.weak};
+		margin-top: ${semantic.spacing.stackXs};
+		color: ${semantic.colors.text.weak};
 	}
 `;
 
 const actionStyles = css`
 	display: flex;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 `;
 
 const errorStyles = css`
-	margin: ${semanticSpacing.stackMd} ${semanticSpacing.stackMd} 0;
+	margin: ${semantic.spacing.stackMd} ${semantic.spacing.stackMd} 0;
 `;
 
 const columnsStyles = css`
@@ -124,8 +119,8 @@ const columnsStyles = css`
 
 const optionsStyles = css`
 	min-width: 0;
-	padding-inline: ${semanticSpacing.stackMd};
-	background: ${semanticColors.bg.raisedLevel2};
+	padding-inline: ${semantic.spacing.stackMd};
+	background: ${semantic.colors.bg.raisedLevel2};
 	${layoutEditorSideBySide} {
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -134,8 +129,8 @@ const optionsStyles = css`
 
 const previewStyles = css`
 	min-width: 0;
-	padding: ${semanticSpacing.stackMd};
-	border-inline-start: 1px solid ${semanticColors.border.weak};
+	padding: ${semantic.spacing.stackMd};
+	border-inline-start: 1px solid ${semantic.colors.border.weak};
 	/* The preview fills the column and scrolls the email itself, so the column
 	 * never scrolls. */
 	${layoutEditorSideBySide} {
@@ -145,7 +140,7 @@ const previewStyles = css`
 	}
 	${layoutEditorStacked} {
 		border-inline-start: 0;
-		border-top: 1px solid ${semanticColors.border.weak};
+		border-top: 1px solid ${semantic.colors.border.weak};
 	}
 `;
 

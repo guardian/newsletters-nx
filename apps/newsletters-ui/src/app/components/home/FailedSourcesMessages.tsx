@@ -21,7 +21,11 @@ export const FailedSourcesMessages = ({
 	return (
 		<div css={errorsStyle}>
 			{failedSources.map((source) => (
-				<InlineMessage key={source} level="error" cssOverrides={messageStyle}>
+				<InlineMessage
+					key={source}
+					level="error"
+					dangerouslyOverrideCss={messageStyle}
+				>
 					{`Could not load ${sourceLabels[source]}.`}
 				</InlineMessage>
 			))}

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors, semanticSpacing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Tooltip } from '@guardian/stand/Tooltip';
 import { Typography } from '@guardian/stand/Typography';
 import { until } from '@guardian/stand/utils';
@@ -12,10 +12,10 @@ export const listStyles = css`
 	margin: 0;
 
 	${until.md} {
-		row-gap: ${baseSpacing['20Rem']};
+		row-gap: ${base.spacing['20Rem']};
 	}
 
-	row-gap: ${semanticSpacing.stackSm};
+	row-gap: ${semantic.spacing.stackSm};
 `;
 
 const rowStyles = css`
@@ -23,16 +23,16 @@ const rowStyles = css`
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
 	align-items: start;
-	row-gap: ${semanticSpacing.stackXxs};
+	row-gap: ${semantic.spacing.stackXxs};
 `;
 
 const weakTextStyles = css`
-	color: ${semanticColors.text.weak};
+	color: ${semantic.colors.text.weak};
 `;
 
 const valueStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.strong};
+	color: ${semantic.colors.text.strong};
 	overflow-wrap: anywhere;
 `;
 
@@ -42,7 +42,7 @@ const isEmpty = (value: ReactNode) =>
 const labelWithHelpStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['8Px']};
+	gap: ${base.spacing['8Px']};
 `;
 
 export const Field = ({
@@ -59,19 +59,23 @@ export const Field = ({
 		<Typography
 			element="dt"
 			variant="bodySm"
-			cssOverrides={
+			dangerouslyOverrideCss={
 				help ? [weakTextStyles, labelWithHelpStyles] : weakTextStyles
 			}
 		>
 			{label}
 			{help && <Tooltip>{help}</Tooltip>}
 		</Typography>
-		<Typography element="dd" variant="bodySm" cssOverrides={valueStyles}>
+		<Typography
+			element="dd"
+			variant="bodySm"
+			dangerouslyOverrideCss={valueStyles}
+		>
 			{isEmpty(children) ? (
 				<Typography
 					element="span"
 					variant="bodyXs"
-					cssOverrides={weakTextStyles}
+					dangerouslyOverrideCss={weakTextStyles}
 				>
 					Not set
 				</Typography>

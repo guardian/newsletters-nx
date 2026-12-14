@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import type { z, ZodType } from 'zod';
 import type { NotedFields } from '../StandRedesignWizard';
 // eslint-disable-next-line import/no-cycle -- schemaForm renders recursively for SchemaRecordArrayInput
@@ -84,8 +84,8 @@ export function StandRedesignSchemaForm<T extends z.ZodRawShape>({
 			css={css`
 				display: flex;
 				flex-direction: column;
-				gap: ${nested ? semanticSpacing.stackMd : semanticSpacing.stackLg};
-				margin-top: ${nested ? 0 : semanticSpacing.stackXl};
+				gap: ${nested ? semantic.spacing.stackMd : semantic.spacing.stackLg};
+				margin-top: ${nested ? 0 : semantic.spacing.stackXl};
 			`}
 		>
 			{fields.map((field) => (

@@ -58,22 +58,22 @@ export const NewsletterPanel = ({
 			columns={tableColumns}
 			headerVisibleFrom="sm"
 			theme={{ header: { backgroundColor: background } }}
-			cssOverrides={tableStyle}
+			dangerouslyOverrideCss={tableStyle}
 		>
-			<TableHeader cssOverrides={headerStyle}>
+			<TableHeader dangerouslyOverrideCss={headerStyle}>
 				<TableColumnHeader isRowHeader>Newsletters</TableColumnHeader>
-				<TableColumnHeader cssOverrides={hideOnMobileStyle}>
+				<TableColumnHeader dangerouslyOverrideCss={hideOnMobileStyle}>
 					Last updated
 				</TableColumnHeader>
 				<TableColumnHeader>Status</TableColumnHeader>
 			</TableHeader>
 			<TableBody
-				cssOverrides={emptyBodyStyle}
+				dangerouslyOverrideCss={emptyBodyStyle}
 				renderEmptyState={() => (
 					<Typography
 						element="span"
 						variant="bodyBoldMd"
-						cssOverrides={emptyStateStyle}
+						dangerouslyOverrideCss={emptyStateStyle}
 					>
 						{emptyText}
 					</Typography>

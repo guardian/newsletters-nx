@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors, semanticSpacing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Radio, RadioGroup } from '@guardian/stand/RadioGroup';
 import { TextInput } from '@guardian/stand/TextInput';
 import { TextListInput } from '@guardian/stand/TextListInput';
@@ -52,14 +52,14 @@ const listGroupStyles = css`
 	display: grid;
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
-	row-gap: ${semanticSpacing.stackSm};
+	row-gap: ${semantic.spacing.stackSm};
 	margin: 0;
 `;
 
 const hrStyles = css`
 	height: 1px;
 
-	background: ${semanticColors.border.weak};
+	background: ${semantic.colors.border.weak};
 	border: none;
 	flex: 1 0 0;
 
@@ -73,7 +73,7 @@ const hrStyles = css`
 const fieldListStyles = css`
 	display: flex;
 	flex-flow: column nowrap;
-	gap: ${semanticSpacing.stackXxs};
+	gap: ${semantic.spacing.stackXxs};
 	list-style: none;
 `;
 
@@ -81,7 +81,7 @@ const groupHeaderStyles = css`
 	display: flex;
 	flex-flow: column nowrap;
 
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 
 	/** Full width */
 	width: 100%;
@@ -95,7 +95,7 @@ const editGroupStyles = css`
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
 
-	row-gap: ${baseSpacing['24Px']};
+	row-gap: ${base.spacing['24Px']};
 	margin: 0;
 `;
 
@@ -275,7 +275,7 @@ const EditIntegrations = ({
 
 				grid-column: 1 / -1;
 
-				row-gap: ${baseSpacing['36Px']};
+				row-gap: ${base.spacing['36Px']};
 			`}
 		>
 			<section
@@ -359,7 +359,7 @@ const EditIntegrations = ({
 				/>
 				<TextListInput
 					css={fullWidthInputStyles}
-					cssOverrides={
+					dangerouslyOverrideCss={
 						/** On mobile, wrap the row to avoid blowing out of the container. */
 						css`
 							> legend {
@@ -419,7 +419,7 @@ export const IntegrationsValues = ({
 				grid-template-columns: subgrid;
 
 				grid-column: 1 / -1;
-				row-gap: ${baseSpacing['12Px']};
+				row-gap: ${base.spacing['12Px']};
 			`}
 		>
 			<section

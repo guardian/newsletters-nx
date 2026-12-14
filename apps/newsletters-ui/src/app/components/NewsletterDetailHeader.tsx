@@ -1,9 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Icon } from '@guardian/stand/Icon';
 import { Typography } from '@guardian/stand/Typography';
 import type {
@@ -36,8 +32,8 @@ const formatLabel = ({ theme, category, regionFocus }: DraftNewsletterData) =>
 const backLinkStyles = css`
 	display: inline-flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackXxs};
-	color: ${semanticColors.text.strong};
+	gap: ${semantic.spacing.stackXxs};
+	color: ${semantic.colors.text.strong};
 	text-decoration: none;
 `;
 
@@ -47,7 +43,7 @@ const topRowStyles = css`
 	flex-flow: row wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 // Underline the text only, not the arrow icon.
@@ -63,11 +59,11 @@ const headerStyles = css`
 	display: flex;
 	align-items: stretch;
 	justify-content: space-between;
-	gap: ${semanticSpacing.stackMd};
-	padding: ${semanticSpacing.stackMd} ${semanticSpacing.stackMd} 1.5rem;
-	background-color: ${semanticColors.bg.raisedLevel2};
-	border-bottom: 1px solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm} ${semanticRadius.cornerSm} 0 0;
+	gap: ${semantic.spacing.stackMd};
+	padding: ${semantic.spacing.stackMd} ${semantic.spacing.stackMd} 1.5rem;
+	background-color: ${semantic.colors.bg.raisedLevel2};
+	border-bottom: 1px solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm} ${semantic.radius.cornerSm} 0 0;
 
 	${untilStacked} {
 		flex-direction: column;
@@ -78,18 +74,18 @@ const textStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const titleStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.strong};
+	color: ${semantic.colors.text.strong};
 	overflow-wrap: anywhere;
 `;
 
 const labelStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.weak};
+	color: ${semantic.colors.text.weak};
 	line-height: 1.5;
 `;
 
@@ -129,8 +125,8 @@ export const NewsletterDetailHeader = ({
 					<Icon symbol="arrow_back" size="sm" />
 					<Typography
 						element="span"
-						variant="headingCompactSm"
-						cssOverrides={backLinkTextStyles}
+						variant="headingSm"
+						dangerouslyOverrideCss={backLinkTextStyles}
 					>
 						Back to all newsletters
 					</Typography>
@@ -147,15 +143,15 @@ export const NewsletterDetailHeader = ({
 						)}
 						<Typography
 							element="h2"
-							variant="headingCompact2Xl"
-							cssOverrides={titleStyles}
+							variant="heading2Xl"
+							dangerouslyOverrideCss={titleStyles}
 						>
 							{newsletter ? newsletter.name : formatDraftName(draft)}
 						</Typography>
 						<Typography
 							element="p"
-							variant="bodyCompactSm"
-							cssOverrides={labelStyles}
+							variant="bodySm"
+							dangerouslyOverrideCss={labelStyles}
 						>
 							{formatLabel(details)}
 						</Typography>

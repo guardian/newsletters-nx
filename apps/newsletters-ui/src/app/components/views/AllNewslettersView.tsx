@@ -1,10 +1,6 @@
 import { css } from '@emotion/react';
-import {
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
-import { componentLayout, Layout as StandLayout } from '@guardian/stand/Layout';
+import { component, semantic } from '@guardian/stand';
+import { Layout as StandLayout } from '@guardian/stand/Layout';
 import { Typography } from '@guardian/stand/Typography';
 import { from } from '@guardian/stand/utils';
 import type {
@@ -32,7 +28,7 @@ import type { NewsletterSort } from '../SearchAndFilterMenu';
 
 // `Layout.Main` padding is disabled and reapplied here so the scroll area can
 // start at the top edge of content, directly under the top bar.
-const mainPadding = componentLayout.main;
+const mainPadding = component.layout.main;
 
 // Height of the pinned count block above the sticky table header, used to
 // derive the header offset and to size `countBlockStyle`.
@@ -66,7 +62,7 @@ const scrollAreaStyle = css`
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;
-	padding-inline: ${semanticSpacing.stackMd};
+	padding-inline: ${semantic.spacing.stackMd};
 	${stickyListLayerVar}: 1;
 
 	${stickyListHeaderOffsetVar}: calc(
@@ -91,13 +87,13 @@ const countBlockStyle = css`
 	position: sticky;
 	top: 0;
 	z-index: var(${stickyListLayerVar});
-	background-color: ${semanticColors.bg.base};
+	background-color: ${semantic.colors.bg.base};
 	display: flex;
 	justify-content: flex-end;
 	align-items: flex-end;
 	box-sizing: border-box;
 	height: var(${stickyListHeaderOffsetVar});
-	padding-bottom: ${semanticSpacing.stackMd};
+	padding-bottom: ${semantic.spacing.stackMd};
 `;
 
 // Bottom breathing room at end-of-list.
@@ -106,14 +102,14 @@ const listBlockStyle = css`
 `;
 
 const countStyle = css`
-	color: ${semanticColors.text.weak};
+	color: ${semantic.colors.text.weak};
 `;
 
 const errorMessageStyle = css`
-	background-color: ${semanticColors.fill.errorWeaker};
-	border: 1px solid ${semanticColors.border.error};
-	border-radius: ${semanticRadius.cornerSm};
-	padding: ${semanticSpacing.stackSm} ${semanticSpacing.stackMd};
+	background-color: ${semantic.colors.fill.errorWeaker};
+	border: 1px solid ${semantic.colors.border.error};
+	border-radius: ${semantic.radius.cornerSm};
+	padding: ${semantic.spacing.stackSm} ${semantic.spacing.stackMd};
 `;
 
 export const allNewslettersSearchParam = 'search';
@@ -246,7 +242,7 @@ export const AllNewslettersView = () => {
 		<StandLayout.Main
 			paddingTop={false}
 			paddingBottom={false}
-			cssOverrides={mainStyle}
+			dangerouslyOverrideCss={mainStyle}
 		>
 			<SearchAndFilterMenu
 				onClearAll={clearAll}
@@ -269,7 +265,11 @@ export const AllNewslettersView = () => {
 			/>
 			<section css={scrollAreaStyle}>
 				<div css={[containerStyle, countBlockStyle]}>
-					<Typography element="p" variant="bodySm" cssOverrides={countStyle}>
+					<Typography
+						element="p"
+						variant="bodySm"
+						dangerouslyOverrideCss={countStyle}
+					>
 						{filteredAndSortedRows.length === 1
 							? '1 newsletter'
 							: `${filteredAndSortedRows.length} newsletters`}

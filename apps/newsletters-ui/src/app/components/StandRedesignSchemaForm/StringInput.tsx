@@ -36,7 +36,9 @@ export const StandStringInput = (props: Props) => {
 		return (
 			<TextInput
 				label={props.label}
-				cssOverrides={css`max-width: 450px`}
+				dangerouslyOverrideCss={css`
+					max-width: 450px;
+				`}
 				description={props.description}
 				onInput={sendValue}
 				value={props.value}
@@ -45,14 +47,14 @@ export const StandStringInput = (props: Props) => {
 				error={props.error}
 				isDisabled={props.readOnly}
 				isRequired={!props.optional}
-				renderLabel={props.isNoted ? NotedLabel : undefined }
+				renderLabel={props.isNoted ? NotedLabel : undefined}
 			/>
 		);
 	}
 
 	return (
 		<TextArea
-			theme={{shared: {height: '88px'}}}
+			theme={{ shared: { height: '88px' } }}
 			description={props.description}
 			label={props.label}
 			onInput={sendValue}
@@ -62,7 +64,7 @@ export const StandStringInput = (props: Props) => {
 			isInvalid={!!props.error}
 			isDisabled={props.readOnly}
 			isRequired={!props.optional}
-			renderLabel={props.isNoted ? NotedLabel : undefined }
+			renderLabel={props.isNoted ? NotedLabel : undefined}
 		/>
 	);
 };

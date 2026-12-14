@@ -1,4 +1,4 @@
-import { baseSpacing } from '@guardian/stand';
+import { base } from '@guardian/stand';
 import { Radio, RadioGroup } from '@guardian/stand/RadioGroup';
 import { TextInput } from '@guardian/stand/TextInput';
 import type { TextInputProps } from '@guardian/stand/TextInput';
@@ -111,7 +111,7 @@ export const StandRadioSelectInput: FunctionComponent<
 							// the designs call for 12px (0.75rem) between the radio group and the custom input
 							// by default the TextInput has 8px (0.5rem) margin-top and  the radio group has 8px (0.5rem) margin-bottom,
 							// so we replace the TextInput margin-top with 4px (0.25rem) to achieve the desired spacing
-							marginTop: baseSpacing['4Rem'],
+							marginTop: base.spacing['4Rem'],
 						},
 					}}
 				/>

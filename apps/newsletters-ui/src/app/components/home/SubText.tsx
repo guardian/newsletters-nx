@@ -6,15 +6,19 @@ import { subTextStyle } from './home.styles';
 /** Weak-coloured small text for the secondary lines in a newsletter row. */
 export const SubText = ({
 	children,
-	cssOverrides,
+	dangerouslyOverrideCss,
 }: {
 	children: ReactNode;
-	cssOverrides?: SerializedStyles;
+	dangerouslyOverrideCss?: SerializedStyles;
 }) => (
 	<Typography
 		element="span"
 		variant="bodySm"
-		cssOverrides={cssOverrides ? [subTextStyle, cssOverrides] : subTextStyle}
+		dangerouslyOverrideCss={
+			dangerouslyOverrideCss
+				? [subTextStyle, dangerouslyOverrideCss]
+				: subTextStyle
+		}
 	>
 		{children}
 	</Typography>

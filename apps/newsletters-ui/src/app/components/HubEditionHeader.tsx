@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticColors, semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Typography } from '@guardian/stand/Typography';
 import { from } from '@guardian/stand/utils';
 import type { ReactNode } from 'react';
@@ -13,12 +13,12 @@ interface HubEditionHeaderProps {
 }
 
 const headerStyles = css`
-	background-color: ${semanticColors.bg.raisedLevel2};
-	padding: ${semanticSpacing.stackMd};
+	background-color: ${semantic.colors.bg.raisedLevel2};
+	padding: ${semantic.spacing.stackMd};
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 `;
 
 const headingRowStyles = css`
@@ -26,7 +26,7 @@ const headingRowStyles = css`
 	width: 100%;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 	margin-bottom: 0;
 
 	${from.lg} {
@@ -40,11 +40,11 @@ const headingRowStyles = css`
 const headingChildrenStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 `;
 
 const headingStyles = css`
-	color: ${semanticColors.text.strong};
+	color: ${semantic.colors.text.strong};
 	margin: 0;
 	overflow-wrap: anywhere;
 `;
@@ -60,8 +60,8 @@ export const HubEditionHeader = ({
 			<div css={headingRowStyles}>
 				<Typography
 					element="h2"
-					variant="headingCompact2Xl"
-					cssOverrides={headingStyles}
+					variant="heading2Xl"
+					dangerouslyOverrideCss={headingStyles}
 				>
 					{title}
 				</Typography>

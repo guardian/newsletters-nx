@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Link } from '@guardian/stand/Link';
 import { Typography } from '@guardian/stand/Typography';
 import { until } from '@guardian/stand/utils';
@@ -25,9 +25,9 @@ import { TechnicalOutputPanel } from './TechnicalOutputPanel';
 const panelsStyles = css`
 	display: grid;
 	grid-template-columns: max-content minmax(0, 1fr);
-	column-gap: ${semanticSpacing.stackSm};
-	row-gap: ${semanticSpacing.stackMd};
-	margin-top: ${semanticSpacing.stackMd};
+	column-gap: ${semantic.spacing.stackSm};
+	row-gap: ${semantic.spacing.stackMd};
+	margin-top: ${semantic.spacing.stackMd};
 
 	/* Values wrap underneath their labels. */
 	${until.md} {
@@ -40,13 +40,13 @@ const jumpToStyles = css`
 	display: flex;
 	flex-flow: row wrap;
 	align-items: center;
-	gap: ${semanticSpacing.stackXxs} ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackXxs} ${semantic.spacing.stackSm};
 `;
 
 const jumpToListStyles = css`
 	display: flex;
 	flex-flow: row wrap;
-	gap: ${semanticSpacing.stackXxs} ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackXxs} ${semantic.spacing.stackSm};
 	list-style: none;
 	margin: 0;
 	padding: 0;

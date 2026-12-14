@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors, semanticSpacing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Typography as StandTypography } from '@guardian/stand/Typography';
 import { Box, Container, Typography } from '@mui/material';
 import type {
@@ -28,7 +28,7 @@ import { NavigateButton } from '../NavigateButton';
 const contentStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 `;
 
 const emptyStateStyles = css`
@@ -36,15 +36,15 @@ const emptyStateStyles = css`
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
-	border: 1px dashed ${semanticColors.border.weak};
-	padding-block: ${baseSpacing['96Px']};
+	border: 1px dashed ${semantic.colors.border.weak};
+	padding-block: ${base.spacing['96Px']};
 `;
 
 const emptyStateTextStyles = css`
-	max-width: calc(100% - 2 * ${baseSpacing['48Px']});
+	max-width: calc(100% - 2 * ${base.spacing['48Px']});
 	margin: 0;
 	text-align: center;
-	color: ${semanticColors.text.strong};
+	color: ${semantic.colors.text.strong};
 `;
 
 export const LayoutView = () => {
@@ -114,7 +114,7 @@ export const LayoutView = () => {
 						<StandTypography
 							element="p"
 							variant="bodyMd"
-							cssOverrides={emptyStateTextStyles}
+							dangerouslyOverrideCss={emptyStateTextStyles}
 						>
 							{'No content available. Click on "Edit layout" to add content.'}
 						</StandTypography>

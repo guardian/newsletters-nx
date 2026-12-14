@@ -1,9 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	semanticBreakpoints,
-	semanticGrid,
-	semanticSpacing,
-} from '@guardian/stand';
+import { component, semantic } from '@guardian/stand';
 import { Grid, Item } from '@guardian/stand/Grid';
 import { Layout as StandLayout } from '@guardian/stand/Layout';
 import { Tile } from '@guardian/stand/Tile';
@@ -41,11 +37,11 @@ const mainStyle = css`
 	display: flex;
 	flex-flow: column nowrap;
 	margin: 0 auto;
-	gap: ${semanticSpacing.stackXl};
+	gap: ${semantic.spacing.stackXl};
 `;
 
 const gridStyle = css`
-	max-width: ${semanticBreakpoints.lg};
+	max-width: ${component.layout.main.maxWidth};
 `;
 
 const editionsListStyle = css`
@@ -53,14 +49,14 @@ const editionsListStyle = css`
 `;
 
 const headerStyle = css`
-	padding: 0 ${semanticGrid.margin.smPx};
+	padding: 0 ${semantic.grid.margin.smPx};
 
 	${from.md} {
-		padding: 0 ${semanticGrid.margin.mdPx};
+		padding: 0 ${semantic.grid.margin.mdPx};
 	}
 
 	${from.lg} {
-		padding: 0 ${semanticGrid.margin.lgPx};
+		padding: 0 ${semantic.grid.margin.lgPx};
 	}
 `;
 
@@ -80,7 +76,7 @@ export const StandLayoutMapView = () => {
 					<Typography
 						element="h1"
 						variant="heading2Xl"
-						cssOverrides={titleStyle}
+						dangerouslyOverrideCss={titleStyle}
 					>
 						Newsletters hub layouts
 					</Typography>

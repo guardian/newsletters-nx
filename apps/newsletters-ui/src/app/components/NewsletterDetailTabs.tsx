@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticColors } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Tabs } from '@guardian/stand/Tabs';
 import { useNavigate } from 'react-router-dom';
 import { newsletterLayoutPath } from '../lib/newsletter-layout';
@@ -14,8 +14,8 @@ interface Props {
 
 // Full-width bar behind the tabs, as in the design.
 const barStyles = css`
-	background-color: ${semanticColors.bg.raisedLevel1};
-	border-bottom: 1px solid ${semanticColors.border.weak};
+	background-color: ${semantic.colors.bg.raisedLevel1};
+	border-bottom: 1px solid ${semantic.colors.border.weak};
 `;
 
 // Stand adds a left border to the first tab; this design does not want it.
@@ -50,7 +50,7 @@ export const NewsletterDetailTabs = ({
 				}}
 			>
 				<Tabs.TabList aria-label="Newsletter sections">
-					<Tabs.Tab id="details" cssOverrides={firstTabStyles}>
+					<Tabs.Tab id="details" dangerouslyOverrideCss={firstTabStyles}>
 						Details
 					</Tabs.Tab>
 					{showLayout && <Tabs.Tab id="layout">Layout</Tabs.Tab>}

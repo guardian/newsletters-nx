@@ -1,9 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	semanticColors,
-	semanticSpacing,
-	semanticTypography,
-} from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import type { IconProps } from '@guardian/stand/Icon';
 import { Icon } from '@guardian/stand/Icon';
 import { Link } from '@guardian/stand/Link';
@@ -47,7 +43,7 @@ const remarkLinkDirective: Plugin = () => (tree) => {
 
 interface MarkdownViewProps {
 	markdown: string;
-	bottomSpacing?: keyof typeof semanticSpacing;
+	bottomSpacing?: keyof typeof semantic.spacing;
 	componentTypographyOverrides?: Partial<
 		Record<
 			'H1' | 'H2' | 'H3' | 'P' | 'STRONG' | 'LI' | 'LI_STRONG',
@@ -81,10 +77,10 @@ const H1 = (props: {
 		<Typography
 			element="h1"
 			variant={props.typographyVariant ?? 'heading2Xl'}
-			cssOverrides={css`
+			dangerouslyOverrideCss={css`
 				align-items: center;
 				gap: 7px;
-				margin-bottom: ${semanticSpacing.stackSm};
+				margin-bottom: ${semantic.spacing.stackSm};
 			`}
 		>
 			{props.children}
@@ -100,8 +96,8 @@ const H2 = (props: {
 		<Typography
 			element="h2"
 			variant={props.typographyVariant ?? 'headingMd'}
-			cssOverrides={css`
-				margin-bottom: ${semanticSpacing.stackSm};
+			dangerouslyOverrideCss={css`
+				margin-bottom: ${semantic.spacing.stackSm};
 				align-items: center;
 				gap: 7px;
 			`}
@@ -118,8 +114,8 @@ const H3 = (props: {
 		<Typography
 			element="h3"
 			variant={props.typographyVariant ?? 'headingSm'}
-			cssOverrides={css`
-				margin-bottom: ${semanticSpacing.stackSm};
+			dangerouslyOverrideCss={css`
+				margin-bottom: ${semantic.spacing.stackSm};
 				align-items: center;
 				gap: 7px;
 			`}
@@ -136,8 +132,8 @@ const TypographyP = (props: {
 		<Typography
 			element="p"
 			variant={props.typographyVariant ?? 'bodyMd'}
-			cssOverrides={css`
-				margin-bottom: ${semanticSpacing.stackMd};
+			dangerouslyOverrideCss={css`
+				margin-bottom: ${semantic.spacing.stackMd};
 			`}
 		>
 			{props.children}
@@ -149,13 +145,13 @@ const UlMarginOverride = (props: { children?: ReactNode }) => {
 	return (
 		<ul
 			css={css`
-				margin-bottom: ${semanticSpacing.stackXl};
+				margin-bottom: ${semantic.spacing.stackXl};
 				padding-left: 1.5em;
 				:last-child {
 					margin-bottom: 0;
 				}
 				p {
-					margin-bottom: ${semanticSpacing.stackSm};
+					margin-bottom: ${semantic.spacing.stackSm};
 				}
 			`}
 		>
@@ -173,12 +169,12 @@ const TypographyLi = (props: {
 		<li
 			css={css`
 				${convertTypographyToEmotionStringStyle(
-					semanticTypography[props.typographyVariant ?? 'bodyMd'],
+					semantic.typography[props.typographyVariant ?? 'bodyMd'],
 				)}
 
 				b {
 					${convertTypographyToEmotionStringStyle(
-						semanticTypography[props.typographyStrongVariant ?? 'bodyBoldMd'],
+						semantic.typography[props.typographyStrongVariant ?? 'bodyBoldMd'],
 					)}
 				}
 			`}
@@ -196,8 +192,8 @@ const TypographyStrong = (props: {
 		<Typography
 			element="b"
 			variant={props.typographyVariant ?? 'bodyBoldMd'}
-			cssOverrides={css`
-				margin-bottom: ${semanticSpacing.stackXl};
+			dangerouslyOverrideCss={css`
+				margin-bottom: ${semantic.spacing.stackXl};
 			`}
 		>
 			{props.children}
@@ -220,7 +216,7 @@ export const StandRedesignMarkdownView: React.FC<MarkdownViewProps> = ({
 					display: block;
 				}
 				margin-bottom: ${bottomSpacing
-					? semanticSpacing[bottomSpacing]
+					? semantic.spacing[bottomSpacing]
 					: undefined};
 			`}
 		>
@@ -273,7 +269,7 @@ export const StandRedesignMarkdownView: React.FC<MarkdownViewProps> = ({
 						),
 						icon: ({ node }: { node?: Element }) => (
 							<Icon
-								cssOverrides={css`
+								dangerouslyOverrideCss={css`
 									vertical-align: middle;
 								`}
 								size="sm"
@@ -286,9 +282,9 @@ export const StandRedesignMarkdownView: React.FC<MarkdownViewProps> = ({
 								typography="bodySm"
 								href={node?.properties.href as string}
 								target={node?.properties.target as string | undefined}
-								cssOverrides={css`
+								dangerouslyOverrideCss={css`
 									/* this needs to be fixed in stand */
-									color: ${semanticColors.fill.link};
+									color: ${semantic.colors.fill.link};
 								`}
 							>
 								{children}

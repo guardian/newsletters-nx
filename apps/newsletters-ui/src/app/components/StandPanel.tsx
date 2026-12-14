@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSizing,
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { AlertBanner } from '@guardian/stand/AlertBanner';
 import { Button } from '@guardian/stand/Button';
 import { Typography } from '@guardian/stand/Typography';
@@ -63,57 +58,57 @@ const subgridHeadStyle = css`
 `;
 
 const headStyle = css`
-	padding: ${baseSpacing['8Rem']} ${baseSpacing['16Rem']};
+	padding: ${base.spacing['8Rem']} ${base.spacing['16Rem']};
 	display: flex;
 	flex-flow: row nowrap;
 	justify-content: space-between;
 	align-items: center;
-	background: ${semanticColors.fill.neutralWeak};
-	min-height: ${baseSizing.size48Px};
+	background: ${semantic.colors.fill.neutralWeak};
+	min-height: ${base.sizing.size48Px};
 
 	/** border **/
-	border-radius: ${semanticRadius.cornerSm} ${semanticRadius.cornerSm} 0 0;
-	border: 1px solid ${semanticColors.border.weak};
+	border-radius: ${semantic.radius.cornerSm} ${semantic.radius.cornerSm} 0 0;
+	border: 1px solid ${semantic.colors.border.weak};
 `;
 
 const bodyStyle = css`
-	padding: ${baseSpacing['16Rem']};
-	min-height: ${baseSizing.size16Rem};
+	padding: ${base.spacing['16Rem']};
+	min-height: ${base.sizing.size16Rem};
 	flex: 1 0 auto;
 
 	/** border **/
-	border-radius: 0 0 ${semanticRadius.cornerSm} ${semanticRadius.cornerSm};
+	border-radius: 0 0 ${semantic.radius.cornerSm} ${semantic.radius.cornerSm};
 
-	border: 1px solid ${semanticColors.border.weak};
+	border: 1px solid ${semantic.colors.border.weak};
 	border-top: none;
 `;
 
 const actionsStyle = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 	margin-left: auto;
 `;
 
 const mutedStyle = css`
-	color: ${semanticColors.text.weak};
+	color: ${semantic.colors.text.weak};
 `;
 
 const footerStyle = css`
 	grid-column: 1 / -1;
-	margin-top: ${baseSpacing['16Rem']};
-	margin-inline: -${baseSpacing['16Rem']};
-	padding: ${baseSpacing['16Px']} ${baseSpacing['16Rem']} 0;
-	border-top: 1px solid ${semanticColors.border.weak};
+	margin-top: ${base.spacing['16Rem']};
+	margin-inline: -${base.spacing['16Rem']};
+	padding: ${base.spacing['16Px']} ${base.spacing['16Rem']} 0;
+	border-top: 1px solid ${semantic.colors.border.weak};
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 `;
 
 const buttonsStyle = css`
 	display: flex;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 `;
 
 const errorWrapperStyle = css`
@@ -123,7 +118,7 @@ const errorWrapperStyle = css`
 
 const errorStyle = css`
 	height: auto;
-	padding-block: ${baseSpacing['12Px']};
+	padding-block: ${base.spacing['12Px']};
 `;
 
 const errorContentStyle = css`
@@ -132,7 +127,7 @@ const errorContentStyle = css`
 
 const errorListStyle = css`
 	margin: 0;
-	padding-left: ${baseSpacing['20Px']};
+	padding-left: ${base.spacing['20Px']};
 `;
 
 const defaultSaveError =
@@ -253,7 +248,7 @@ const EditableStandPanel = ({
 							<Typography
 								element="span"
 								variant="bodySm"
-								cssOverrides={mutedStyle}
+								dangerouslyOverrideCss={mutedStyle}
 							>
 								Editing
 							</Typography>
@@ -292,7 +287,11 @@ const EditableStandPanel = ({
 						<div css={footerStyle}>
 							{visibleError && (
 								<div role="alert" css={errorWrapperStyle}>
-									<AlertBanner level="error" showIcon cssOverrides={errorStyle}>
+									<AlertBanner
+										level="error"
+										showIcon
+										dangerouslyOverrideCss={errorStyle}
+									>
 										<div css={errorContentStyle}>
 											<Typography element="p" variant="bodyBoldSm">
 												Unable to save changes

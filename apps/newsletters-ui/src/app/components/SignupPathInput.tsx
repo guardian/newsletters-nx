@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { InlineMessage } from '@guardian/stand/InlineMessage';
 import { Link } from '@guardian/stand/Link';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -38,12 +38,12 @@ const responseSchema = z.object({
 });
 
 const messageStyle = css`
-	margin-top: ${baseSpacing['8Px']};
+	margin-top: ${base.spacing['8Px']};
 `;
 
 const omittedOriginStyle = css`
 	text-decoration: line-through;
-	color: ${semanticColors.text.weak};
+	color: ${semantic.colors.text.weak};
 `;
 
 const errorMessages: Partial<Record<SignupPathStatus, ReactNode>> = {
