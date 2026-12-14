@@ -212,6 +212,22 @@ EOL`,
 			],
 		});
 
+		// Both apps serve the email-rendering preview routes.
+		const emailRenderingApiKeyPolicy = new GuPolicy(
+			this,
+			'email-rendering-api-key-policy',
+			{
+				policyName: 'readEmailRenderingApiKey',
+				statements: [
+					NewslettersTool.readEmailRenderingApiKeyPolicy(
+						this.region,
+						this.account,
+						this.stage,
+					),
+				],
+			},
+		);
+
 		const clientId = new GuStringParameter(this, 'Google Client ID', {
 			description: 'Google OAuth client ID',
 			default: `/${this.stage}/${this.stack}/${toolAppName}/googleClientId`,
@@ -253,6 +269,7 @@ EOL`,
 					s3AccessPolicy,
 					sendEmailPolicy,
 					permissionsCacheAccessPolicy,
+					emailRenderingApiKeyPolicy,
 				],
 			},
 			app: toolAppName,
@@ -288,7 +305,10 @@ EOL`,
 			scaling: { minimumInstances: 1, maximumInstances: 2 },
 			userData: this.getUserData(apiAppName, bucketName, true, 'false'),
 			roleConfiguration: {
-				additionalPolicies: [s3ReadOnlyAccessPolicy],
+				additionalPolicies: [
+					s3ReadOnlyAccessPolicy,
+					emailRenderingApiKeyPolicy,
+				],
 			},
 			app: apiAppName,
 			applicationLogging: {
@@ -428,6 +448,12 @@ EOL`,
 						permissionsCacheBucketName,
 						'LOCAL', // The 'DEV' instance is called 'LOCAL'
 					),
+					// Local runs use the CODE email-rendering API key.
+					NewslettersTool.readEmailRenderingApiKeyPolicy(
+						this.region,
+						this.account,
+						'CODE',
+					),
 				],
 			});
 		}
@@ -447,6 +473,21 @@ EOL`,
 			effect: Effect.ALLOW,
 			actions: ['ssm:GetParameter'],
 			resources: [parameterArn],
+		});
+	}
+
+	static readEmailRenderingApiKeyPolicy(
+		region: string,
+		account: string,
+		secretStage: string,
+	) {
+		return new PolicyStatement({
+			effect: Effect.ALLOW,
+			actions: ['secretsmanager:GetSecretValue'],
+			// Secrets Manager appends a random suffix to the secret's ARN.
+			resources: [
+				`arn:aws:secretsmanager:${region}:${account}:secret:${secretStage}/newsletters/email-rendering/api-keys/internal-*`,
+			],
 		});
 	}
 
