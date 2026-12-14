@@ -16,6 +16,19 @@ Feature: Preview a launched newsletter's layout in Stand
 		When the editor reloads the layout preview
 		Then the saved layout preview and both tabs are shown
 
+	Scenario: The preview is shown when the renderer responds successfully
+		Given a layout newsletter of category "article-based"
+		When the editor opens their layout preview
+		Then the email preview is shown
+		And no preview error is shown
+
+	Scenario: An error and a retry option are shown when the preview cannot be loaded
+		Given a layout newsletter of category "article-based"
+		And the layout renderer fails to respond
+		When the editor opens their layout preview
+		Then the preview error and a retry option are shown
+		And no email preview is shown
+
 	Scenario: An unsupported category has no Layout tab or direct preview
 		Given a layout newsletter of category "fronts-based"
 		When the editor opens their layout details
