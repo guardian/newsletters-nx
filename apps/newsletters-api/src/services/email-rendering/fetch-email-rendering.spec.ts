@@ -38,7 +38,7 @@ describe('fetchEmailRendering', () => {
 		const headers = init.headers as Headers;
 		expect(headers.get(EMAIL_RENDERING_API_KEY_HEADER)).toBe('the-key');
 		expect(headers.get('Content-Type')).toBe('application/json');
-		expect(headers.get('user-agent')).toBe('gu-newsletters-tool');
+		expect(headers.get('user-agent')).toBe('gu-newsletters-api');
 	});
 
 	it('sends no key header to a local instance', async () => {

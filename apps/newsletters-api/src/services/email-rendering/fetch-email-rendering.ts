@@ -3,7 +3,7 @@ import { getEmailRenderingApiKey } from './api-key';
 
 export const EMAIL_RENDERING_API_KEY_HEADER = 'x-gu-api-key';
 // Newsletters api identifies itself with this user agent in requests to email-rendering
-export const EMAIL_RENDERING_USER_AGENT = 'gu-newsletters-tool';
+export const EMAIL_RENDERING_USER_AGENT = 'gu-newsletters-api';
 
 /**
  * Fetches from the email-rendering service, adding the API key when one is needed.
