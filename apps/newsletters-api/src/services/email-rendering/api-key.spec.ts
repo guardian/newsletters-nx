@@ -1,4 +1,5 @@
 import { getSecretsManagerClient } from '@newsletters-nx/util';
+import { clearSecretsCache } from '../aws/secrets-cache-service';
 import {
 	getEmailRenderingApiKey,
 	getEmailRenderingApiKeySecretId,
@@ -16,6 +17,7 @@ describe('getEmailRenderingApiKey', () => {
 		process.env = { ...originalEnv, STAGE: 'CODE' };
 		delete process.env.USE_LOCAL_EMAIL_RENDERING;
 		send.mockReset();
+		clearSecretsCache();
 	});
 	afterAll(() => {
 		process.env = originalEnv;
@@ -50,6 +52,14 @@ describe('getEmailRenderingApiKey', () => {
 
 		expect(await getEmailRenderingApiKey()).toBeUndefined();
 		expect(send).not.toHaveBeenCalled();
+	});
+
+	it('caches the key between calls', async () => {
+		send.mockResolvedValue({ SecretString: 'the-key' });
+
+		await getEmailRenderingApiKey();
+		await getEmailRenderingApiKey();
+		expect(send).toHaveBeenCalledTimes(1);
 	});
 
 	it('throws if the secrets manager request fails', async () => {
