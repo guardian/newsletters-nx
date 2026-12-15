@@ -128,7 +128,7 @@ export function Layout(props: IRootRoute) {
 	if (isUsingStand && usesStandShell) {
 		return (
 			<StandLayout
-				cssOverrides={
+				dangerouslyOverrideCss={
 					isAllNewslettersRoute
 						? allNewslettersViewportCss
 						: isHomeRoute

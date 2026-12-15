@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Button } from '@guardian/stand/Button';
 import { toastQueue } from '@guardian/stand/Toast';
 import { Typography } from '@guardian/stand/Typography';
@@ -35,14 +35,14 @@ import { PermissionDeniedBlock } from '../PermissionDeniedBlock';
 const contentStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
-	padding-bottom: ${semanticSpacing.stackLg};
+	gap: ${semantic.spacing.stackMd};
+	padding-bottom: ${semantic.spacing.stackLg};
 `;
 
 const loadingStyles = css`
 	display: flex;
 	justify-content: center;
-	padding: ${semanticSpacing.stackLg};
+	padding: ${semantic.spacing.stackLg};
 `;
 
 interface Props {

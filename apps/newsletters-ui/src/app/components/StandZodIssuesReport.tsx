@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Typography } from '@guardian/stand/Typography';
 import type { ZodError } from 'zod';
 
@@ -20,10 +20,10 @@ const issueToMessage = (issue: ZodIssue): string => {
 export const StandZodIssuesReport = ({ issues }: Props) => (
 	<div
 		css={css`
-			margin: ${semanticSpacing.stackXs} 0 0;
+			margin: ${semantic.spacing.stackXs} 0 0;
 			display: flex;
 			flex-direction: column;
-			gap: ${semanticSpacing.stackXs};
+			gap: ${semantic.spacing.stackXs};
 		`}
 	>
 		{issues.map((issue, index) => (
@@ -36,8 +36,8 @@ export const StandZodIssuesReport = ({ issues }: Props) => (
 				<Typography
 					element="div"
 					variant="bodySm"
-					cssOverrides={css`
-						margin-left: ${semanticSpacing.stackMd};
+					dangerouslyOverrideCss={css`
+						margin-left: ${semantic.spacing.stackMd};
 					`}
 				>
 					{issueToMessage(issue)}

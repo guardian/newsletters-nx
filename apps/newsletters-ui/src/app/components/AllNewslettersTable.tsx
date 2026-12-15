@@ -1,14 +1,7 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSizing,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, component, semantic } from '@guardian/stand';
 import type { ResponsiveTableValue } from '@guardian/stand/Table';
 import {
-	componentTable,
 	Table,
 	TableBody,
 	TableColumnHeader,
@@ -35,8 +28,8 @@ const tableColumns: ResponsiveTableValue<string> = {
 
 // Border and radius applied to the sticky header and body, keeping the
 // list's outline and rounded corners consistent between the two.
-const listBorder = `${semanticSizing.border.default} solid ${semanticColors.border.weak}`;
-const listBorderRadius = semanticRadius.cornerSm;
+const listBorder = `${semantic.sizing.border.default} solid ${semantic.colors.border.weak}`;
+const listBorderRadius = semantic.radius.cornerSm;
 
 // Stand `Table` currently sets `overflow: hidden`, which makes the table a
 // scroll container and breaks sticky headers. `overflow: clip` avoids creating
@@ -48,8 +41,6 @@ const listBorderRadius = semanticRadius.cornerSm;
 // rounded corners.
 const tableStyle = css`
 	overflow: clip;
-	border: none;
-	border-radius: 0;
 `;
 
 // Header pins below the count block while rows scroll beneath.
@@ -61,10 +52,9 @@ const stickyHeaderStyle = css`
 	position: sticky;
 	top: var(${stickyListHeaderOffsetVar});
 	z-index: var(${stickyListLayerVar});
-	background-color: ${semanticColors.bg.base};
 
 	& > tr {
-		background-color: ${componentTable.header.backgroundColor};
+		background-color: ${component.table.header.backgroundColor};
 		border-top: ${listBorder};
 		border-left: ${listBorder};
 		border-right: ${listBorder};
@@ -98,8 +88,7 @@ const hideOnMobileStyle = css`
 const emptyStateStyle = css`
 	display: block;
 	text-align: center;
-	padding: ${baseSpacing['64Rem']} ${semanticSpacing.stackXxs};
-	color: ${semanticColors.text.weak};
+	padding: ${base.spacing['64Rem']} ${semantic.spacing.stackXxs};
 `;
 
 export interface AllNewslettersTableProps {
@@ -121,22 +110,27 @@ export const AllNewslettersTable = ({ rows }: AllNewslettersTableProps) => {
 				aria-label="All newsletters"
 				columns={tableColumns}
 				headerVisibleFrom="sm"
-				cssOverrides={tableStyle}
+				theme={{ table: { border: 'none', borderRadius: '0' } }}
+				dangerouslyOverrideCss={tableStyle}
 			>
-				<TableHeader cssOverrides={stickyHeaderStyle}>
+				<TableHeader
+					theme={{ header: { backgroundColor: semantic.colors.bg.base } }}
+					dangerouslyOverrideCss={stickyHeaderStyle}
+				>
 					<TableColumnHeader isRowHeader>Newsletters</TableColumnHeader>
-					<TableColumnHeader cssOverrides={hideOnMobileStyle}>
+					<TableColumnHeader dangerouslyOverrideCss={hideOnMobileStyle}>
 						Last updated
 					</TableColumnHeader>
 					<TableColumnHeader>Status</TableColumnHeader>
 				</TableHeader>
 				<TableBody
-					cssOverrides={bodyStyle}
+					dangerouslyOverrideCss={bodyStyle}
 					renderEmptyState={() => (
 						<Typography
 							element="span"
 							variant="bodyBoldMd"
-							cssOverrides={emptyStateStyle}
+							theme={{ color: semantic.colors.text.weak }}
+							dangerouslyOverrideCss={emptyStateStyle}
 						>
 							No results found
 						</Typography>

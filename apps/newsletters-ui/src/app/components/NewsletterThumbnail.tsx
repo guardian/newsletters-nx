@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticColors, semanticRadius } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Icon } from '@guardian/stand/Icon';
 import { Typography } from '@guardian/stand/Typography';
 import type { CSSProperties } from 'react';
@@ -22,7 +22,7 @@ const thumbnailStyle = css`
 	height: var(--thumbnail-height);
 	flex-shrink: 0;
 	object-fit: cover;
-	border-radius: ${semanticRadius.cornerSm};
+	border-radius: ${semantic.radius.cornerSm};
 `;
 
 const fallbackStyle = css`
@@ -32,8 +32,8 @@ const fallbackStyle = css`
 	align-items: center;
 	justify-content: center;
 	gap: 2px;
-	background-color: ${semanticColors.bg.raisedLevel3};
-	color: ${semanticColors.text.weak};
+	background-color: ${semantic.colors.bg.raisedLevel3};
+	color: ${semantic.colors.text.weak};
 	text-align: center;
 `;
 

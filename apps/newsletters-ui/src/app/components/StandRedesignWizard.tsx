@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticGrid,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Grid, Item } from '@guardian/stand/Grid';
 import { Layout } from '@guardian/stand/Layout';
 import { Typography } from '@guardian/stand/Typography';
@@ -54,7 +49,7 @@ export const WizardFailureAlert = (props: {
 						css={css`
 							display: flex;
 							flex-direction: column;
-							gap: ${semanticSpacing.stackXs};
+							gap: ${semantic.spacing.stackXs};
 						`}
 					>
 						{details.problemList.map((problem, index) => (
@@ -108,16 +103,16 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 						size={{ sm: 12, md: 11, lg: 6 }}
 						offset={{ lg: 1 }}
 						css={css`
-							margin-top: ${semanticGrid.margin.topSmPx};
-							margin-bottom: ${semanticSpacing.stackMd};
+							margin-top: ${semantic.grid.margin.topSmPx};
+							margin-bottom: ${semantic.spacing.stackMd};
 
 							${from.md} {
-								margin-top: ${semanticGrid.margin.topMdPx};
+								margin-top: ${semantic.grid.margin.topMdPx};
 							}
 
 							${from.lg} {
-								margin-top: ${semanticGrid.margin.topLgPx};
-								margin-bottom: ${semanticGrid.margin.bottomLgPx};
+								margin-top: ${semantic.grid.margin.topLgPx};
+								margin-bottom: ${semantic.grid.margin.bottomLgPx};
 							}
 						`}
 					>
@@ -141,7 +136,7 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 						{errorMessage && (
 							<div
 								css={css`
-									margin-top: ${semanticSpacing.stackMd};
+									margin-top: ${semantic.spacing.stackMd};
 								`}
 							>
 								<WizardFailureAlert
@@ -155,8 +150,8 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 							css={css`
 								display: flex;
 								flex-direction: row;
-								gap: ${semanticSpacing.stackMd};
-								margin-top: ${semanticSpacing.stackXl};
+								gap: ${semantic.spacing.stackMd};
+								margin-top: ${semantic.spacing.stackXl};
 							`}
 						>
 							{Object.values(serverData.buttons ?? {}).map((button) => (
@@ -170,7 +165,7 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 						{serverData.isReviewStep && (
 							<div
 								css={css`
-									margin-top: ${semanticSpacing.stackXl};
+									margin-top: ${semantic.spacing.stackXl};
 								`}
 							>
 								<StandRedesignReviewStep
@@ -183,25 +178,25 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 					</Item>
 					<Item
 						size={{ lg: 1 }}
-						cssOverrides={css`
+						dangerouslyOverrideCss={css`
 							display: none;
 							${from.lg} {
-								border-right: 1px solid ${semanticColors.border.weak};
+								border-right: 1px solid ${semantic.colors.border.weak};
 								display: block;
 							}
 						`}
 					></Item>
 					<Item
 						size={{ lg: 4 }}
-						cssOverrides={css`
-							margin-bottom: ${semanticGrid.margin.bottomSmPx};
+						dangerouslyOverrideCss={css`
+							margin-bottom: ${semantic.grid.margin.bottomSmPx};
 
 							${from.md} {
-								margin-bottom: ${semanticGrid.margin.bottomMdPx};
+								margin-bottom: ${semantic.grid.margin.bottomMdPx};
 							}
 
 							${from.lg} {
-								margin-top: ${semanticGrid.margin.topLgPx};
+								margin-top: ${semantic.grid.margin.topLgPx};
 							}
 						`}
 					>
@@ -209,15 +204,15 @@ export const StandRedesignWizard = (params: StandWizardStepParams) => {
 							css={css`
 								display: flex;
 								flex-direction: column;
-								gap: ${baseSpacing['20Px']};
+								gap: ${base.spacing['20Px']};
 							`}
 						>
 							{serverData.markdownToDisplayInSidebar?.map(
 								({ field, markdown }, index) => (
 									<div
 										css={css`
-											background: ${semanticColors.bg.raisedLevel1};
-											padding: ${baseSpacing['16Px']};
+											background: ${semantic.colors.bg.raisedLevel1};
+											padding: ${base.spacing['16Px']};
 										`}
 										key={field ?? `markdown-${index}`}
 									>

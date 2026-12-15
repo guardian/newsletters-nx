@@ -23,7 +23,7 @@ export const NewsletterTableRow = ({ row }: { row: NewsletterRow }) => {
 	const lastUpdated = formatLastUpdated(row.lastUpdated);
 
 	return (
-		<TableRow id={row.id} href={row.href} cssOverrides={rowStyle}>
+		<TableRow id={row.id} href={row.href} dangerouslyOverrideCss={rowStyle}>
 			<TableCell gridColumn={{ sm: '1' }} gridRow={{ sm: '1', md: 'auto' }}>
 				<div css={newsletterCellStyle}>
 					<NewsletterThumbnail src={row.thumbnailUrl} />
@@ -31,12 +31,12 @@ export const NewsletterTableRow = ({ row }: { row: NewsletterRow }) => {
 						<Typography
 							element="span"
 							variant="bodyBoldMd"
-							cssOverrides={rowTitleStyle}
+							dangerouslyOverrideCss={rowTitleStyle}
 						>
 							{row.name}
 						</Typography>
 						{pillarCategoryLabel && <SubText>{pillarCategoryLabel}</SubText>}
-						<SubText cssOverrides={lastUpdatedMobileStyle}>
+						<SubText dangerouslyOverrideCss={lastUpdatedMobileStyle}>
 							{lastUpdated}
 						</SubText>
 					</div>
@@ -46,7 +46,7 @@ export const NewsletterTableRow = ({ row }: { row: NewsletterRow }) => {
 				gridColumn={{ sm: '1', md: '2' }}
 				gridRow={{ sm: '1', md: 'auto' }}
 				compactLabel="Last updated"
-				cssOverrides={hideOnMobileStyle}
+				dangerouslyOverrideCss={hideOnMobileStyle}
 			>
 				{lastUpdated}
 			</TableCell>
@@ -54,7 +54,7 @@ export const NewsletterTableRow = ({ row }: { row: NewsletterRow }) => {
 				gridColumn={{ sm: '2', md: '3' }}
 				gridRow={{ sm: '1', md: 'auto' }}
 				compactLabel="Status"
-				cssOverrides={statusCellStyle}
+				dangerouslyOverrideCss={statusCellStyle}
 			>
 				<Badge color={row.statusBadge.color} weight="strong">
 					{row.statusBadge.label}

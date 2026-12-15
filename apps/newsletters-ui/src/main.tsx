@@ -1,5 +1,6 @@
 import { css } from '@emotion/react';
-import { baseSpacing } from '@guardian/stand';
+import { base } from '@guardian/stand';
+import { Stand } from '@guardian/stand/Stand';
 import { ToastRegion } from '@guardian/stand/Toast';
 import { ThemeProvider } from '@mui/material';
 import { StrictMode } from 'react';
@@ -14,9 +15,6 @@ import { layoutsRoute } from './app/routes/layouts';
 import { newslettersRoutes } from './app/routes/newsletters';
 import { appTheme } from './app-theme';
 import { addGuardianFonts } from './fonts';
-import '@guardian/stand/util/reset.css';
-import '@guardian/stand/fonts/MaterialSymbolsOutlined.css';
-import '@guardian/stand/fonts/OpenSans.css';
 
 addGuardianFonts(document);
 
@@ -37,7 +35,7 @@ const toastStyles = css`
 	position: fixed;
 	position-anchor: --top-bar;
 	top: anchor(bottom);
-	margin-top: ${baseSpacing['20Px']};
+	margin-top: ${base.spacing['20Px']};
 `;
 
 const root = ReactDOM.createRoot(
@@ -46,14 +44,16 @@ const root = ReactDOM.createRoot(
 root.render(
 	<StrictMode>
 		<DefaultStyles>
-			<ThemeProvider theme={appTheme}>
-				<RouterProvider router={router} />
-				<ToastRegion
-					toastProps={{
-						cssOverrides: toastStyles,
-					}}
-				/>
-			</ThemeProvider>
+			<Stand includeGuardianHeadlineFont includeGuardianTextEgyptianFont>
+				<ThemeProvider theme={appTheme}>
+					<RouterProvider router={router} />
+					<ToastRegion
+						toastProps={{
+							dangerouslyOverrideCss: toastStyles,
+						}}
+					/>
+				</ThemeProvider>
+			</Stand>
 		</DefaultStyles>
 	</StrictMode>,
 );

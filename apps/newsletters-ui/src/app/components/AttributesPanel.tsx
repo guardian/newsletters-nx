@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing } from '@guardian/stand';
+import { base } from '@guardian/stand';
 import { Radio, RadioGroup } from '@guardian/stand/RadioGroup';
 import { Option, Select } from '@guardian/stand/Select';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -45,7 +45,7 @@ const CUSTOM_FREQUENCY = '__custom__';
 const formStyles = css`
 	grid-column: 1 / -1;
 	display: grid;
-	gap: ${baseSpacing['24Px']};
+	gap: ${base.spacing['24Px']};
 	min-width: 0;
 `;
 

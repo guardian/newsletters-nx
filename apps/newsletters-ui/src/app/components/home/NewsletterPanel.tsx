@@ -1,3 +1,4 @@
+import { semantic } from '@guardian/stand';
 import type { ResponsiveTableValue } from '@guardian/stand/Table';
 import {
 	Table,
@@ -58,22 +59,23 @@ export const NewsletterPanel = ({
 			columns={tableColumns}
 			headerVisibleFrom="sm"
 			theme={{ header: { backgroundColor: background } }}
-			cssOverrides={tableStyle}
+			dangerouslyOverrideCss={tableStyle}
 		>
-			<TableHeader cssOverrides={headerStyle}>
+			<TableHeader dangerouslyOverrideCss={headerStyle}>
 				<TableColumnHeader isRowHeader>Newsletters</TableColumnHeader>
-				<TableColumnHeader cssOverrides={hideOnMobileStyle}>
+				<TableColumnHeader dangerouslyOverrideCss={hideOnMobileStyle}>
 					Last updated
 				</TableColumnHeader>
 				<TableColumnHeader>Status</TableColumnHeader>
 			</TableHeader>
 			<TableBody
-				cssOverrides={emptyBodyStyle}
+				dangerouslyOverrideCss={emptyBodyStyle}
 				renderEmptyState={() => (
 					<Typography
 						element="span"
 						variant="bodyBoldMd"
-						cssOverrides={emptyStateStyle}
+						theme={{ color: semantic.colors.text.weak }}
+						dangerouslyOverrideCss={emptyStateStyle}
 					>
 						{emptyText}
 					</Typography>

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticColors, semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Icon } from '@guardian/stand/Icon';
 import { SearchInput } from '@guardian/stand/SearchInput';
 import { Option, Select } from '@guardian/stand/Select';
@@ -50,16 +50,16 @@ export const sortOptions: Array<{
 ];
 
 const sectionStyles = css`
-	background-color: ${semanticColors.bg.raisedLevel1};
-	padding: ${semanticSpacing.stackMd};
+	background-color: ${semantic.colors.bg.raisedLevel1};
+	padding: ${semantic.spacing.stackMd};
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
-	border-bottom: 2px solid ${semanticColors.border.weak};
+	gap: ${semantic.spacing.stackMd};
+	border-bottom: 2px solid ${semantic.colors.border.weak};
 	${from.lg} {
 		border: none;
-		border-right: 1px solid ${semanticColors.border.weak};
-		padding-top: ${semanticSpacing.stackMd};
+		border-right: 1px solid ${semantic.colors.border.weak};
+		padding-top: ${semantic.spacing.stackMd};
 		width: 280px;
 	}
 `;
@@ -72,7 +72,7 @@ const headerButtonStyles = (isOpen: boolean) => css`
 	width: 100%;
 	background: none;
 	border: none;
-	padding: 0 0 ${isOpen ? semanticSpacing.stackMd : 0} 0;
+	padding: 0 0 ${isOpen ? semantic.spacing.stackMd : 0} 0;
 	cursor: pointer;
 	margin: 0;
 	color: inherit;
@@ -83,10 +83,10 @@ const headerButtonStyles = (isOpen: boolean) => css`
 		&::after {
 			content: '';
 			position: absolute;
-			left: -${semanticSpacing.stackMd};
-			right: -${semanticSpacing.stackMd};
+			left: -${semantic.spacing.stackMd};
+			right: -${semantic.spacing.stackMd};
 			bottom: 0;
-			border-bottom: 2px solid ${semanticColors.border.weak};
+			border-bottom: 2px solid ${semantic.colors.border.weak};
 		}
 	`}
 
@@ -99,20 +99,20 @@ const chevronStyles = (isOpen: boolean) => css`
 	transition: transform 0.2s ease-in-out;
 	transform: ${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'};
 	flex-shrink: 0;
-	margin-left: ${semanticSpacing.stackSm};
+	margin-left: ${semantic.spacing.stackSm};
 `;
 
 const getInputContainerStyles = (isOpen: boolean) => css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 
 	${until.lg} {
 		display: ${isOpen ? 'flex' : 'none'};
 	}
 
 	${from.lg} {
-		gap: ${semanticSpacing.stackLg};
+		gap: ${semantic.spacing.stackLg};
 	}
 `;
 
@@ -133,7 +133,7 @@ const clearAllStyles = css`
 	padding: 0;
 	border: none;
 	background: none;
-	color: ${semanticColors.fill.link};
+	color: ${semantic.colors.fill.link};
 	font: inherit;
 	text-decoration: underline;
 	cursor: pointer;
@@ -190,9 +190,7 @@ export const SearchAndFilterMenu = ({
 						<Typography
 							element="span"
 							variant="bodySm"
-							cssOverrides={css`
-								color: inherit;
-							`}
+							theme={{ color: 'inherit' }}
 						>
 							Clear all
 						</Typography>
@@ -211,7 +209,7 @@ export const SearchAndFilterMenu = ({
 					onChange={(value) =>
 						onCategoryChange(toKeys(value) as NewsletterCategory[])
 					}
-					cssOverrides={multiSelectStyles}
+					dangerouslyOverrideCss={multiSelectStyles}
 				>
 					{categoryOptions.map(({ id, label }) => (
 						<Option key={id} id={id}>
@@ -225,7 +223,7 @@ export const SearchAndFilterMenu = ({
 					selectionMode="multiple"
 					value={selectedPillars}
 					onChange={(value) => onPillarChange(toKeys(value) as Theme[])}
-					cssOverrides={multiSelectStyles}
+					dangerouslyOverrideCss={multiSelectStyles}
 				>
 					{pillarOptions.map(({ id, label }) => (
 						<Option key={id} id={id}>
@@ -241,7 +239,7 @@ export const SearchAndFilterMenu = ({
 					onChange={(value) =>
 						onStatusChange(toKeys(value) as NewsletterStatus[])
 					}
-					cssOverrides={multiSelectStyles}
+					dangerouslyOverrideCss={multiSelectStyles}
 				>
 					{statusFilterOptions.map(({ id, label }) => (
 						<Option key={id} id={id}>

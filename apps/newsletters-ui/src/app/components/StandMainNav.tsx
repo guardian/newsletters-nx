@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseColors, semanticColors, semanticSizing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Avatar as StandAvatar } from '@guardian/stand/Avatar';
 import type { TopBarTheme } from '@guardian/stand/TopBar';
 import {
@@ -19,39 +19,39 @@ interface NavLink {
 }
 
 const topBarTheme: TopBarTheme = {
-	backgroundColor: baseColors.cyan[200],
-	borderTop: `${semanticSizing.border.default} solid ${semanticColors.border.strong}`,
-	borderRight: `${semanticSizing.border.default} solid ${semanticColors.border.strong}`,
-	borderBottom: `${semanticSizing.border.default} solid ${semanticColors.border.weak}`,
-	borderLeft: `${semanticSizing.border.default} solid ${semanticColors.border.strong}`,
+	backgroundColor: semantic.colors.bg.accentStrong,
+	borderTop: `${semantic.sizing.border.default} solid ${semantic.colors.border.strong}`,
+	borderRight: `${semantic.sizing.border.default} solid ${semantic.colors.border.strong}`,
+	borderBottom: `${semantic.sizing.border.default} solid ${semantic.colors.border.weak}`,
+	borderLeft: `${semantic.sizing.border.default} solid ${semantic.colors.border.strong}`,
 
 	collapsedNavMenu: {
 		button: {
-			color: semanticColors.text.strongerInverse,
-			active: { backgroundColor: baseColors.cyan[100] },
-			hovered: { backgroundColor: baseColors.cyan[100] },
+			color: semantic.colors.text.strongerInverse,
+			active: { backgroundColor: semantic.colors.fill.accentStrongPressed },
+			hovered: { backgroundColor: semantic.colors.fill.accentStrongHover },
 		},
 		popover: {
-			backgroundColor: baseColors.cyan[200],
+			backgroundColor: semantic.colors.bg.accentStrong,
 		},
 	},
 	toolName: {
-		color: semanticColors.text.strongerInverse,
+		color: semantic.colors.text.strongerInverse,
 	},
 	navigation: {
 		shared: {
-			_menuOpen: {
+			menuOpen: {
 				selected: {
-					backgroundColor: baseColors.cyan[100],
+					backgroundColor: semantic.colors.fill.selectedStrong,
 				},
 			},
 		},
 		selected: {
-			color: semanticColors.text.strongerInverse,
-			borderBottom: `${semanticSizing.border.extraWide} solid ${semanticColors.border.selectedInverse}`,
+			color: semantic.colors.text.strongerInverse,
+			borderBottom: `${semantic.sizing.border.extraWide} solid ${semantic.colors.border.selectedInverse}`,
 		},
 		unselected: {
-			color: semanticColors.text.strongerInverse,
+			color: semantic.colors.text.strongerInverse,
 		},
 	},
 };
@@ -90,7 +90,7 @@ export function StandMainNav() {
 	}, [navLinks]);
 
 	return (
-		<TopBar theme={topBarTheme} cssOverrides={topBarStyle}>
+		<TopBar theme={topBarTheme} dangerouslyOverrideCss={topBarStyle}>
 			<TopBarToolName
 				name="Newsletter"
 				href="/"
@@ -100,8 +100,8 @@ export function StandMainNav() {
 					icon: 'email',
 					theme: {
 						color: {
-							background: baseColors.cyan[400],
-							text: semanticColors.text.strongerInverse,
+							background: semantic.colors.fill.accentStrong,
+							text: semantic.colors.text.strongerInverse,
 						},
 					},
 				}}

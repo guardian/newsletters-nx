@@ -1,4 +1,4 @@
-import { css } from '@emotion/react'
+import { css } from '@emotion/react';
 import { DatePicker as StandDatePicker } from '@guardian/stand/DatePicker';
 import type { DateValue } from '@internationalized/date';
 import { CalendarDate } from '@internationalized/date';
@@ -24,11 +24,12 @@ const dateToCalendarDate = (date: Date): CalendarDate => {
 };
 
 export const StandDateInput: FunctionComponent<
-	FieldProps & StandardFormProps &{
-		value: Date | undefined;
-		inputHandler: { (value: Date): void };
-		type?: HTMLInputElement['type'];
-	}
+	FieldProps &
+		StandardFormProps & {
+			value: Date | undefined;
+			inputHandler: { (value: Date): void };
+			type?: HTMLInputElement['type'];
+		}
 > = (props) => {
 	return (
 		<StandDatePicker
@@ -36,7 +37,7 @@ export const StandDateInput: FunctionComponent<
 			renderLabel={props.isNoted ? NotedLabel : undefined}
 			value={props.value ? dateToCalendarDate(props.value) : undefined}
 			isDisabled={props.readOnly}
-			cssOverrides={css`
+			dangerouslyOverrideCss={css`
 				max-width: 220px;
 			`}
 			description={props.description}

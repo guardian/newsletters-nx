@@ -80,7 +80,7 @@ export const NewsletterLayoutPreview = ({
 			<HtmlPreview
 				defaultWidth={650}
 				minHeight={fillHeight ? 0 : PREVIEW_MIN_HEIGHT}
-				cssOverrides={fillHeight ? fillPreviewStyles : undefined}
+				dangerouslyOverrideCss={fillHeight ? fillPreviewStyles : undefined}
 				html={output?.html}
 				isLoading={!output && !error}
 				errorMessage={error}

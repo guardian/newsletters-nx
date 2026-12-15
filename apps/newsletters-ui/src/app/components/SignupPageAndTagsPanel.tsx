@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors, semanticSpacing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Link } from '@guardian/stand/Link';
 import { Radio, RadioGroup } from '@guardian/stand/RadioGroup';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -44,12 +44,12 @@ const sectionStyles = css`
 	display: grid;
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
-	row-gap: ${semanticSpacing.stackSm};
+	row-gap: ${semantic.spacing.stackSm};
 
 	& + & {
-		margin-top: ${baseSpacing['12Px']};
-		padding-top: ${baseSpacing['12Px']};
-		border-top: 1px solid ${semanticColors.border.weak};
+		margin-top: ${base.spacing['12Px']};
+		padding-top: ${base.spacing['12Px']};
+		border-top: 1px solid ${semantic.colors.border.weak};
 	}
 `;
 
@@ -60,17 +60,17 @@ const subheadingStyles = css`
 
 const formSectionStyles = css`
 	grid-template-columns: minmax(0, 1fr);
-	row-gap: ${baseSpacing['24Px']};
+	row-gap: ${base.spacing['24Px']};
 
 	& + & {
-		margin-top: ${baseSpacing['32Px']};
+		margin-top: ${base.spacing['32Px']};
 		padding-top: 0;
 		border-top: none;
 	}
 
 	> h4 {
-		padding-bottom: ${baseSpacing['12Px']};
-		border-bottom: 1px solid ${semanticColors.border.weak};
+		padding-bottom: ${base.spacing['12Px']};
+		border-bottom: 1px solid ${semantic.colors.border.weak};
 	}
 `;
 
@@ -90,7 +90,7 @@ export const SignupPageAndTagsValues = ({
 			<Typography
 				element="h4"
 				variant="bodyBoldSm"
-				cssOverrides={subheadingStyles}
+				dangerouslyOverrideCss={subheadingStyles}
 			>
 				Sign-up page
 			</Typography>
@@ -113,7 +113,7 @@ export const SignupPageAndTagsValues = ({
 			<Typography
 				element="h4"
 				variant="bodyBoldSm"
-				cssOverrides={subheadingStyles}
+				dangerouslyOverrideCss={subheadingStyles}
 			>
 				Tags
 			</Typography>
@@ -239,7 +239,7 @@ export const SignupPageAndTagsPanel = ({
 							<Typography
 								element="h4"
 								variant="bodySm"
-								cssOverrides={subheadingStyles}
+								dangerouslyOverrideCss={subheadingStyles}
 							>
 								Sign-up page
 							</Typography>
@@ -263,7 +263,7 @@ export const SignupPageAndTagsPanel = ({
 							<Typography
 								element="h4"
 								variant="bodySm"
-								cssOverrides={subheadingStyles}
+								dangerouslyOverrideCss={subheadingStyles}
 							>
 								Tags
 							</Typography>
