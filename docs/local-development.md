@@ -107,7 +107,12 @@ The `LOCAL/permissions.json` permissions cache is only updated when changes are 
 
 Some API endpoints make requests to [email-rendering](https://github.com/guardian/email-rendering) to enable previewing the design of a newsletter.
 
-The email-rendering API requires an API key (sent as the `x-gu-api-key` header). The key is loaded from AWS Secrets Manager each time a request is made, so the requests fail with an error if the secret cannot be read.s
+The email-rendering API requires an API key (sent as the `x-gu-api-key` header). The key is loaded from AWS Secrets Manager and cached in memory for a few minutes, so requests fail with an error if the secret cannot be read.
+
+> [!NOTE]
+> To read the secret when running locally, you'll need the 'Run Newsletters tool locally' local dev policy from [janus](https://janus.gutools.co.uk/):
+>
+> **Frontend** > \*_Run Newsletters tool locally_
 
 To use a local instance of email-rendering on port 3010 instead, set the following in `apps/newsletters-api/.env.local`.
 
