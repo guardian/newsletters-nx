@@ -1,6 +1,5 @@
-import { GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
-import { getSecretsManagerClient } from '@newsletters-nx/util';
 import { isUsingLocalEmailRendering } from '../../apiDeploymentSettings';
+import { getCachedSecret } from '../aws/secrets-cache-service';
 
 export const getEmailRenderingApiKeySecretId = (
 	stage: string | undefined,
@@ -21,13 +20,7 @@ export const getEmailRenderingApiKey = async (): Promise<
 
 	const secretId = getEmailRenderingApiKeySecretId(process.env.STAGE);
 	try {
-		const { SecretString } = await getSecretsManagerClient().send(
-			new GetSecretValueCommand({ SecretId: secretId }),
-		);
-		if (!SecretString) {
-			throw new Error('secret has no string value');
-		}
-		return SecretString;
+		return await getCachedSecret(secretId);
 	} catch (err) {
 		const reason = err instanceof Error ? err.message : String(err);
 		throw new Error(
