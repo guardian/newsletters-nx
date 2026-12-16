@@ -82,8 +82,8 @@ For email-rendering internals, see [email-rendering architecture](https://github
 | **[AWS S3](https://aws.amazon.com/s3/)** | Persistent storage for draft and launched newsletter data                                                                       |
 | **[AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html)** | Per-stage runtime configuration (permissions, recipients, feature/config values)                                                |
 | **[AWS SES](https://aws.amazon.com/ses/)** | Sending notification emails for draft/launch/Braze/Central Production workflows (not newsletters themselves)                    |
-| **[AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)** | OIDC client secret and other deployment-time secrets                                                                            |
-| **[email-rendering](https://github.com/guardian/email-rendering)** | Template discovery and newsletter preview/rendering                                                                             |
+| **[AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)** | OIDC client secret, the email-rendering API key (`<STAGE>/newsletters/email-rendering/api-keys/internal`) and other deployment-time secrets |
+| **[email-rendering](https://github.com/guardian/email-rendering)** | Template discovery and newsletter preview/rendering (requests send an API key in the `x-gu-api-key` header)                      |
 | **[frontend](https://github.com/guardian/frontend)** | Calls `/api/newsletters` and `/api/layouts` to fetch newsletter data for sign-up embeds and the email-newsletters index page    |
 | **[dotcom-rendering](https://github.com/guardian/dotcom-rendering)** | Renders sign-up pages and in-article sign-up blocks using data passed through from `frontend` (no direct API call to this repo) |
 | **[Braze](https://dashboard-01.braze.eu/dashboard/app_usage/5b75934336dc781764d855ae?locale=en)** | Consumes newsletter content from email-rendering; sends the newsletters to readers, campaign setup is manual                    |

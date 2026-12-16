@@ -12,6 +12,7 @@ exports[`The Newsletters stack matches the snapshot 1`] = `
       "GuPolicy",
       "GuPolicy",
       "GuPolicy",
+      "GuPolicy",
       "GuStringParameter",
       "GuDistributionBucketParameter",
       "GuVpcParameter",
@@ -1730,6 +1731,22 @@ exports[`The Newsletters stack matches the snapshot 1`] = `
               "Resource": "arn:aws:s3:::permissions-cache/LOCAL/permissions.json",
               "Sid": "readPermissionsCachePolicy",
             },
+            {
+              "Action": "secretsmanager:GetSecretValue",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:aws:secretsmanager:eu-west-1:",
+                    {
+                      "Ref": "AWS::AccountId",
+                    },
+                    ":secret:CODE/newsletters/email-rendering/api-keys/internal-*",
+                  ],
+                ],
+              },
+            },
           ],
           "Version": "2012-10-17",
         },
@@ -2285,6 +2302,41 @@ exports[`The Newsletters stack matches the snapshot 1`] = `
         "TreatMissingData": "notBreaching",
       },
       "Type": "AWS::CloudWatch::Alarm",
+    },
+    "emailrenderingapikeypolicyB87648AA": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "secretsmanager:GetSecretValue",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:aws:secretsmanager:eu-west-1:",
+                    {
+                      "Ref": "AWS::AccountId",
+                    },
+                    ":secret:TEST/newsletters/email-rendering/api-keys/internal-*",
+                  ],
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "readEmailRenderingApiKey",
+        "Roles": [
+          {
+            "Ref": "InstanceRoleNewsletterstoolDD0F3665",
+          },
+          {
+            "Ref": "InstanceRoleNewslettersapi01755604",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
     },
     "newslettersTESTnewslettersapi5AF64B53": {
       "DependsOn": [

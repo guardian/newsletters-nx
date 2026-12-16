@@ -28,6 +28,8 @@ const allowLayoutEditing =
 const previewFrame = (page: Page) =>
 	page.getByTitle('preview', { exact: true }).contentFrame();
 
+const previewErrorMessage = 'Could not load the email preview.';
+
 Given('the layout sample renderer is available', async ({ page }) => {
 	await page.route('**/api/rendering-templates/preview', (route) => {
 		// Echo an option back, so tests can tell the preview has the latest ones.
@@ -49,6 +51,15 @@ Given('the layout sample renderer is available', async ({ page }) => {
 			},
 		});
 	});
+});
+Given('the layout renderer fails to respond', async ({ page }) => {
+	// Registered after the background's route, so it takes precedence.
+	await page.route('**/api/rendering-templates/preview', (route) =>
+		route.fulfill({
+			status: 500,
+			json: { ok: false, message: 'Failed to fetch from email rendering' },
+		}),
+	);
 });
 Given(
 	'a layout newsletter of category {string}',
@@ -88,6 +99,22 @@ Then('the saved layout preview and both tabs are shown', async ({ page }) => {
 	await expect(
 		previewFrame(page).getByRole('heading', { name: 'Sample edition' }),
 	).toBeVisible();
+});
+Then('the email preview is shown', async ({ page }) => {
+	await expect(
+		previewFrame(page).getByRole('heading', { name: 'Sample edition' }),
+	).toBeVisible();
+});
+Then('no email preview is shown', async ({ page }) => {
+	await expect(page.getByTitle('preview', { exact: true })).toHaveCount(0);
+});
+Then('no preview error is shown', async ({ page }) => {
+	await expect(page.getByText(previewErrorMessage)).toHaveCount(0);
+});
+Then('the preview error and a retry option are shown', async ({ page }) => {
+	const preview = page.getByRole('region', { name: 'Email preview' });
+	await expect(preview.getByText(previewErrorMessage)).toBeVisible();
+	await expect(preview.getByRole('button', { name: /retry/i })).toBeVisible();
 });
 Then('the Edit layout action is shown', async ({ page }) => {
 	await expect(
