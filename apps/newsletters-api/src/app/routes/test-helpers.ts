@@ -7,6 +7,9 @@ export const makeFakeApp = () => {
 		get: (path: string, handler: (req: Request, res: Response) => unknown) => {
 			handlers.set(`GET ${path}`, handler);
 		},
+		post: (path: string, handler: (req: Request, res: Response) => unknown) => {
+			handlers.set(`POST ${path}`, handler);
+		},
 		delete: (
 			path: string,
 			handler: (req: Request, res: Response) => unknown,
@@ -17,6 +20,7 @@ export const makeFakeApp = () => {
 	return {
 		app,
 		get: (path: string) => handlers.get(`GET ${path}`),
+		post: (path: string) => handlers.get(`POST ${path}`),
 	};
 };
 
@@ -24,7 +28,25 @@ export const makeMockResponse = () => {
 	const send = jest.fn<Response, [unknown]>().mockReturnThis();
 	const status = jest.fn<Response, [number]>().mockReturnThis();
 	const res = { status, send } as unknown as Response;
-	return { res, send };
+	return { res, send, status };
+};
+
+/** Like invokeGetRoute, for the POST handler; also returns the status code set, if any. */
+export const invokePostRoute = async <T = unknown>(
+	registerRoutes: (app: Express) => void,
+	path: string,
+	req: Partial<Request> = {},
+): Promise<{ body: T; status?: number }> => {
+	const { app, post } = makeFakeApp();
+	registerRoutes(app);
+	const { res, send, status } = makeMockResponse();
+
+	await post(path)?.(req as Request, res);
+
+	return {
+		body: send.mock.calls[0]?.[0] as T,
+		status: status.mock.calls[0]?.[0],
+	};
 };
 
 /**
