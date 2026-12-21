@@ -46,6 +46,7 @@ read and write the same draft data, so a draft can be continued in either UI.
 ## Working on it
 
 - Put new work on migrated screens in the `Stand*` components; only change the MUI equivalents if the old UI needs the fix too.
+- Prefer Stand's typed `theme` prop for supported styling. Use `semantic` tokens first, then `base` tokens when no suitable `semantic` token exists; keep literal values when neither provides an equivalent. Keep `dangerouslyOverrideCss` only for styles the component's theme cannot express, such as sticky positioning, responsive visibility, or selector-specific layout.
 - Both wizards share the same backend — a change to a form schema or step affects both.
 - Keep both e2e create flows passing:
   [`createNewsletterStandRedesign.spec.ts`](../apps/newsletters-e2e/src/ui/createNewsletterStandRedesign.spec.ts)

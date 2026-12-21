@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	semanticColors,
-	semanticRadius,
-	semanticSizing,
-	semanticSpacing,
-} from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Button } from '@guardian/stand/Button';
 import { Icon } from '@guardian/stand/Icon';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -31,8 +26,8 @@ import { getSectionAriaLabel } from './utils';
 const sectionStyles = css`
 	display: flex;
 	flex-direction: column;
-	border: 1px solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm};
+	border: 1px solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm};
 	overflow: hidden;
 `;
 
@@ -41,8 +36,8 @@ const sectionHeaderStyles = css`
 	flex-flow: row nowrap;
 	justify-content: space-between;
 	align-items: end;
-	background-color: ${semanticColors.bg.raisedLevel2};
-	padding: ${semanticSpacing.stackSm} ${semanticSpacing.stackMd};
+	background-color: ${semantic.colors.bg.raisedLevel2};
+	padding: ${semantic.spacing.stackSm} ${semantic.spacing.stackMd};
 `;
 
 // A custom type, so dropping a row into a text field or another app doesn't paste its ID.
@@ -55,11 +50,11 @@ const listStyles = css`
 	flex-direction: column;
 	position: relative;
 	&:not(:empty) {
-		border-bottom: 1px solid ${semanticColors.border.weak};
+		border-bottom: 1px solid ${semantic.colors.border.weak};
 	}
 	/* Root drop target: shown when dragging over an empty section, where there are no rows to show a between-rows indicator. */
 	&[data-drop-target] {
-		outline: 2px solid ${semanticColors.border.focused};
+		outline: 2px solid ${semantic.colors.border.focused};
 		outline-offset: -2px;
 	}
 `;
@@ -67,16 +62,16 @@ const listStyles = css`
 const rowStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackSm};
-	padding: ${semanticSpacing.stackSm} ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.bg.raisedLevel1};
-	border-top: 1px solid ${semanticColors.border.weak};
+	gap: ${semantic.spacing.stackSm};
+	padding: ${semantic.spacing.stackSm} ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.bg.raisedLevel1};
+	border-top: 1px solid ${semantic.colors.border.weak};
 	outline: none;
 	&[data-dragging] {
 		opacity: 0.5;
 	}
 	&[data-focus-visible] {
-		outline: 2px solid ${semanticColors.border.focused};
+		outline: 2px solid ${semantic.colors.border.focused};
 		outline-offset: -2px;
 	}
 `;
@@ -106,7 +101,7 @@ const gripStyles = css`
 	}
 	&[data-focus-visible] {
 		background: #fff;
-		border-color: ${semanticColors.border.focused};
+		border-color: ${semantic.colors.border.focused};
 		outline: none;
 	}
 `;
@@ -119,7 +114,7 @@ const dropIndicatorStyles = css`
 	margin: -2px 0;
 	z-index: 1;
 	&[data-drop-target] {
-		background-color: ${semanticColors.border.focused};
+		background-color: ${semantic.colors.border.focused};
 	}
 `;
 
@@ -128,27 +123,19 @@ const detailsStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackXs};
-`;
-
-const removeButtonStyles = css`
-	/* Stand's hover colour matches the row background, so it can't be seen. */
-	&[data-hovered],
-	&:hover {
-		background: ${semanticColors.fill.weak};
-	}
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const emptyStyles = css`
-	padding: ${semanticSpacing.stackMd};
+	padding: ${semantic.spacing.stackMd};
 	text-align: center;
-	color: ${semanticColors.text.strong};
+	color: ${semantic.colors.text.strong};
 `;
 
 const addButtonRowStyles = css`
 	display: flex;
-	padding: ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.bg.base};
+	padding: ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.bg.base};
 `;
 
 const nameStyles = css`
@@ -185,7 +172,11 @@ export const StandNewsletterRow = ({
 			</AriaButton>
 			<NewsletterThumbnail src={thumbnail} />
 			<div css={detailsStyles}>
-				<Typography element="p" variant="bodyBoldMd" cssOverrides={nameStyles}>
+				<Typography
+					element="p"
+					variant="bodyBoldMd"
+					dangerouslyOverrideCss={nameStyles}
+				>
 					{name}
 				</Typography>
 				{newsletter ? (
@@ -202,7 +193,13 @@ export const StandNewsletterRow = ({
 					size="sm"
 					icon="remove"
 					aria-label={`Remove ${name}`}
-					cssOverrides={removeButtonStyles}
+					theme={{
+						tertiary: {
+							shared: {
+								hover: { backgroundColor: semantic.colors.fill.weak },
+							},
+						},
+					}}
 					isDisabled={disabled}
 					onPress={onRemove}
 				>
@@ -303,7 +300,7 @@ export const StandLayoutSection = ({
 					<>
 						<TextInput
 							css={css`
-								max-width: ${semanticSizing.input.maxWidthPx};
+								max-width: ${semantic.sizing.input.maxWidthPx};
 							`}
 							onChange={onRenameSection}
 							label="Section title"

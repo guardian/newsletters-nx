@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseRadius,
-	baseSizing,
-	semanticColors,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Badge } from '@guardian/stand/Badge';
 import { Tooltip } from '@guardian/stand/Tooltip';
 import { Typography } from '@guardian/stand/Typography';
@@ -24,29 +19,27 @@ interface HubEditionSectionContainerProps {
 }
 
 const containerStyles = css`
-	border: ${baseSizing.size1Px} solid ${semanticColors.border.weak};
-	border-top-left-radius: ${baseRadius.corner4Px};
-	border-top-right-radius: ${baseRadius.corner4Px};
+	border: ${base.sizing.size1Px} solid ${semantic.colors.border.weak};
+	border-top-left-radius: ${base.radius.corner4Px};
+	border-top-right-radius: ${base.radius.corner4Px};
 `;
 
 const sectionHeaderStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	padding: ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.fill.neutralWeak};
-	border-top-left-radius: ${baseRadius.corner4Px};
-	border-top-right-radius: ${baseRadius.corner4Px};
+	padding: ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.fill.neutralWeak};
+	border-top-left-radius: ${base.radius.corner4Px};
+	border-top-right-radius: ${base.radius.corner4Px};
 `;
 
 const sectionNumberStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.strong};
 `;
 
 const sectionTitleStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.strong};
 `;
 
 const newsletterListStyles = css`
@@ -58,9 +51,9 @@ const newsletterListStyles = css`
 const newsletterItemStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackMd};
-	padding: ${baseSizing.size16Px};
-	border-top: ${baseSizing.size1Px} solid ${semanticColors.border.weak};
+	gap: ${semantic.spacing.stackMd};
+	padding: ${base.sizing.size16Px};
+	border-top: ${base.sizing.size1Px} solid ${semantic.colors.border.weak};
 `;
 
 const newsletterDetailsStyles = css`
@@ -68,7 +61,7 @@ const newsletterDetailsStyles = css`
 	min-width: 0;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const badgeTooltipMessages: Record<string, string> = {
@@ -85,7 +78,7 @@ const badgeTooltipStyles = css`
 	display: flex;
 	width: fit-content;
 	align-items: center;
-	gap: ${semanticSpacing.stackXxs};
+	gap: ${semantic.spacing.stackXxs};
 `;
 
 const newsletterLinkStyles = css`
@@ -95,7 +88,6 @@ const newsletterLinkStyles = css`
 
 const newsletterTitleStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.strong};
 `;
 
 interface NewsletterListItemProps {
@@ -124,7 +116,8 @@ const NewsletterListItem = ({ newsletter }: NewsletterListItemProps) => {
 						<Typography
 							element="span"
 							variant="bodyBoldMd"
-							cssOverrides={newsletterTitleStyles}
+							theme={{ color: semantic.colors.text.strong }}
+							dangerouslyOverrideCss={newsletterTitleStyles}
 						>
 							{newsletter.name}
 						</Typography>
@@ -158,14 +151,16 @@ export const HubEditionSectionContainer = ({
 			<Typography
 				element="h3"
 				variant="headingSm"
-				cssOverrides={sectionNumberStyles}
+				theme={{ color: semantic.colors.text.strong }}
+				dangerouslyOverrideCss={sectionNumberStyles}
 			>
 				{`Section ${sectionNumber}:`}
 			</Typography>
 			<Typography
 				element="h4"
 				variant="bodyBoldLg"
-				cssOverrides={sectionTitleStyles}
+				theme={{ color: semantic.colors.text.strong }}
+				dangerouslyOverrideCss={sectionTitleStyles}
 			>
 				{section.title}
 			</Typography>

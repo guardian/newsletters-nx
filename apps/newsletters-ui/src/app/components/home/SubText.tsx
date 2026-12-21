@@ -1,20 +1,21 @@
 import type { SerializedStyles } from '@emotion/react';
+import { semantic } from '@guardian/stand';
 import { Typography } from '@guardian/stand/Typography';
 import type { ReactNode } from 'react';
-import { subTextStyle } from './home.styles';
 
 /** Weak-coloured small text for the secondary lines in a newsletter row. */
 export const SubText = ({
 	children,
-	cssOverrides,
+	dangerouslyOverrideCss,
 }: {
 	children: ReactNode;
-	cssOverrides?: SerializedStyles;
+	dangerouslyOverrideCss?: SerializedStyles;
 }) => (
 	<Typography
 		element="span"
 		variant="bodySm"
-		cssOverrides={cssOverrides ? [subTextStyle, cssOverrides] : subTextStyle}
+		theme={{ color: semantic.colors.text.weak }}
+		dangerouslyOverrideCss={dangerouslyOverrideCss}
 	>
 		{children}
 	</Typography>

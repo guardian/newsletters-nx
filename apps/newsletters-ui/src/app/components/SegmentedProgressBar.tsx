@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSizing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Typography } from '@guardian/stand/Typography';
 import { until } from '@guardian/stand/utils';
 import type React from 'react';
@@ -33,7 +28,7 @@ const rootStyle = css`
 	display: flex;
 	flex-flow: row nowrap;
 	align-items: center;
-	gap: ${baseSpacing['16Px']};
+	gap: ${base.spacing['16Px']};
 
 	${until.md} {
 		flex-direction: column;
@@ -44,7 +39,7 @@ const rootStyle = css`
 const barStyle = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${baseSpacing['8Px']};
+	gap: ${base.spacing['8Px']};
 	flex: 1 1 auto;
 	min-width: 0;
 `;
@@ -54,43 +49,38 @@ const headingStyle = css`
 	flex-flow: row wrap;
 	justify-content: space-between;
 	align-items: baseline;
-	gap: ${baseSpacing['8Px']};
-`;
-
-const labelStyle = css`
-	color: ${semanticColors.text.strong};
+	gap: ${base.spacing['8Px']};
 `;
 
 const countStyle = css`
-	color: ${semanticColors.text.weak};
 	margin-left: auto;
 	text-align: right;
 `;
 
 const segmentsStyle = css`
 	display: flex;
-	gap: ${baseSpacing['4Px']};
+	gap: ${base.spacing['4Px']};
 `;
 
 const segmentStyle = css`
 	flex: 1 1 0;
-	height: ${baseSpacing['8Px']};
+	height: ${base.spacing['8Px']};
 	box-sizing: border-box;
-	border-radius: ${semanticRadius.cornerSm};
-	border: ${semanticSizing.border.default} solid ${semanticColors.border.weak};
-	background: ${semanticColors.fill.weak};
+	border-radius: ${semantic.radius.cornerSm};
+	border: ${semantic.sizing.border.default} solid ${semantic.colors.border.weak};
+	background: ${semantic.colors.fill.weak};
 `;
 
 const completedSegmentStyle = css`
-	border-color: ${semanticColors.border.accent};
-	background: ${semanticColors.fill.accentStrong};
+	border-color: ${semantic.colors.border.accent};
+	background: ${semantic.colors.fill.accentStrong};
 `;
 
 const actionsStyle = css`
 	display: flex;
 	flex-flow: row wrap;
 	align-items: center;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 	flex: 0 0 auto;
 `;
 
@@ -125,11 +115,16 @@ export const SegmentedProgressBar = ({
 						id={labelId}
 						element="span"
 						variant="headingMd"
-						cssOverrides={labelStyle}
+						theme={{ color: semantic.colors.text.strong }}
 					>
 						{label}
 					</Typography>
-					<Typography element="span" variant="bodySm" cssOverrides={countStyle}>
+					<Typography
+						element="span"
+						variant="bodySm"
+						theme={{ color: semantic.colors.text.weak }}
+						dangerouslyOverrideCss={countStyle}
+					>
 						{count}
 					</Typography>
 				</div>

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { semanticColors, semanticSpacing } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Checkbox } from '@guardian/stand/Checkbox';
 import { Option, Select } from '@guardian/stand/Select';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -47,17 +47,17 @@ export interface NewsletterLayoutFieldsProps {
 const groupStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackSm};
-	padding-block: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackSm};
+	padding-block: ${semantic.spacing.stackMd};
 	& + & {
-		border-top: 1px solid ${semanticColors.border.weak};
+		border-top: 1px solid ${semantic.colors.border.weak};
 	}
 `;
 
 const groupHeadingStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const groupTitleStyles = css`
@@ -66,7 +66,6 @@ const groupTitleStyles = css`
 
 const groupDescriptionStyles = css`
 	margin: 0;
-	color: ${semanticColors.text.weak};
 `;
 
 const FieldGroup = ({
@@ -83,7 +82,7 @@ const FieldGroup = ({
 			<Typography
 				element="h2"
 				variant="headingXl"
-				cssOverrides={groupTitleStyles}
+				dangerouslyOverrideCss={groupTitleStyles}
 			>
 				{title}
 			</Typography>
@@ -91,7 +90,8 @@ const FieldGroup = ({
 				<Typography
 					element="p"
 					variant="helpTextFormMd"
-					cssOverrides={groupDescriptionStyles}
+					theme={{ color: semantic.colors.text.weak }}
+					dangerouslyOverrideCss={groupDescriptionStyles}
 				>
 					{description}
 				</Typography>
@@ -104,7 +104,7 @@ const FieldGroup = ({
 // A field in its own raised panel, as in the Body options design.
 const panelStyles = css`
 	align-items: stretch;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const FieldPanel = ({
@@ -339,7 +339,7 @@ const SectionField = ({
 const bodyFieldsStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 `;
 
 const BodyOptionFields = (props: NewsletterLayoutFieldsProps) => (

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticSizing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { TextArea } from '@guardian/stand/TextArea';
 import { TextInput } from '@guardian/stand/TextInput';
 import type {
@@ -31,7 +31,7 @@ const copySchema = newsletterDataSchema.pick({
 const copyFormStyle = css`
 	grid-column: 1 / -1;
 	display: grid;
-	gap: ${baseSpacing['24Px']};
+	gap: ${base.spacing['24Px']};
 	min-width: 0;
 
 	> div,
@@ -46,7 +46,7 @@ const copyFormStyle = css`
 		/* Approximate height for 2 lines of text. Stand does not expose the textArea rows
 				attribute and adds some default css height. So we have to override that here */
 		height: calc(
-			2lh + ${baseSpacing['16Rem']} + 2 * ${semanticSizing.border.default}
+			2lh + ${base.spacing['16Rem']} + 2 * ${semantic.sizing.border.default}
 		);
 	}
 `;

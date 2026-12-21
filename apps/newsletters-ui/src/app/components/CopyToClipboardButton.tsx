@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Button } from '@guardian/stand/Button';
 import { Typography } from '@guardian/stand/Typography';
 import { useEffect, useRef, useState } from 'react';
@@ -10,11 +10,7 @@ const wrapperStyles = css`
 	display: flex;
 	flex-flow: row wrap;
 	align-items: center;
-	gap: ${baseSpacing['12Px']};
-`;
-
-const messageStyles = css`
-	color: ${semanticColors.text.weak};
+	gap: ${base.spacing['12Px']};
 `;
 
 export const CopyToClipboardButton = ({
@@ -66,7 +62,7 @@ export const CopyToClipboardButton = ({
 					<Typography
 						element="span"
 						variant="bodySm"
-						cssOverrides={messageStyles}
+						theme={{ color: semantic.colors.text.weak }}
 					>
 						{message}
 					</Typography>

@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Badge } from '@guardian/stand/Badge';
 import { Link } from '@guardian/stand/Link';
 import { LinkButton } from '@guardian/stand/LinkButton';
@@ -20,32 +15,26 @@ import { SegmentedProgressBar } from './SegmentedProgressBar';
 // Sits inside the draft header card, under the name and graphic,
 // with a line between each row.
 const rowStyles = css`
-	padding: ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.bg.raisedLevel2};
-	border-bottom: 1px solid ${semanticColors.border.weak};
+	padding: ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.bg.raisedLevel2};
+	border-bottom: 1px solid ${semantic.colors.border.weak};
 `;
 
 const optionalRowStyles = css`
 	display: flex;
 	flex-flow: row wrap;
 	align-items: center;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const optionalBadgeStyles = css`
-	background-color: ${semanticColors.fill.blueWeak};
-	border-radius: ${semanticRadius.cornerXs};
-	padding: 0 ${baseSpacing['6Px']} ${baseSpacing['2Px']};
+	border-radius: ${semantic.radius.cornerXs};
 `;
 
 const actionsStyles = css`
 	display: flex;
 	flex-flow: row wrap;
-	gap: ${semanticSpacing.stackXs};
-`;
-
-const weakTextStyles = css`
-	color: ${semanticColors.text.weak};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 interface Props {
@@ -115,7 +104,26 @@ export const DraftSetupPanel = ({ draft }: Props) => {
 						color="grey"
 						weight="light"
 						size="xs"
-						cssOverrides={optionalBadgeStyles}
+						theme={{
+							color: {
+								grey: {
+									weight: {
+										light: { background: semantic.colors.fill.blueWeak },
+									},
+								},
+							},
+							size: {
+								xs: {
+									padding: {
+										top: '0',
+										right: base.spacing['6Px'],
+										bottom: base.spacing['2Px'],
+										left: base.spacing['6Px'],
+									},
+								},
+							},
+						}}
+						dangerouslyOverrideCss={optionalBadgeStyles}
 					>
 						Optional
 					</Badge>
@@ -133,7 +141,7 @@ export const DraftSetupPanel = ({ draft }: Props) => {
 					<Typography
 						element="span"
 						variant="bodySm"
-						cssOverrides={weakTextStyles}
+						theme={{ color: semantic.colors.text.weak }}
 					>
 						You can launch without this.
 					</Typography>

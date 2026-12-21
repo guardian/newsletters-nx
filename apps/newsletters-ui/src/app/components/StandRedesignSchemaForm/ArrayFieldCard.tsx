@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Badge } from '@guardian/stand/Badge';
 import { Button } from '@guardian/stand/Button';
 import { IconButton } from '@guardian/stand/IconButton';
@@ -19,31 +14,29 @@ export const fieldPanelStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackMd};
-	padding: ${baseSpacing['16Px']};
-	background: ${semanticColors.bg.raisedLevel1};
-	border: 1px solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm};
+	gap: ${semantic.spacing.stackMd};
+	padding: ${base.spacing['16Px']};
+	background: ${semantic.colors.bg.raisedLevel1};
+	border: 1px solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm};
 `;
 
 const headerStyles = css`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: ${baseSpacing['8Px']};
+	gap: ${base.spacing['8Px']};
 	width: 100%;
 `;
 
 const countBadgeStyles = css`
 	flex-shrink: 0;
-	background: ${semanticColors.fill.blueWeak};
-	color: ${semanticColors.text.blue};
 `;
 
 const labelStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['4Px']};
+	gap: ${base.spacing['4Px']};
 `;
 
 const listStyles = css`
@@ -55,42 +48,38 @@ const listStyles = css`
 
 // Records are boxed, so each one's fields are kept together.
 const boxedListStyles = css`
-	border: 1px solid ${semanticColors.border.strong};
-	border-radius: ${semanticRadius.cornerSm};
+	border: 1px solid ${semantic.colors.border.strong};
+	border-radius: ${semantic.radius.cornerSm};
 `;
 
 // Single values are rows of an input and its remove button.
 const plainListStyles = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackMd};
-`;
-
-const emptyStyles = css`
-	color: ${semanticColors.text.weak};
+	gap: ${semantic.spacing.stackMd};
 `;
 
 const boxedItemStyles = css`
 	&:not(:last-of-type) {
-		border-bottom: 1px solid ${semanticColors.border.weak};
+		border-bottom: 1px solid ${semantic.colors.border.weak};
 	}
 `;
 
 const itemRowStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['16Px']};
-	padding: ${semanticSpacing.stackSm};
+	gap: ${base.spacing['16Px']};
+	padding: ${semantic.spacing.stackSm};
 `;
 
 const plainItemRowStyles = css`
 	display: flex;
 	align-items: flex-end;
-	gap: ${baseSpacing['10Px']};
+	gap: ${base.spacing['10Px']};
 `;
 
 const itemHeaderStyles = css`
-	border-bottom: 1px solid ${semanticColors.border.weak};
+	border-bottom: 1px solid ${semantic.colors.border.weak};
 `;
 
 const itemGrowStyles = css`
@@ -99,7 +88,7 @@ const itemGrowStyles = css`
 `;
 
 const itemBodyStyles = css`
-	padding: ${semanticSpacing.stackSm};
+	padding: ${semantic.spacing.stackSm};
 `;
 
 const countLabel = (count: number) =>
@@ -147,12 +136,32 @@ export const ArrayFieldCard = ({
 					</Typography>
 					{description && <Tooltip>{description}</Tooltip>}
 				</span>
-				<Badge size="xs" weight="light" cssOverrides={countBadgeStyles}>
+				<Badge
+					size="xs"
+					color="green"
+					weight="light"
+					theme={{
+						color: {
+							green: {
+								weight: {
+									light: {
+										background: semantic.colors.fill.blueWeak,
+										color: semantic.colors.text.blue,
+									},
+								},
+							},
+						},
+					}}
+					dangerouslyOverrideCss={countBadgeStyles}
+				>
 					{countLabel(count)}
 				</Badge>
 			</div>
 			{count === 0 ? (
-				<Typography variant="bodySm" cssOverrides={emptyStyles}>
+				<Typography
+					variant="bodySm"
+					theme={{ color: semantic.colors.text.weak }}
+				>
 					No items
 				</Typography>
 			) : (

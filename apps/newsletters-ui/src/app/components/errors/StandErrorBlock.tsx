@@ -1,11 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSizing,
-	baseSpacing,
-	semanticColors,
-	semanticSizing,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Button } from '@guardian/stand/Button';
 import type { IconTheme } from '@guardian/stand/Icon';
 import { Icon } from '@guardian/stand/Icon';
@@ -24,14 +18,15 @@ export interface StandErrorBlockProps {
 const blockStyle = css`
 	display: flex;
 	flex-flow: column nowrap;
-	gap: ${baseSpacing['24Px']};
-	border: ${semanticSizing.border.default} dashed ${semanticColors.border.weak};
+	gap: ${base.spacing['24Px']};
+	border: ${semantic.sizing.border.default} dashed
+		${semantic.colors.border.weak};
 	align-items: center;
 
-	padding: ${baseSpacing['24Px']};
+	padding: ${base.spacing['24Px']};
 
 	${from.md} {
-		padding: ${baseSpacing['40Px']};
+		padding: ${base.spacing['40Px']};
 	}
 `;
 
@@ -40,14 +35,14 @@ const blockTextStyle = css`
 	flex-flow: column nowrap;
 	align-items: center;
 	text-align: center;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 /** Custom theme to increase size of flag icon */
 const flagTheme: Partial<IconTheme> = {
 	/** Especially big flag */
 	lg: {
-		size: baseSizing.size40Rem,
+		size: base.sizing.size40Rem,
 	},
 };
 
@@ -70,7 +65,7 @@ export const StandErrorBlock = ({
 				</Typography>
 				{description}
 			</div>
-			<Button icon="arrow_back" onClick={goBack} role="link">
+			<Button icon="arrow_back" onClick={goBack}>
 				{backText}
 			</Button>
 		</section>

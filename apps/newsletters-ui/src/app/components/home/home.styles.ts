@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors, semanticSpacing } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { from, until } from '@guardian/stand/utils';
 
 // On large screens the panels fill the viewport and scroll internally.
@@ -7,24 +7,24 @@ export const mainStyle = css`
 	display: flex;
 	flex-direction: column;
 	min-height: 0;
-	padding-inline: ${semanticSpacing.stackMd};
+	padding-inline: ${semantic.spacing.stackMd};
 `;
 
 export const titleStyle = css`
-	margin-bottom: ${semanticSpacing.stackSm};
+	margin-bottom: ${semantic.spacing.stackSm};
 `;
 
 export const errorsStyle = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackXs};
-	margin-bottom: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackXs};
+	margin-bottom: ${semantic.spacing.stackMd};
 `;
 
 export const pageStyle = css`
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: ${semanticSpacing.stackXl};
+	gap: ${semantic.spacing.stackXl};
 	align-items: start;
 
 	${from.lg} {
@@ -52,17 +52,17 @@ export const titleGroupStyle = css`
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	column-gap: ${semanticSpacing.stackSm};
-	row-gap: ${semanticSpacing.stackXxs};
+	column-gap: ${semantic.spacing.stackSm};
+	row-gap: ${semantic.spacing.stackXxs};
 `;
 
 export const titleBarStyle = css`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 	min-height: 2.5rem;
-	margin-bottom: ${semanticSpacing.stackSm};
+	margin-bottom: ${semantic.spacing.stackSm};
 `;
 
 // The table is its own scroll container, so Stand's border and radius stay
@@ -102,14 +102,14 @@ export const hideOnMobileStyle = css`
 export const newsletterCellStyle = css`
 	display: flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 	min-width: 0;
 `;
 
 export const detailsStyle = css`
 	display: flex;
 	flex-direction: column;
-	gap: ${semanticSpacing.stackXxs};
+	gap: ${semantic.spacing.stackXxs};
 	min-width: 0;
 `;
 
@@ -124,15 +124,10 @@ export const statusCellStyle = css`
 	justify-content: flex-start;
 `;
 
-export const subTextStyle = css`
-	color: ${semanticColors.text.weak};
-`;
-
 export const emptyStateStyle = css`
 	display: block;
 	text-align: center;
-	padding: ${baseSpacing['64Rem']} ${semanticSpacing.stackXxs};
-	color: ${semanticColors.text.weak};
+	padding: ${base.spacing['64Rem']} ${semantic.spacing.stackXxs};
 `;
 
 // Stretches the empty-state row across the table so its text can be centred.

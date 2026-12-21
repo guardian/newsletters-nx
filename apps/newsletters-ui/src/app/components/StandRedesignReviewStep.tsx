@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSizing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Link } from '@guardian/stand/Link';
 import { Typography } from '@guardian/stand/Typography';
 import type { WizardId } from '@newsletters-nx/newsletter-workflow';
@@ -86,24 +81,24 @@ const sectionStyles = css`
 	flex-direction: column;
 	align-items: flex-start;
 	align-self: stretch;
-	margin-bottom: ${semanticSpacing.stackMd};
-	border: ${baseSizing.size1Rem} solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm};
+	margin-bottom: ${semantic.spacing.stackMd};
+	border: ${base.sizing.size1Rem} solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm};
 `;
 
 const sectionHeaderStyles = css`
 	display: flex;
 	align-items: center;
 	width: 100%;
-	padding: ${semanticSpacing.stackMd};
+	padding: ${semantic.spacing.stackMd};
 	align-self: stretch;
-	border-bottom: ${baseSizing.size1Rem} solid ${semanticColors.border.weak};
-	background: ${semanticColors.fill.neutralWeak};
+	border-bottom: ${base.sizing.size1Rem} solid ${semantic.colors.border.weak};
+	background: ${semantic.colors.fill.neutralWeak};
 `;
 
 const headerOptionalStyles = css`
 	align-self: flex-end;
-	margin-left: ${semanticSpacing.stackXs};
+	margin-left: ${semantic.spacing.stackXs};
 `;
 
 const sectionContentStyles = css`
@@ -112,14 +107,14 @@ const sectionContentStyles = css`
 	flex-direction: column;
 	align-items: flex-start;
 	justify-content: flex-start;
-	padding: ${semanticSpacing.stackMd};
-	gap: ${semanticSpacing.stackSm};
+	padding: ${semantic.spacing.stackMd};
+	gap: ${semantic.spacing.stackSm};
 `;
 
 const contentContainerStyles = css`
 	display: flex;
 	width: 100%;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 `;
 
 const contentLabelStyles = css`
@@ -166,12 +161,12 @@ export const StandRedesignReviewStep: React.FC<Props> = ({
 				<section key={group.id} css={sectionStyles}>
 					<div css={sectionHeaderStyles}>
 						{/* header + edit link */}
-						<Typography variant="headingCompactMd">{group.label}</Typography>
+						<Typography variant="headingMd">{group.label}</Typography>
 						{group.isOptional && (
 							<Typography
 								variant="bodyXs"
-								cssOverrides={headerOptionalStyles}
-								theme={{ color: 'grey' }}
+								dangerouslyOverrideCss={headerOptionalStyles}
+								theme={{ color: semantic.colors.text.weak }}
 							>
 								Optional
 							</Typography>
@@ -182,7 +177,7 @@ export const StandRedesignReviewStep: React.FC<Props> = ({
 							onPress={() => {
 								onStepClick(group.id);
 							}}
-							cssOverrides={css`
+							dangerouslyOverrideCss={css`
 								margin-left: auto;
 							`}
 						>
@@ -195,7 +190,7 @@ export const StandRedesignReviewStep: React.FC<Props> = ({
 							<div key={key} css={contentContainerStyles}>
 								<Typography
 									variant="bodyBoldSm"
-									cssOverrides={contentLabelStyles}
+									dangerouslyOverrideCss={contentLabelStyles}
 								>
 									{label}:
 								</Typography>

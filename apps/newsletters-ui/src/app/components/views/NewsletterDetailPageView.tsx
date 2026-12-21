@@ -1,9 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticBreakpoints,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, component, semantic } from '@guardian/stand';
 import { Item, Grid as StandGrid } from '@guardian/stand/Grid';
 import { Layout as StandLayout } from '@guardian/stand/Layout';
 import { from } from '@guardian/stand/utils';
@@ -18,7 +14,7 @@ import { NewsletterDetailPanels } from '../NewsletterDetailPanels';
 import { NewsletterDetailTabs } from '../NewsletterDetailTabs';
 
 const gridStyle = css`
-	max-width: ${semanticBreakpoints.lg};
+	max-width: ${component.layout.main.maxWidth};
 `;
 
 export const Container = ({ children }: { children?: React.ReactNode }) => {
@@ -31,22 +27,22 @@ export const Container = ({ children }: { children?: React.ReactNode }) => {
 
 export const mainStyle = css`
 	${from.sm} {
-		padding-top: ${baseSpacing['40Px']};
-		padding-bottom: ${baseSpacing['24Px']};
+		padding-top: ${base.spacing['40Px']};
+		padding-bottom: ${base.spacing['24Px']};
 	}
 
 	display: flex;
 	flex-flow: column nowrap;
 	width: 100%;
 	min-width: 0;
-	max-width: ${semanticBreakpoints.lg};
+	max-width: ${component.layout.main.maxWidth};
 	margin: 0 auto;
 `;
 
 export const spacerStyles = css`
 	display: flex;
 	flex-flow: column nowrap;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 `;
 
 export const NewsletterDetailPageView = () => {

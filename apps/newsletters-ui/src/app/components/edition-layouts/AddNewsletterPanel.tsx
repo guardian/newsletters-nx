@@ -1,9 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	semanticColors,
-	semanticSizing,
-	semanticSpacing,
-} from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Button } from '@guardian/stand/Button';
 import { IconButton } from '@guardian/stand/IconButton';
 import { SearchInput } from '@guardian/stand/SearchInput';
@@ -17,14 +13,14 @@ const panelStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackMd};
-	padding: ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.bg.base};
+	gap: ${semantic.spacing.stackMd};
+	padding: ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.bg.base};
 `;
 
 const searchStyles = css`
 	width: 100%;
-	max-width: ${semanticSizing.input.maxWidthPx};
+	max-width: ${semantic.sizing.input.maxWidthPx};
 `;
 
 const resultsStyles = css`
@@ -34,17 +30,17 @@ const resultsStyles = css`
 	width: 100%;
 	max-height: 336px;
 	overflow-y: auto;
-	border: 1px solid ${semanticColors.border.weak};
+	border: 1px solid ${semantic.colors.border.weak};
 `;
 
 const resultStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${semanticSpacing.stackMd};
+	gap: ${semantic.spacing.stackMd};
 	min-height: 84px;
-	padding: ${semanticSpacing.stackSm} ${semanticSpacing.stackMd};
-	background-color: ${semanticColors.fill.weak};
-	border-top: 1px solid ${semanticColors.border.weak};
+	padding: ${semantic.spacing.stackSm} ${semantic.spacing.stackMd};
+	background-color: ${semantic.colors.fill.weak};
+	border-top: 1px solid ${semantic.colors.border.weak};
 	&:first-of-type {
 		border-top: none;
 	}
@@ -54,7 +50,7 @@ const detailsStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 `;
 
 const nameStyles = css`
@@ -95,14 +91,18 @@ export const AddNewsletterPanel = ({
 			</Button>
 			<SearchInput
 				placeholder="Search"
-				cssOverrides={searchStyles}
+				dangerouslyOverrideCss={searchStyles}
 				aria-label={`Search newsletters to add to ${sectionTitle}`}
 				value={searchText}
 				onChange={setSearchText}
 				autoFocus
 			/>
 			{results.length === 0 ? (
-				<Typography element="p" variant="bodySm" cssOverrides={nameStyles}>
+				<Typography
+					element="p"
+					variant="bodySm"
+					dangerouslyOverrideCss={nameStyles}
+				>
 					No newsletters found
 				</Typography>
 			) : (
@@ -132,7 +132,7 @@ export const AddNewsletterPanel = ({
 								<Typography
 									element="p"
 									variant="bodyBoldMd"
-									cssOverrides={nameStyles}
+									dangerouslyOverrideCss={nameStyles}
 								>
 									{newsletter.name}
 								</Typography>

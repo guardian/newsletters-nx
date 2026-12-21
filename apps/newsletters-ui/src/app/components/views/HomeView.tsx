@@ -1,4 +1,4 @@
-import { baseColors } from '@guardian/stand';
+import { semantic } from '@guardian/stand';
 import { Layout as StandLayout } from '@guardian/stand/Layout';
 import { Link } from '@guardian/stand/Link';
 import { LinkButton } from '@guardian/stand/LinkButton';
@@ -22,19 +22,23 @@ export const HomeView = () => {
 	const { drafts, launched } = splitHomeRows(rows);
 
 	return (
-		<StandLayout.Main cssOverrides={mainStyle}>
+		<StandLayout.Main dangerouslyOverrideCss={mainStyle}>
 			<AriaRouterProvider
 				navigate={(path) => void navigate(path)}
 				useHref={useHref}
 			>
-				<Typography element="h1" variant="titleXl" cssOverrides={titleStyle}>
+				<Typography
+					element="h1"
+					variant="titleXl"
+					dangerouslyOverrideCss={titleStyle}
+				>
 					Welcome to the Newsletters tool
 				</Typography>
 				<FailedSourcesMessages failedSources={failedSources} />
 				<div css={pageStyle}>
 					<NewsletterPanel
 						title="Draft newsletters"
-						background={baseColors.yellow[800]}
+						background={semantic.colors.fill.draftStrong}
 						rows={drafts}
 						emptyText="No draft newsletters"
 						action={
@@ -52,7 +56,7 @@ export const HomeView = () => {
 					/>
 					<NewsletterPanel
 						title="Launched newsletters"
-						background={baseColors.green[800]}
+						background={semantic.colors.fill.liveWeak}
 						rows={launched}
 						caption={`${LAUNCHED_LIMIT} most recently updated`}
 						emptyText="No launched newsletters"

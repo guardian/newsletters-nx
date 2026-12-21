@@ -1,10 +1,5 @@
 import { css, keyframes } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Icon } from '@guardian/stand/Icon';
 import { InlineMessage } from '@guardian/stand/InlineMessage';
 import { TextInput } from '@guardian/stand/TextInput';
@@ -43,7 +38,7 @@ const imageRowStyles = css`
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: ${semanticSpacing.stackSm};
+	gap: ${semantic.spacing.stackSm};
 `;
 
 /** The link or "Not set" beside a read-only image, which wraps below it on small screens */
@@ -71,14 +66,9 @@ const imageBoxStyles = (shape: ImageShape) => css`
 	width: ${imageSizes[shape].width}px;
 	max-width: 100%;
 	height: ${imageSizes[shape].height}px;
-	border-radius: ${semanticRadius.cornerSm};
+	border-radius: ${semantic.radius.cornerSm};
 	object-fit: contain;
 	object-position: left;
-`;
-
-const notSetStyles = css`
-	${imageTextStyles};
-	color: ${semanticColors.text.weak};
 `;
 
 const placeholderStyles = css`
@@ -88,8 +78,8 @@ const placeholderStyles = css`
 	justify-content: center;
 	gap: 2px;
 	box-sizing: border-box;
-	background: ${semanticColors.fill.neutralWeak};
-	color: ${semanticColors.text.weak};
+	background: ${semantic.colors.fill.neutralWeak};
+	color: ${semantic.colors.text.weak};
 	text-align: center;
 `;
 
@@ -107,7 +97,7 @@ const itemStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: ${baseSpacing['8Px']};
+	gap: ${base.spacing['8Px']};
 	min-width: 0;
 `;
 
@@ -124,7 +114,7 @@ const previewAndInputStyles = css`
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 	width: 100%;
 
 	input {
@@ -137,8 +127,7 @@ const previewAndInputStyles = css`
 const statusStyles = css`
 	display: flex;
 	align-items: center;
-	gap: ${baseSpacing['4Px']};
-	color: ${semanticColors.text.weak};
+	gap: ${base.spacing['4Px']};
 `;
 
 /**
@@ -221,7 +210,8 @@ export const ImageValue = ({
 					<Typography
 						element="span"
 						variant="bodyXs"
-						cssOverrides={notSetStyles}
+						theme={{ color: semantic.colors.text.weak }}
+						dangerouslyOverrideCss={imageTextStyles}
 					>
 						Not set
 					</Typography>
@@ -232,7 +222,11 @@ export const ImageValue = ({
 );
 
 const Spinner = () => (
-	<Icon symbol="progress_activity" size="xs" cssOverrides={spinnerStyles} />
+	<Icon
+		symbol="progress_activity"
+		size="xs"
+		dangerouslyOverrideCss={spinnerStyles}
+	/>
 );
 
 const Placeholder = ({
@@ -247,7 +241,7 @@ const Placeholder = ({
 		<Typography
 			element="span"
 			variant="bodyXs"
-			cssOverrides={placeholderTextStyles}
+			dangerouslyOverrideCss={placeholderTextStyles}
 		>
 			{loading ? 'Loading' : 'No image'}
 		</Typography>
@@ -292,7 +286,12 @@ const ImageStatus = ({ draft }: { draft: ImageDraft }) => {
 			return null;
 		case 'loading':
 			return (
-				<Typography element="span" variant="bodySm" cssOverrides={statusStyles}>
+				<Typography
+					element="span"
+					variant="bodySm"
+					theme={{ color: semantic.colors.text.weak }}
+					dangerouslyOverrideCss={statusStyles}
+				>
 					<Spinner />
 					Checking image…
 				</Typography>

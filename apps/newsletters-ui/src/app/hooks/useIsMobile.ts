@@ -1,8 +1,7 @@
-import { semanticBreakpoints } from '@guardian/stand';
 import { useEffect, useState } from 'react';
 
 // Exclusive upper bound, matching Stand's `until.md`.
-const MOBILE_QUERY = `(width < ${semanticBreakpoints.md})`;
+const MOBILE_QUERY = '(width < 830px)';
 const matches = () =>
 	typeof window.matchMedia === 'function' &&
 	window.matchMedia(MOBILE_QUERY).matches;

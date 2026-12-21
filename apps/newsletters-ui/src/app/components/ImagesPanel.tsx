@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing, semanticColors } from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Icon } from '@guardian/stand/Icon';
 import { Link } from '@guardian/stand/Link';
 import { Typography } from '@guardian/stand/Typography';
@@ -20,19 +20,19 @@ const imageServiceDocsUrl =
 const editFormStyles = css`
 	grid-column: 1 / -1;
 	display: grid;
-	gap: ${baseSpacing['24Px']};
+	gap: ${base.spacing['24Px']};
 	min-width: 0;
 `;
 const guidanceStyles = css`
 	grid-column: 1 / -1;
 	display: flex;
 	align-items: flex-start;
-	gap: ${baseSpacing['8Px']};
+	gap: ${base.spacing['8Px']};
 	box-sizing: border-box;
 	max-width: 714px;
-	padding: 6px ${baseSpacing['8Px']};
-	background-color: ${semanticColors.fill.informationWeak};
-	color: ${semanticColors.text.strong};
+	padding: 6px ${base.spacing['8Px']};
+	background-color: ${semantic.colors.fill.informationWeak};
+	color: ${semantic.colors.text.strong};
 `;
 const guidanceTextStyles = css`
 	padding-top: 2px;
@@ -48,11 +48,11 @@ const guidanceTextStyles = css`
 
 const ImageSizeGuidance = () => (
 	<div css={guidanceStyles} role="note">
-		<Icon symbol="info" size="md" fill={semanticColors.text.information} />
+		<Icon symbol="info" size="md" fill={semantic.colors.text.information} />
 		<Typography
 			element="div"
 			variant="bodySm"
-			cssOverrides={guidanceTextStyles}
+			dangerouslyOverrideCss={guidanceTextStyles}
 		>
 			<p>
 				When used on the theguardian.com or other platforms, images are

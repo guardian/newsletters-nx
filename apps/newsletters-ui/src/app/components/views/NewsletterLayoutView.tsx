@@ -1,10 +1,5 @@
 import { css } from '@emotion/react';
-import {
-	baseSpacing,
-	semanticColors,
-	semanticRadius,
-	semanticSpacing,
-} from '@guardian/stand';
+import { base, semantic } from '@guardian/stand';
 import { Layout } from '@guardian/stand/Layout';
 import { LinkButton } from '@guardian/stand/LinkButton';
 import { Typography } from '@guardian/stand/Typography';
@@ -32,37 +27,37 @@ const mainStyles = css`
 	min-width: 0;
 	max-width: 1056px;
 	margin-inline: auto;
-	padding: ${baseSpacing['24Px']};
+	padding: ${base.spacing['24Px']};
 	@media (max-width: 393px) {
-		padding-inline: ${semanticSpacing.stackSm};
+		padding-inline: ${semantic.spacing.stackSm};
 	}
 `;
 const cardStyles = css`
 	min-width: 0;
-	background: ${semanticColors.bg.base};
-	border: 1px solid ${semanticColors.border.weak};
-	border-radius: ${semanticRadius.cornerSm};
-	padding: ${semanticSpacing.stackMd};
+	background: ${semantic.colors.bg.base};
+	border: 1px solid ${semantic.colors.border.weak};
+	border-radius: ${semantic.radius.cornerSm};
+	padding: ${semantic.spacing.stackMd};
 `;
 const dividerStyles = css`
 	width: 100%;
 	height: 0;
 	margin: 0;
 	border: none;
-	border-top: 1px solid ${semanticColors.border.weak};
+	border-top: 1px solid ${semantic.colors.border.weak};
 `;
 const headingStyles = css`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	gap: ${semanticSpacing.stackXs};
+	gap: ${semantic.spacing.stackXs};
 	h1,
 	p {
 		margin: 0;
 	}
 	p {
-		margin-top: ${semanticSpacing.stackXs};
-		color: ${semanticColors.text.weak};
+		margin-top: ${semantic.spacing.stackXs};
+		color: ${semantic.colors.text.weak};
 	}
 	@media (max-width: 480px) {
 		flex-direction: column;

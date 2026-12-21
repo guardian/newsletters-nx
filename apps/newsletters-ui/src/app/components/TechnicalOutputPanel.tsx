@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { baseSpacing } from '@guardian/stand';
+import { base } from '@guardian/stand';
 import type {
 	DraftNewsletterData,
 	NewsletterData,
@@ -25,7 +25,7 @@ const fieldContentStyles = css`
 	display: flex;
 	flex-flow: column nowrap;
 	align-items: flex-start;
-	gap: ${baseSpacing['12Px']};
+	gap: ${base.spacing['12Px']};
 	min-width: 0;
 `;
 
