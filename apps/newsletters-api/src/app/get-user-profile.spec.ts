@@ -1,7 +1,11 @@
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { AlbJwtVerifier } from 'aws-jwt-verify';
 import { SimpleFetcher } from 'aws-jwt-verify/https';
-import { getUserProfile, getUserProfileFromJWT } from './get-user-profile';
+import {
+	getUserProfile,
+	getUserProfileFromJWT,
+	hasAllowedEmailDomain,
+} from './get-user-profile';
 
 const originalEnv = process.env;
 const albArn =
@@ -115,6 +119,23 @@ describe('getUserProfile', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
+	it.each(['developer@example.com', undefined])(
+		'rejects a developer profile with a disallowed email (%s)',
+		async (email) => {
+			process.env.USE_DEVELOPER_PROFILE = 'true';
+			process.env.LOCAL_USER_PROFILE_NAME = 'Local Developer';
+			if (email === undefined) {
+				delete process.env.LOCAL_USER_PROFILE_EMAIL;
+			} else {
+				process.env.LOCAL_USER_PROFILE_EMAIL = email;
+			}
+			expect(await getUserProfile(requestWithToken('not-a-jwt'))).toEqual({
+				errorMessage: 'User email domain is not permitted.',
+				profile: undefined,
+			});
+		},
+	);
+
 	it('verifies a configured fake JWT rather than trusting its payload', async () => {
 		process.env.USE_FAKE_JWT = 'true';
 		process.env.FAKE_JWT = makeJwt(
@@ -146,6 +167,34 @@ describe('getUserProfile', () => {
 });
 
 describe('getUserProfileFromJWT', () => {
+	it.each([
+		'editor@theguardian.com',
+		'Editor@Guardian.co.uk',
+		'editor@gutools.co.uk',
+	])(
+		'accepts a JWT with an allowed email domain (%s)',
+		async (email) => {
+			const allowed = { ...profile, email };
+			expect(
+				await getUserProfileFromJWT(makeJwt(JSON.stringify(allowed))),
+			).toEqual({ profile: allowed });
+		},
+	);
+	it.each([
+		'someone@example.com',
+		'someone@guardian.co.uk.evil.com',
+		'someone@dobedo.co.uk',
+		undefined,
+	])('rejects a JWT with a disallowed email (%s)', async (email) => {
+		expect(
+			await getUserProfileFromJWT(
+				makeJwt(JSON.stringify({ ...profile, email })),
+			),
+		).toEqual({
+			errorMessage: 'User email domain is not permitted.',
+			profile: undefined,
+		});
+	});
 	it.each([true, false])(
 		'accepts a correctly signed ES256 JWT (base64 padding: %s)',
 		async (padded) => {
@@ -325,5 +374,23 @@ describe('getUserProfileFromJWT', () => {
 				expect(fetchMock).not.toHaveBeenCalled();
 			},
 		);
+	});
+});
+
+describe('hasAllowedEmailDomain', () => {
+	it.each([
+		['a@guardian.co.uk', true],
+		['a@theguardian.com', true],
+		['a@THEGUARDIAN.COM', true],
+		['a@gutools.co.uk', true],
+		['a@sub.gutools.co.uk', false],
+		['a@example.com', false],
+		['a@sub.theguardian.com', false],
+		['@theguardian.com', false],
+		['theguardian.com', false],
+		[undefined, false],
+		[42, false],
+	])('%s -> %s', (email, expected) => {
+		expect(hasAllowedEmailDomain(email)).toBe(expected);
 	});
 });

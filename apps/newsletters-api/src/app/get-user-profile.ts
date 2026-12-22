@@ -40,7 +40,15 @@ export const getUserProfile = async (
 			'info',
 			'getUserProfile: USE_DEVELOPER_PROFILE is true, returning developer profile.',
 		);
-		return getDeveloperProfile();
+		const developerProfile = getDeveloperProfile();
+		if (!hasAllowedEmailDomain(developerProfile.profile.email)) {
+			log('warn', 'Developer profile email domain is not permitted');
+			return {
+				errorMessage: 'User email domain is not permitted.',
+				profile: undefined,
+			};
+		}
+		return developerProfile;
 	}
 
 	if (typeof jwtProfile !== 'string') {
@@ -63,6 +71,24 @@ const getVerifier = (() => {
 	};
 })();
 
+const ALLOWED_EMAIL_DOMAINS = [
+	'guardian.co.uk',
+	'theguardian.com',
+	'gutools.co.uk',
+];
+
+export const hasAllowedEmailDomain = (email: unknown): boolean => {
+	if (typeof email !== 'string') {
+		return false;
+	}
+	const atIndex = email.lastIndexOf('@');
+	if (atIndex < 1) {
+		return false;
+	}
+	const domain = email.slice(atIndex + 1).toLowerCase();
+	return ALLOWED_EMAIL_DOMAINS.includes(domain);
+};
+
 export const getUserProfileFromJWT = async (
 	jwtProfile: string,
 ): Promise<
@@ -73,6 +99,15 @@ export const getUserProfileFromJWT = async (
 			? // This is async because the aws-jwt-verify may need to download the public key for the sign JWTs, if not yet cached.
 				await getVerifier().verify(jwtProfile)
 			: decomposeUnverifiedJwt(jwtProfile).payload;
+
+		if (!hasAllowedEmailDomain(payload.email)) {
+			log('warn', 'User email domain is not permitted');
+			return {
+				errorMessage: 'User email domain is not permitted.',
+				profile: undefined,
+			};
+		}
+
 
 		return { profile: payload };
 	} catch (error) {
