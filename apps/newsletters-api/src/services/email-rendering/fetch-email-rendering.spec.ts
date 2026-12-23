@@ -13,7 +13,12 @@ describe('fetchEmailRendering', () => {
 	let fetchMock: jest.SpyInstance;
 
 	beforeEach(() => {
-		process.env = { ...originalEnv, STAGE: 'PROD' };
+		process.env = {
+			...originalEnv,
+			STAGE: 'TEST',
+			STACK: 'newsletters',
+			APP: 'newsletters-api',
+		};
 		delete process.env.USE_LOCAL_EMAIL_RENDERING;
 		fetchMock = jest
 			.spyOn(globalThis, 'fetch')
@@ -22,6 +27,21 @@ describe('fetchEmailRendering', () => {
 	afterEach(() => {
 		jest.restoreAllMocks();
 		process.env = originalEnv;
+	});
+
+	it('uses the current deployment environment for each request', async () => {
+		mockedGetKey.mockResolvedValue('the-key');
+
+		await fetchEmailRendering('/info/templates/');
+		process.env.STAGE = 'TEST2';
+		process.env.STACK = 'another-stack';
+		process.env.APP = 'another-app';
+		await fetchEmailRendering('/info/templates/');
+
+		const [, init] = fetchMock.mock.calls[1] as [string, RequestInit];
+		expect((init.headers as Headers).get('user-agent')).toBe(
+			'Gu-TEST2-another-stack::another-app',
+		);
 	});
 
 	it('sends the API key header, keeping the caller headers', async () => {
@@ -33,12 +53,22 @@ describe('fetchEmailRendering', () => {
 
 		const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
 		expect(url).toBe(
-			'https://email-rendering.guardianapis.com/info/templates/',
+			'https://email-rendering.code.dev-guardianapis.com/info/templates/',
 		);
 		const headers = init.headers as Headers;
 		expect(headers.get(EMAIL_RENDERING_API_KEY_HEADER)).toBe('the-key');
 		expect(headers.get('Content-Type')).toBe('application/json');
-		expect(headers.get('user-agent')).toBe('gu-newsletters-api');
+	});
+
+	it('sends the user-agent header', async () => {
+		mockedGetKey.mockResolvedValue('the-key');
+
+		await fetchEmailRendering('/info/templates/');
+
+		const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+		expect((init.headers as Headers).get('user-agent')).toBe(
+			'Gu-TEST-newsletters::newsletters-api',
+		);
 	});
 
 	it('sends no key header to a local instance', async () => {

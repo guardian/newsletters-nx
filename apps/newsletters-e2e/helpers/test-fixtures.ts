@@ -22,9 +22,9 @@ type MetaOverrides = Partial<MetaData>;
 
 const defaultMeta = (overrides?: MetaOverrides) => ({
 	createdTimestamp: Date.now(),
-	createdBy: 'e2e-test@example.com',
+	createdBy: 'e2e-test@guardian.co.uk',
 	updatedTimestamp: Date.now(),
-	updatedBy: 'e2e-test@example.com',
+	updatedBy: 'e2e-test@guardian.co.uk',
 	...overrides,
 });
 
